@@ -1,4 +1,4 @@
-# CLIMBER // Phase 2.3.1 — QUANTUM WHIP
+# CLIMBER // Phase 2.3.2 — QUANTUM WHIP REFINEMENT
 
 Standalone WebGL prototype. No CDN, external assets or Firebase. Local manifest and icons support standalone launch. Open `index.html` in a WebGL-enabled browser, or publish via GitHub Pages (main / root).
 
@@ -13,3 +13,4 @@ Standalone WebGL prototype. No CDN, external assets or Firebase. Local manifest 
 - Phase 2.2.1: expanded outer movement radius from 12.8 to 21.12 (1.65×), with matching floor grid, outer rings, peripheral structures and ambient coverage. Inner radius 4.3, core size and movement parameters retained. Existing unrestricted SNIPE ray supports the full field; wall lifetime extends spatially to cover the new boundary without changing speed, interval, size or damage.
 - Phase 2.3: two-strand quantum helix, platinum resonance shots while the core is bound, walking cap during charge only, directional contact feedback and damage edge response, responsive viewport and fullscreen control. Tuning: HELIX / RESPONSE / QPS; existing damage, charge duration, boss actions, arena and evade motion retained. On iPhone, use Safari Share → Add to Home Screen → Open as Web App (if offered) → launch the icon. Fullscreen API availability is detected; standalone display does not guarantee hiding OS system bars. No service worker or offline cache added.
 - Phase 2.3.1: curved quantum aim ribbon with fixed endpoints and helix particles following its local tangent, brighter and denser output, longer mobile evade distance and rebalanced motion phases. Aim ray, damage, field, charge walk and display features retained. Visual tuning in WHIP / HELIX; motion tuning in MOTION. Real device visual and gesture testing required.
+- Phase 2.3.2: finite launch and aim-change bending transients settle exactly to a straight ribbon; regular paired helix strands keep rotating with increased radius, density and brightness. Fine strand guides and depth-aware particle visibility; tuning in WHIP / HELIX. No movement or combat rule changes.
