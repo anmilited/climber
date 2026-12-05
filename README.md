@@ -1,4 +1,4 @@
-# CLIMBER // Phase 2.2 — QUANTUM MOTION
+# CLIMBER // Phase 2.2.1 — QUANTUM MOTION
 
 Standalone WebGL prototype. No CDN, external images, Firebase, or network requests. Open `index.html` in a WebGL-enabled browser, or publish via GitHub Pages (main / root).
 
@@ -10,3 +10,4 @@ Standalone WebGL prototype. No CDN, external images, Firebase, or network reques
 - Phase 2.0: action-only response hooks, world-motion edge streaks, capped post-projection shake, charge/release/hit/weak/freeze/evade sounds, local cube reaction and visual-only hold, freeze ring deployment and release. No FOV changes to keep the aim projection stable. Absolute mouse aiming suppresses post shake while held. Tune RESPONSE and QPS; volume honors mute. Existing movement, collision, attacks, charge, damage, heal and freeze timers retained.
 - Phase 2.1: faster world-space travel, swept wall checks during held movement, directional edge streaks, contact-point quantum convergence/contact/burst, stronger bounded impact feedback including player damage. Tuning in MOVEMENT, RESPONSE and QPS. No new boss behaviors or damage changes. Real device rendering, audible quality and FPS require playtesting.
 - Phase 2.2: longer mobile evade trajectories, continuous launch/roll/recovery speed, subtle visual dip and chronological swept wall checks. Normal movement, SNIPE and boss combat values unchanged.
+- Phase 2.2.1: expanded outer movement radius from 12.8 to 21.12 (1.65×), with matching floor grid, outer rings, peripheral structures and ambient coverage. Inner radius 4.3, core size and movement parameters retained. Existing unrestricted SNIPE ray supports the full field; wall lifetime extends spatially to cover the new boundary without changing speed, interval, size or damage.
