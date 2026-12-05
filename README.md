@@ -1,4 +1,4 @@
-# CLIMBER // Phase 1.3.1 — WALK & RUN CONTROL
+# CLIMBER // Phase 2.0 — QUANTUM ACTION RESPONSE
 
 Standalone WebGL prototype. No CDN, external images, Firebase, or network requests. Open `index.html` in a WebGL-enabled browser, or publish via GitHub Pages (main / root).
 
@@ -7,4 +7,5 @@ Standalone WebGL prototype. No CDN, external images, Firebase, or network reques
 - QUANTUM AIM: soft alpha-gradient light ribbon, fine flowing particles, brief visual residue and release particles. The live hit ray has no smoothing or auto-lock. Input/visual tuning is in CONTROL / QPS. Touch movement tuning is in MOVEMENT: reference short side 400px, radial deadzone 4px, max input radius 64px, normalized displacement u = clamp((distance - 4)/60, 0, 1); single monotonic throttle u*(.65+.50*u), runMultiplier 1.15, walkGain .65. Base tangent/radial speeds 8.19/4.4 world units/s at reference radius 7.8; new maxima 9.4185/5.06 with direction-preserving elliptical cap, flick threshold .85px/ms and 22px in 85ms; low-speed rearm .32px/ms for 85ms or 120ms idle. Mobile dash cardinal speeds 24.96 tangential and 12 radial at reference radius, with 0.24s duration and .70s cooldown unchanged. PC uses the legacy path.
 - Game-surface selection, context menus and dragging are suppressed; cancellation, lost capture, blur, page hide, hidden visibility and resize clear input without firing.
 - Combat rules and values remain Phase 0: four surface-bound weak points, .85s charge / .97 release threshold, 6s bind, 3/12 damage, existing wall attacks, dodge and heal. No multiplayer, persistent progress, floor progression or other styles.
-- JS syntax, unchanged-code checks and 69 simulated DOM/pointer/combat check groups including 400 direction/device/offset combinations and 10,000 curve intervals performed; real GPU rendering, native iOS/Android gestures and physical-device performance remain unverified.
+- Phase 2.0: action-only response hooks, world-motion edge streaks, capped post-projection shake, charge/release/hit/weak/freeze/evade sounds, local cube reaction and visual-only hold, freeze ring deployment and release. No FOV changes to keep the aim projection stable. Absolute mouse aiming suppresses post shake while held. Tune RESPONSE and QPS; volume honors mute. Existing movement, collision, attacks, charge, damage, heal and freeze timers retained.
+- JS syntax, protected-code comparison and 61 simulated DOM/WebGL/WebAudio/combat checks performed. Real shader execution, audible quality, physical-device FPS/gestures and Pages deployment remain unverified.
