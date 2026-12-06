@@ -1,4 +1,4 @@
-# CLIMBER // Phase 2.4.1 — PRECISION & DRONE TRACKING
+# CLIMBER // Phase 2.4.2 — COMBAT READABILITY
 
 Standalone WebGL prototype. No CDN, external assets or Firebase. Local manifest and icons support standalone launch. Open `index.html` in a WebGL-enabled browser, or publish via GitHub Pages (main / root).
 
@@ -16,3 +16,4 @@ Standalone WebGL prototype. No CDN, external assets or Firebase. Local manifest 
 - Phase 2.3.2: finite launch and aim-change bending transients settle exactly to a straight ribbon; regular paired helix strands keep rotating with increased radius, density and brightness. Fine strand guides and depth-aware particle visibility; tuning in WHIP / HELIX. No movement or combat rule changes.
 - Phase 2.4: provisional pressure-test boss, irregular rotation, close-range charge, faster and varied wall salvos, low-frequency aerial drones and falling square walls, synthesized ambient sound and layered action audio. Player controls, field, HP, SNIPE and prior evade settings retained. Tune STRESS and SOUNDSCAPE. Append `?stress=0` to the page URL for the former light sample. Real-device balance, audio and performance require playtesting.
 - Phase 2.4.1: initial whip launch retained; after extension the centerline is always straight and follows the current aim target without delay. Helix tuning unchanged. Each drone independently locks the player's current horizontal world position when dropping a square wall; the wall then falls vertically without tracking. Drone orbit, timing, damage and other combat parameters unchanged.
+- Phase 2.4.2: boss-local red energy pulse (140ms) followed by recoil and visual vibration (260ms) before the existing charge. Drones orbit the current core within a bounded radius near its upper edge, independent of player position. Drop targeting, original drop altitude, fall speed, damage and drone attack schedules retained. Tune the telegraph and orbit in STRESS. No new warning UI or camera controls.
