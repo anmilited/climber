@@ -94,9 +94,10 @@ function audioBus(){
 }
 // Phase 3.2 soundtrack: a single streaming media element, independent from SE/ambient.
  // Track paths and per-track gains mirror bgm_manifest.json; embedded for synchronous iOS gestures.
-const BGM_LIBRARY=Object.freeze({"menu":"bgm/virtual-reality-grid.mp3","battle":["bgm/unlimited-nexus.mp3","bgm/realiation-etude.mp3","bgm/reality-emulation.mp3","bgm/raison-detre.mp3","bgm/pandemic.mp3","bgm/new-world.mp3","bgm/summer-dance.mp3","bgm/accelerator.mp3"],"gains":{"bgm/virtual-reality-grid.mp3":1,"bgm/unlimited-nexus.mp3":1,"bgm/realiation-etude.mp3":1,"bgm/reality-emulation.mp3":1,"bgm/raison-detre.mp3":1,"bgm/pandemic.mp3":1,"bgm/new-world.mp3":1,"bgm/summer-dance.mp3":1,"bgm/accelerator.mp3":1}});
-const BGM_SETTINGS=Object.freeze({enabled:!/(?:^|[?&])bgm=0(?:&|$)/.test(window.location?.search||''),menuGain:.76,battleGain:.82,clearFade:1.0});
-let bgmMode='lobby',bgmTrack=BGM_LIBRARY.menu,bgmMedia=null,bgmLoaded=null,bgmNode=null,bgmGain=null,bgmUnlocked=false,bgmPending=false,bgmGeneration=0,bgmFailed=false,bgmFade=null,bgmHidden=false;
+// Optional dedicated victory track: null keeps the current battle track without restarting.
+const BGM_LIBRARY=Object.freeze({"clear":null,"menu":"bgm/virtual-reality-grid.mp3","battle":["bgm/unlimited-nexus.mp3","bgm/realiation-etude.mp3","bgm/reality-emulation.mp3","bgm/raison-detre.mp3","bgm/pandemic.mp3","bgm/new-world.mp3","bgm/summer-dance.mp3","bgm/accelerator.mp3"],"gains":{"bgm/virtual-reality-grid.mp3":1,"bgm/unlimited-nexus.mp3":1,"bgm/realiation-etude.mp3":1,"bgm/reality-emulation.mp3":1,"bgm/raison-detre.mp3":1,"bgm/pandemic.mp3":1,"bgm/new-world.mp3":1,"bgm/summer-dance.mp3":1,"bgm/accelerator.mp3":1}});
+const BGM_SETTINGS=Object.freeze({enabled:!/(?:^|[?&])bgm=0(?:&|$)/.test(window.location?.search||''),menuGain:.76,battleGain:.82,clearGain:.82});
+let bgmMode='lobby',bgmTrack=BGM_LIBRARY.menu,bgmMedia=null,bgmLoaded=null,bgmNode=null,bgmGain=null,bgmUnlocked=false,bgmPending=false,bgmGeneration=0,bgmFailed=false,bgmHidden=false;
 let bgmSeed=(Date.now()^(Math.floor(performance.now()*1000)))>>>0;
 function bgmRandomIndex(n){
  // Never draw from the game's RNG. Rejection sampling avoids modulo bias.
@@ -104,7 +105,7 @@ function bgmRandomIndex(n){
  do{try{const a=new Uint32Array(1);window.crypto.getRandomValues(a);value=a[0];}catch{bgmSeed=(Math.imul(bgmSeed,1664525)+1013904223)>>>0;value=bgmSeed;}}while(value>=limit);
  return value%n;
 }
-function bgmLevel(){return clamp((bgmMode==='lobby'?BGM_SETTINGS.menuGain:BGM_SETTINGS.battleGain)*(BGM_LIBRARY.gains[bgmTrack]??1),0,1);}
+function bgmLevel(){return clamp((bgmMode==='lobby'?BGM_SETTINGS.menuGain:bgmMode==='clear'&&BGM_LIBRARY.clear===bgmTrack?BGM_SETTINGS.clearGain:BGM_SETTINGS.battleGain)*(BGM_LIBRARY.gains[bgmTrack]??1),0,1);}
 function bgmVolume(value){
  if(bgmGain){const p=bgmGain.gain,t=ac.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(value,t);}
  else if(bgmMedia)bgmMedia.volume=clamp(value*SOUNDSCAPE.bgm*SOUNDSCAPE.master,0,1);
@@ -124,11 +125,11 @@ function bgmPause(){
  bgmGeneration++;bgmPending=false;if(bgmMedia)try{bgmMedia.pause();}catch{}
 }
 function bgmUnload(){
- bgmPause();bgmFade=null;bgmFailed=false;
+ bgmPause();bgmFailed=false;
  if(bgmMedia&&bgmLoaded){bgmLoaded=null;try{bgmMedia.removeAttribute('src');bgmMedia.load();}catch{}}
 }
 function bgmAttempt(){
- if(!BGM_SETTINGS.enabled||!bgmUnlocked||muted||bgmHidden||document.hidden||!bgmTrack||!['lobby','battle'].includes(bgmMode)||!bgmEnsure())return;
+ if(!BGM_SETTINGS.enabled||!bgmUnlocked||muted||bgmHidden||document.hidden||!bgmTrack||!['lobby','battle','clear'].includes(bgmMode)||!bgmEnsure())return;
  if(bgmLoaded!==bgmTrack){
   bgmUnload();bgmLoaded=bgmTrack;bgmMedia.src='./'+bgmTrack;bgmMedia.loop=true;
  }
@@ -146,20 +147,15 @@ function bgmBattle(){
 }
 function bgmFinish(clear){
  if(bgmMode!=='battle')return;
- const level=bgmLevel();bgmMode=clear?'clear':'defeat';bgmTrack=null;
- if(!clear||!bgmMedia||bgmMedia.paused||muted||document.hidden||bgmHidden){bgmUnload();return;}
- // Leave only this element playing during the short victory fade; the new clear SE is untouched.
- const t=performance.now(),ms=BGM_SETTINGS.clearFade*1000;
- bgmFade={start:t,end:t+ms,level};if(bgmGain){const p=bgmGain.gain,at=ac.currentTime;if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(at);else{p.cancelScheduledValues(at);p.setValueAtTime(level,at);}p.linearRampToValueAtTime(0,at+BGM_SETTINGS.clearFade);}
+ if(!clear){bgmMode='defeat';bgmTrack=null;bgmUnload();return;}
+ bgmMode='clear';
+ // With no dedicated clear track, do not touch the playing element, gain, time or pending play.
+ // The retained track also resumes after mute/backgrounding during the result screen.
+ if(BGM_LIBRARY.clear&&BGM_LIBRARY.clear!==bgmTrack){
+  bgmUnload();bgmTrack=BGM_LIBRARY.clear;bgmAttempt();
+ }
 }
-function bgmTick(){
- if(!bgmFade)return;
- const time=performance.now(),f=clamp((bgmFade.end-time)/(bgmFade.end-bgmFade.start),0,1);
- if(f<=0){bgmUnload();return;}if(!bgmGain)bgmVolume(bgmFade.level*f);
-}
-function bgmSuspend(){
- if(bgmFade)bgmUnload();else bgmPause();
-}
+function bgmSuspend(){bgmPause();}
 function bgmGesture(e){
  // Start/reset/menu/sound buttons own their transition, so an ENTER gesture never fetches lobby first.
  if(e?.target?.closest?.('#start,#reset,#styleMenu,#sound,#selectSnipe,#selectMagi'))return;
@@ -1453,7 +1449,7 @@ function damageHud(){
  });
 }
 function ui(){if(now>noticeUntil)$('notice').style.opacity=0;$('bossbar').style.width=clamp(bhp/BOSS_MAX_HP*100,0,100)+'%';$('hpbar').style.width=hp+'%';$('hptext').textContent=hp+' / 100';$('weak').textContent=stun>0?'CORE BOUND / '+stun.toFixed(1)+'s':'WEAK POINT 0'+marks.filter(m=>m.hit).length+' / 04';$('chargeText').textContent=charging?(stun>0?(charge>=1?'RESONANCE MAX / RELEASE':'RESONANCE / '+Math.round(charge*100)+'%'):(charge>=1?'CHARGE MAX / RELEASE':'CHARGING / '+Math.round(charge*100)+'%')):'SNIPE / READY';$('chargeText').style.color=charging&&stun>0?(charge>=1?'#fff8df':'#ddc48e'):charge>=1?'#ff658a':'#91ddf6';$('chargebar').style.width=charge*100+'%';$('chargebar').style.background=charging&&stun>0?(charge>=1?'#fff6cb':'#e1c997'):charge>=1?'#ff456f':'#70dcff';$('healring').setAttribute('stroke-dasharray',(heal/100*176)+' 176');$('healtext').textContent=heal+'%';$('heal').disabled=heal<100||hp>=100||!playing;$('heal').classList.toggle('ready',heal===100);$('hud').style.boxShadow=hurt>0?'inset 0 0 100px rgba(255,24,72,'+hurt*1.4+')':'none';}
-function frame(t){dt=Math.min(.05,(t-prev)/1000||.016);prev=t;now+=dt;update();soundscapeTick();qaTick();bgmTick();collapseTick();render();ui();if(combatStyle==='MAGI')magiHud();damageHud();collapseHUD();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(t){dt=Math.min(.05,(t-prev)/1000||.016);prev=t;now+=dt;update();soundscapeTick();qaTick();collapseTick();render();ui();if(combatStyle==='MAGI')magiHud();damageHud();collapseHUD();requestAnimationFrame(frame);}requestAnimationFrame(frame);
 /* Phase 1: pointer roles latch at start and remain independent. */
 const CONTROL=Object.freeze({mobileStartY:.5,mobileSplitX:.5,aimGainX:1.25,aimGainY:1.25});
 // Gesture distances use reference pixels for a 400px short screen side.
