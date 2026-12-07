@@ -804,6 +804,7 @@ const OVERDRIVE=Object.freeze({
  burn:{count:1300,radius:7.2,life:1.24,rings:9,shift:.92,tilt:.29,shake:38,kick:.46,gather:.24,spokes:84},
  gravity:{count:1200,radius:6.8,life:1.15,rings:9,shift:.91,tilt:.30,shake:37,kick:.46,gather:.25,spokes:76},
  tick:{count:210,radius:2.8,life:.46,rings:3,shift:.24,tilt:.075,shake:12,kick:.16,gather:.10,spokes:18},
+ gravityTick:{count:210,radius:2.8,life:.46,rings:3,shift:.24,tilt:.075,shake:12,kick:.16,gather:.10,spokes:18},
  rayArrows:256,burnParticles:230,gravityParticles:220,gravityWarpLines:14
 });
 let overdriveQuality=1,overdriveVoices=[];
@@ -815,7 +816,7 @@ const SPECTACLE=Object.freeze({
  ray:{mobile:440,desktop:560,qualityFloor:.88,major:20,skyHeight:5.45,skyRadius:4.65,skyBand:.22,beamWidth:[.16,.31],majorWidth:[.38,.60],halo:1.85,travel:[.18,.31],length:[.58,.90],groundFlashes:12},
  freeze:{layers:2,half:[2.12,2.64],edge:[.115,.085],surface:.047,spin:.15,wobble:.065,deploy:.22,braceWidth:.10,color:[.39,.70,1],accent:[.76,.65,1]},
  gravity:{layers:2,half:[2.18,2.70],edge:[.155,.105],surface:.072,spin:.20,wobble:.09,deploy:.16,braceWidth:.13,color:[.65,.37,1],accent:[.93,.67,1],compressHalf:4.0,warpWidth:.13},
- shock:{hit:.085,maxHit:.11,weak:.145,resonance:.23,orbs:.16,explosion:.26,ray:.31,burn:.34,gravity:.32,tick:.09},
+ shock:{hit:.085,maxHit:.11,weak:.145,resonance:.23,orbs:.16,explosion:.26,ray:.31,burn:.34,gravity:.32,tick:.09,gravityTick:.09},
  shockHalo:2.1,shockSegments:36,shockMainRings:3,spokeWidth:.085,burnTongues:22,burnWidth:.18,
  castRingWidth:.19,orbWidth:.27
 });
@@ -911,6 +912,7 @@ function spectacleBurn(){
 
 function stopOverdriveVoices(){for(const v of overdriveVoices){try{v.o.stop();}catch{}try{v.g.disconnect();}catch{}}overdriveVoices=[];}
 function overdriveSound(kind){
+ if(kind==='gravityTick'){magiSound(kind);return;}
  const profile=OVERDRIVE[kind];if(muted||!profile||qaImpact(kind))return;
  const sharp=['hit','maxHit','weak','resonance'].includes(kind),power=profile.shake/38;
  const bank=sharp?[[165,.16+.12*power,'triangle',34,.10+.05*power],[2450,.055+.04*power,'triangle',390,.085],[4100,.04,'sine',850,.045],[72,.24,'sine',27,.10*power]]:
@@ -1185,7 +1187,7 @@ const MAGI=Object.freeze({
  levels:[.60,2.00,4.00],rangeFractions:[1,.60,.25],circleRadius:1.05,hitPadding:.10,dragGain:.14,
  deploy:.18,selectWindow:3,selectFade:.35,
  baseDamage:3,orbCount:3,orbGap:.095,orbTravel:.28,explosionDelay:.22,
- rayTime:1.2,rayHits:6,rayArrows:112,burnTime:4,burnTicks:4,gravityTime:3,gravityDelay:.28,
+ rayTime:1.2,rayHits:6,rayArrows:112,burnTime:4,burnTicks:4,gravityTime:3,gravityDelay:.28,gravityTicks:3,gravityTickDamage:1,
  healPerCast:22,fxLimit:24
 });
 // Visual and audio budgets are independent of cast damage and timing.
@@ -1202,10 +1204,11 @@ const MAGI_IMPACT=Object.freeze({
  burn:{count:250,radius:5.8,life:1.0,rings:5,shake:20,shakeTime:.24,glow:.90,size:13},
  gravity:{count:230,radius:5.2,life:.90,rings:5,shake:19.5,shakeTime:.25,glow:.83,size:11},
  tick:{count:64,radius:2.0,life:.38,rings:2,shake:8,shakeTime:.12,glow:.65,size:8},
+ gravityTick:{count:64,radius:2.0,life:.38,rings:2,shake:8,shakeTime:.12,glow:.65,size:8},
  burnParticles:90,gravityParticles:100
 });
-const MAGI_COLORS={orbs:[.2,.8,1],explosion:[.66,.36,1],ray:[.74,.97,1],burn:[1,.29,.09],gravity:[.72,.49,1]};
-let combatStyle='SNIPE',magiInput=null,magiPending=null,magiEvents=[],magiFx=[],magiBurn=null,magiGravityUntil=0,magiImpacts=[],magiVoices=[];
+const MAGI_COLORS={orbs:[.2,.8,1],explosion:[.66,.36,1],ray:[.74,.97,1],burn:[1,.29,.09],gravity:[.72,.49,1],gravityTick:[.72,.49,1]};
+let combatStyle='SNIPE',magiInput=null,magiPending=null,magiEvents=[],magiFx=[],magiBurn=null,magiGravityDot=null,magiGravityUntil=0,magiImpacts=[],magiVoices=[];
 // Data-driven class briefing; locked classes cannot enter combat.
 const CLASS_INFO=Object.freeze({"SNIPE":{"card":"Snipe","index":"01","color":"#8deaff","ready":true,"role":"PRECISION / RANGED","actions":[["NORMAL SHOT","チャージ後に離して射撃"],["CHARGE SHOT","長押しで量子エイム"],["FULL CHARGE","FREEZE後に長押し → 発射"]],"description":"高精度の遠距離職。長押しで量子エイムを構え、弱点を撃ち抜く。全マーカー破壊でFREEZEが発動し、高威力の追撃チャンスが生まれる。回避・位置取り・正確なエイムが重要。","hint":"WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避","art":"<path d=\"M90 17 Q138 41 106 80 Q138 119 90 143 M90 17 L66 80 L90 143 M106 80 L45 80 M45 80 L60 73 M45 80 L60 87\"/><path d=\"M90 17 L99 33 M90 143 L99 127 M106 72 L118 80 L106 88 L94 80 Z\" stroke-width=\"3\"/><path d=\"M88 26 Q121 48 99 75 M99 85 Q121 112 88 134\" opacity=\".45\"/><circle cx=\"66\" cy=\"80\" r=\"9\" stroke-dasharray=\"2 3\"/>"},"MAGI":{"card":"Magi","index":"02","color":"#c1a4ff","ready":true,"role":"RESONANCE / CASTER","actions":[["LV.1 CAST","0.6秒の短め長押し"],["LV.2 CAST","2秒の中チャージ"],["MAXIMUM CAST","4秒 → 離して設置 → 3秒以内に選択"]],"description":"高火力の遠距離魔法職。長押しで量子魔法陣を展開し、段階に応じた魔法を放つ。最大魔法は設置位置と発動タイミングが重要。自由な移動と圧倒的な爆発力が特徴。","hint":"長押し → 魔法陣を移動 → リリース / MAX：離して設置 → 魔法をタップ","art":"<ellipse cx=\"90\" cy=\"108\" rx=\"53\" ry=\"20\"/><ellipse cx=\"90\" cy=\"108\" rx=\"40\" ry=\"13\" stroke-dasharray=\"5 3\"/><path d=\"M43 108 L90 93 L137 108 L90 123 Z M90 27 L111 62 L90 89 L69 62 Z\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(-35 90 61)\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(35 90 61)\"/><circle cx=\"90\" cy=\"61\" r=\"11\" fill=\"currentColor\" fill-opacity=\".13\"/><path d=\"M90 89 V108\" stroke-dasharray=\"2 3\"/>"},"SLASH":{"card":"Slash","index":"03","color":"#ffc38d","ready":false,"role":"ASSAULT / MELEE","actions":[["CLOSE COMBAT","近距離斬撃 / 予定"],["CHARGE ATTACK","チャージ攻撃 / 予定"],["COMING SOON","現在は出撃できません"]],"description":"近接高火力職。近距離での斬撃とチャージ攻撃を主体とする予定。COMING SOON","hint":"","art":"<path d=\"M132 19 L106 96 L87 113 L72 98 L89 79 Z M132 19 L92 94 M66 94 L91 119 M79 107 L50 136 L43 129 L72 100\"/><path d=\"M124 34 L101 87 M37 141 L49 144\" opacity=\".6\"/>"},"SHIELD":{"card":"Shield","index":"04","color":"#83e5d0","ready":false,"role":"GUARD / COUNTER","actions":[["GUARD","防御 / 予定"],["PARRY","パリィ / 予定"],["COUNTER","反撃 / 予定"]],"description":"防御・パリィ特化職。ガード、パリィ、反撃を主体とする予定。COMING SOON","hint":"","art":"<path d=\"M90 22 L132 40 L125 92 Q118 122 90 139 Q62 122 55 92 L48 40 Z\"/><path d=\"M90 36 L119 49 L113 88 Q108 110 90 123 Q72 110 67 88 L61 49 Z\"/><path d=\"M90 52 L110 80 L90 108 L70 80 Z M90 40 V120 M59 80 H121\"/>"}});
 const GATE_SETTINGS=Object.freeze({countStep:.70,startHold:.35});
@@ -1248,7 +1251,7 @@ function gateTick(){
  return true;
 }
 function cancelMagi(){magiInput=null;magiPending=null;stopMagiVoices(true);$('magiChoice').hidden=true;}
-function resetMagi(){cancelMagi();stopMagiVoices();magiEvents=[];magiFx=[];magiImpacts=[];magiBurn=null;magiGravityUntil=0;}
+function resetMagi(){cancelMagi();stopMagiVoices();magiEvents=[];magiFx=[];magiImpacts=[];magiBurn=null;magiGravityDot=null;magiGravityUntil=0;}
 function magiHeld(){return combatStyle==='MAGI'&&now<magiGravityUntil;}
 function magiLevel(elapsed){return elapsed+1e-8>=MAGI.levels[2]?3:elapsed+1e-8>=MAGI.levels[1]?2:elapsed+1e-8>=MAGI.levels[0]?1:0;}
 function magiRange(level){return FIELD.minRadius+(FIELD.maxRadius-FIELD.minRadius)*MAGI.rangeFractions[Math.max(0,level-1)];}
@@ -1280,7 +1283,8 @@ function magiSound(kind){
  ray:[[145,.18,'sine',40,.07],[1900,.14,'sine',210,.048],[740,.095,'triangle',100,.028]],
  burn:[[70,.48,'sine',22,.12],[180,.37,'triangle',32,.075],[1150,.21,'triangle',95,.042]],
  gravity:[[53,.48,'sine',25,.12],[390,.29,'triangle',28,.065],[1750,.20,'sine',70,.038]],
- tick:[[100,.16,'triangle',38,.045],[410,.09,'sine',85,.022]]
+ tick:[[100,.16,'triangle',38,.045],[410,.09,'sine',85,.022]],
+ gravityTick:[[85,.20,'sine',32,.048],[330,.12,'triangle',72,.024]]
  };
  if(muted||!bank[kind]||(kind==='tick'?qaImpact(kind):qaPlay('magi.'+kind)))return;
  try{
@@ -1350,10 +1354,10 @@ function magiCast(kind,pos){
 }
 function magiDamage(kind,amount,cast){
  if(!playing||!cast.hit)return;
- if(kind==='ray'||kind==='burn'||kind==='gravity'||kind==='tick')amount*=MAGI.maxDamageMultiplier;
+ if(kind==='ray'||kind==='burn'||kind==='gravity'||kind==='tick'||kind==='gravityTick')amount*=MAGI.maxDamageMultiplier;
  const before=bhp;bhp=Math.max(0,bhp-amount);const actual=before-bhp;if(!(actual>0))return;
  if(!cast.credited){cast.credited=true;heal=clamp(heal+MAGI.healPerCast,0,100);}
- const p=add(bossPos,V(0,.15,0));showDamageNumber(actual,['ray','burn','gravity','tick'].includes(kind)?'bound':'normal',p);
+ const p=add(bossPos,V(0,.15,0));showDamageNumber(actual,['ray','burn','gravity','tick','gravityTick'].includes(kind)?'bound':'normal',p);
  magiImpact(kind,p);
  if(!OVERDRIVE.enabled)magiSound(kind);
  if(bhp<=0)completeBoss();
@@ -1362,11 +1366,19 @@ function magiUpdateCharge(time){const m=magiInput;if(!m||!charging)return;const 
 function magiTick(){
  const m=magiInput;
  magiExpire();if(m&&charging)magiUpdateCharge(now);
+ // Drain scheduled restraint damage before a possible new gravity impact at the expiry boundary.
+ while(playing&&magiGravityDot&&magiGravityDot.start+MAGI.gravityTime*magiGravityDot.index/MAGI.gravityTicks<=now+1e-8){
+  const g=magiGravityDot;if(++g.index>MAGI.gravityTicks)magiGravityDot=null;
+  magiDamage('gravityTick',MAGI.gravityTickDamage,g.cast);if(!playing)return;
+ }
  while(playing&&magiEvents.length&&magiEvents[0].at<=now+1e-8){
   const e=magiEvents.shift();if(!e.cast.hit)continue;
   magiDamage(e.kind,e.amount,e.cast);if(!playing)return;
   if(e.kind==='burn')magiBurn={next:e.at+MAGI.burnTime/MAGI.burnTicks,left:MAGI.burnTicks,cast:e.cast};
-  if(e.kind==='gravity'&&!magiHeld())magiGravityUntil=now+MAGI.gravityTime;
+  if(e.kind==='gravity'&&!magiHeld()){
+   magiGravityUntil=now+MAGI.gravityTime;
+   if(MAGI.gravityTicks>0&&MAGI.gravityTickDamage>0)magiGravityDot={start:now,index:1,cast:e.cast};
+  }
  }
  while(playing&&magiBurn&&magiBurn.next<=now+1e-8){const b=magiBurn;b.left--;b.next+=MAGI.burnTime/MAGI.burnTicks;if(b.left<=0)magiBurn=null;magiDamage('tick',2*MAGI.baseDamage/MAGI.burnTicks,b.cast);}
 }
