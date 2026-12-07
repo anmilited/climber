@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#030710"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CLIMBER"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>CLIMBER // Phase 3.3A</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#030710"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CLIMBER"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>CLIMBER // Phase 3.3</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030710;color:#d9faff;font-family:Arial,'Helvetica Neue',sans-serif;touch-action:none;user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#hud{position:fixed;inset:0;pointer-events:none;padding:max(18px,env(safe-area-inset-top)) 24px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at center,transparent 48%,#02061055 100%)}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.brand{font-weight:300;font-size:clamp(18px,3.2vw,32px);letter-spacing:.28em;text-shadow:0 0 15px #31d7ff}.micro{font-size:9px;letter-spacing:.23em;color:#78a9c1;line-height:1.6}.boss{width:min(44vw,390px);text-align:center}.bossname{font-size:13px;letter-spacing:.25em;margin:4px 0 9px}.bar{height:5px;background:#234356;overflow:hidden;transform:skew(-16deg);box-shadow:0 0 12px #155b7140}.bar i{display:block;height:100%;width:100%;background:#ff456f;box-shadow:0 0 12px #ff426e;transition:width .15s}.vital .bar i{background:#58f8d4;box-shadow:0 0 12px #4af5cb}.tools{display:flex;gap:8px;pointer-events:auto}button{font:inherit;color:#bdebf7;border:1px solid #3b718a;background:#071824b5;letter-spacing:.1em;cursor:pointer;border-radius:0;padding:9px 11px;touch-action:none}button:active{background:#19536b}button:disabled{opacity:.45;cursor:default}.bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}.vital{width:min(29vw,220px)}.vital strong{font-size:22px;font-weight:300;letter-spacing:.12em}.heal{pointer-events:auto;width:62px;height:62px;border-radius:50%;position:relative;border:1px solid #416965;background:radial-gradient(circle,#0f393b,#06141c);display:grid;place-items:center;padding:0;overflow:hidden}.heal svg{position:absolute;inset:0;width:100%;height:100%}.heal b{font-size:27px;font-weight:300;color:#78fbd0}.heal small{position:absolute;bottom:5px;font-size:8px;letter-spacing:.07em}.heal.ready{box-shadow:0 0 20px #4ef8c980}.style{text-align:right;letter-spacing:.27em;font-size:20px}.status{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);text-align:center;white-space:nowrap;letter-spacing:.25em;font-size:11px;color:#91ddf6;text-shadow:0 0 12px currentColor}.chargebar{width:122px;height:2px;background:#253b4e;margin:8px auto}.chargebar i{height:100%;display:block;background:#70dcff;width:0%;box-shadow:0 0 12px currentColor}.notice{position:absolute;top:24%;left:50%;transform:translate(-50%,-50%);font-size:clamp(16px,3vw,28px);letter-spacing:.28em;text-align:center;color:#c9fbff;text-shadow:0 0 18px #4bf6ff;opacity:0;transition:opacity .12s}.hint{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);text-align:center;color:#7faabb;font-size:10px;white-space:nowrap;letter-spacing:.08em}#overlay{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#07152399,#02060dd9);z-index:3;padding:24px}.panel{max-width:460px;width:100%;text-align:center;border-top:1px solid #52cfee88;border-bottom:1px solid #52cfee88;padding:32px 18px;background:#06131caa;box-shadow:0 0 65px #1a6c9820}.logo{font-size:clamp(40px,8vw,66px);font-weight:300;letter-spacing:.23em;margin-right:-.23em;text-shadow:0 0 24px #36ceff}.tag{font-size:10px;letter-spacing:.3em;color:#a0d8ef;margin:12px 0 28px}.panel p{font-size:13px;line-height:1.8;color:#a1bfce}.panel button{padding:14px 28px;margin:12px 0 0;border-color:#69d8f8;box-shadow:0 0 18px #41c9ff30}.towerMark{font-size:32px;color:#7ee5ff;letter-spacing:.12em;text-shadow:0 0 20px #39d9ff}.fade{display:none!important}@media(max-width:600px){#hud{padding: max(15px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))}.top{gap:8px}.brand{font-size:16px;letter-spacing:.18em}.boss{width:43vw}.bossname{font-size:10px}.tools{gap:3px}.tools button{font-size:9px;padding:6px}.micro{font-size:8px;letter-spacing:.12em}.style{font-size:15px}.hint{bottom:12%;font-size:9px}.status{bottom:23%;font-size:10px}.vital strong{font-size:18px}}
 
 /* Phase 1: game-surface gesture protection; buttons retain normal clicks. */
@@ -77,8 +77,12 @@ html.gate-scroll,html.gate-scroll body,#overlay[data-page="gate"],#gatePage{touc
 #guardianMeter{height:4px;margin:5px 0;background:#20463e}#guardianMeter i{display:block;width:0;height:100%;background:#83e5d0;box-shadow:0 0 10px #66ffca}
 #chooseGeyser{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(25% + 8px);color:#c9ffea;background:#0a3027e9;border-color:#60c8a0;width:min(45%,205px)}
 @media(orientation:landscape) and (max-height:550px){#bladeChoice,#chooseGeyser{bottom:calc(19% + 12px);width:min(30%,205px)}#guardianHud{bottom:calc(15% + 34px)}}
-</style></head><body><div id="safeInsets" aria-hidden="true"></div><canvas id="view"></canvas><div id="hud"><div class="top"><div><div class="brand">CLIMBER</div><div class="micro">PHASE 03.3A / QUANTUM BLADE</div></div><div class="boss"><div class="micro" id="floorHud">FLOOR 001 // CORE</div><div class="bossname" id="bossname">CUBE CORE</div><div class="bar"><i id="bossbar"></i></div><div class="micro" id="weak">WEAK POINT 00 / 04</div></div><div class="tools"><button id="sound">SOUND ON</button><button id="reset">RESET</button><button id="fullscreen" type="button" aria-label="全画面表示" title="全画面表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreenIcon" d="M9 3H3V9 M15 3H21V9 M3 15V21H9 M21 15V21H15"/></svg></button></div></div><div id="viewHelp" hidden role="status"><button id="viewHelpClose" type="button" aria-label="閉じる">×</button><span id="viewHelpText"></span></div><div id="damageLayer" aria-hidden="true"></div><div id="clearPresentation" role="status" aria-live="polite" hidden><i class="clearBracket" aria-hidden="true"></i><i class="clearBracket" aria-hidden="true"></i><div class="clearMain">ENEMY ELIMINATED</div><div class="clearSub" id="clearFloor">FLOOR 001 / CLEARED</div></div><div class="notice" id="notice"></div><div id="bladeChoice" hidden role="group" aria-label="最大斬撃"><button id="chooseStorm" type="button"><b>BLADE STORM</b><small>高速8連斬撃</small></button><button id="chooseBreak" type="button"><b>QUANTUM BREAK</b><small>最大単発斬撃</small></button></div><div id="guardianHud" hidden>GUARD CHARGE / <span id="guardianPercent">0%</span><div id="guardianMeter"><i id="guardianFill"></i></div></div><button id="chooseGeyser" type="button" hidden><b>HOWLING GEYSER</b><small>QUANTUM GUARDIAN</small></button><div id="magiChoice" hidden role="group" aria-label="最大魔法を発動"><button id="chooseRay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v13m-3-4 3 4 3-4M12 1v19m-3-4 3 4 3-4M19 3v13m-3-4 3 4 3-4"/></svg><span>SHINING RAY</span></button><button id="chooseBurn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 1 1-14 0c0-4 3-7 4-9 0 4 2 5 3 6 2-3 2-6 0-10Z"/><path d="M12 14c-3 3-3 6 0 7 3-1 3-4 0-7Z"/></svg><span>BURNING<br>EXPLOSION</span></button><button id="chooseGravity" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-45 12 12)"/></svg><span>GRAVITY</span></button></div><div class="status"><span id="chargeText">SNIPE / READY</span><div class="chargebar"><i id="chargebar"></i></div></div><div class="hint" id="hint">WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避</div><div class="bottom"><div class="vital"><div class="micro">VITAL INTEGRITY</div><strong id="hptext">100 / 100</strong><div class="bar"><i id="hpbar"></i></div></div><button id="heal" class="heal" disabled aria-label="回復"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#1c5255" stroke-width="2"/><circle id="healring" cx="32" cy="32" r="28" fill="none" stroke="#64f8d0" stroke-width="3" stroke-dasharray="0 176" transform="rotate(-90 32 32)"/></svg><b>+</b><small id="healtext">0%</small></button><div class="style"><span id="combatStyle">SNIPE</span><div class="micro" id="styleIndex">COMBAT STYLE / 01</div><button id="styleMenu" type="button">STYLE</button></div></div></div><div id="overlay" data-page="enter"><section id="enterPage" class="panel" aria-label="エンターページ"><div class="towerMark">◇</div><div class="logo">CLIMBER</div><div class="tag">ASCEND BEYOND YOUR LIMITS.</div><p>PHASE 03.3A // QUANTUM BLADE<br>量子戦闘領域へのアクセスを開始する。</p><button id="enter" type="button">ENTER</button><p id="intro" style="font-size:11px">QUANTUM COMBAT SYSTEM / STANDBY</p></section>
-<section id="gatePage" aria-labelledby="gateTitle" hidden><header class="gateHeader"><div><div class="gateEyebrow">DEPLOYMENT / CLASS GATE</div><h1 id="gateTitle" class="gateTitle">CLASS BRIEFING</h1><p class="gateGuide">戦闘スタイルを選択し、出撃を準備してください。</p></div><button id="gateBack" type="button">BACK</button></header><div class="gateDetail"><div class="gateWeapon"><svg id="weaponImage" viewBox="0 0 180 160" aria-hidden="true"></svg></div><div class="gateActions"><div class="gateClassHead"><div id="briefClass">SNIPE</div><div id="briefRole">PRECISION / RANGED</div></div><div id="briefAction0" class="briefAction"></div><div id="briefAction1" class="briefAction"></div><div id="briefAction2" class="briefAction"></div></div></div><div class="gateCards" id="styleSelect" role="group" aria-label="職業選択"><button class="gateCard" id="selectSnipe" type="button" aria-pressed="true" data-locked="false" style="--card-light:#8deaff"><span class="cardIndex">01 / RANGED</span><span class="cardName">SNIPE</span><span class="cardStatus" id="statusSnipe">AVAILABLE</span></button><button class="gateCard" id="selectMagi" type="button" aria-pressed="false" data-locked="false" style="--card-light:#c1a4ff"><span class="cardIndex">02 / CASTER</span><span class="cardName">MAGI</span><span class="cardStatus" id="statusMagi">AVAILABLE</span></button><button class="gateCard" id="selectSlash" type="button" aria-pressed="false" data-locked="false" style="--card-light:#ff6b89"><span class="cardIndex">03 / MELEE</span><span class="cardName">SLASH</span><span class="cardStatus" id="statusSlash">AVAILABLE</span></button><button class="gateCard" id="selectShield" type="button" aria-pressed="false" data-locked="true" style="--card-light:#83e5d0"><span class="cardIndex">04 / DEFENSE</span><span class="cardName">SHIELD</span><span class="cardStatus" id="statusShield">COMING SOON</span></button></div><div class="gateDescription"><div class="gateEyebrow">OPERATION / FIELD NOTES</div><p id="briefDescription" aria-live="polite"></p><p id="briefControls"></p></div><footer class="gateFooter"><div id="gateStatus" role="status">READY FOR DEPLOYMENT</div><button id="start" type="button">START</button></footer></section>
+#briefAction3[hidden]{display:none!important}
+#guardianHud{bottom:calc(24% + 38px)}#chooseGeyser:disabled{opacity:.42;box-shadow:none}#chooseGeyser:not(:disabled){box-shadow:0 0 18px #60ffc088}
+#chooseGeyser svg{float:left;width:22px;height:28px;margin-right:7px;stroke:currentColor;fill:none;stroke-width:1.4}
+@media(orientation:landscape) and (max-height:550px){#gatePage:has(#briefAction3:not([hidden])) .gateActions{grid-template-columns:repeat(4,minmax(0,1fr))}#guardianHud{bottom:calc(15% + 34px)}}
+</style></head><body><div id="safeInsets" aria-hidden="true"></div><canvas id="view"></canvas><div id="hud"><div class="top"><div><div class="brand">CLIMBER</div><div class="micro">PHASE 03.3 / QUANTUM BLADE &amp; GUARDIAN</div></div><div class="boss"><div class="micro" id="floorHud">FLOOR 001 // CORE</div><div class="bossname" id="bossname">CUBE CORE</div><div class="bar"><i id="bossbar"></i></div><div class="micro" id="weak">WEAK POINT 00 / 04</div></div><div class="tools"><button id="sound">SOUND ON</button><button id="reset">RESET</button><button id="fullscreen" type="button" aria-label="全画面表示" title="全画面表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreenIcon" d="M9 3H3V9 M15 3H21V9 M3 15V21H9 M21 15V21H15"/></svg></button></div></div><div id="viewHelp" hidden role="status"><button id="viewHelpClose" type="button" aria-label="閉じる">×</button><span id="viewHelpText"></span></div><div id="damageLayer" aria-hidden="true"></div><div id="clearPresentation" role="status" aria-live="polite" hidden><i class="clearBracket" aria-hidden="true"></i><i class="clearBracket" aria-hidden="true"></i><div class="clearMain">ENEMY ELIMINATED</div><div class="clearSub" id="clearFloor">FLOOR 001 / CLEARED</div></div><div class="notice" id="notice"></div><div id="bladeChoice" hidden role="group" aria-label="最大斬撃"><button id="chooseStorm" type="button"><b>BLADE STORM</b><small>高速8連斬撃</small></button><button id="chooseBreak" type="button"><b>QUANTUM BREAK</b><small>最大単発斬撃</small></button></div><div id="guardianHud" hidden>GUARD CHARGE / <span id="guardianPercent">0%</span><div id="guardianMeter"><i id="guardianFill"></i></div></div><button id="chooseGeyser" type="button" hidden><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 28 C-3 18 11 17 7 6 C17 9 12 14 18 1 C22 15 28 19 12 28 Z M12 25 Q5 18 13 14 Q11 21 17 22 Z"/></svg><b>HOWLING GEYSER</b><small>QUANTUM GUARDIAN</small></button><div id="magiChoice" hidden role="group" aria-label="最大魔法を発動"><button id="chooseRay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v13m-3-4 3 4 3-4M12 1v19m-3-4 3 4 3-4M19 3v13m-3-4 3 4 3-4"/></svg><span>SHINING RAY</span></button><button id="chooseBurn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 1 1-14 0c0-4 3-7 4-9 0 4 2 5 3 6 2-3 2-6 0-10Z"/><path d="M12 14c-3 3-3 6 0 7 3-1 3-4 0-7Z"/></svg><span>BURNING<br>EXPLOSION</span></button><button id="chooseGravity" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-45 12 12)"/></svg><span>GRAVITY</span></button></div><div class="status"><span id="chargeText">SNIPE / READY</span><div class="chargebar"><i id="chargebar"></i></div></div><div class="hint" id="hint">WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避</div><div class="bottom"><div class="vital"><div class="micro">VITAL INTEGRITY</div><strong id="hptext">100 / 100</strong><div class="bar"><i id="hpbar"></i></div></div><button id="heal" class="heal" disabled aria-label="回復"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#1c5255" stroke-width="2"/><circle id="healring" cx="32" cy="32" r="28" fill="none" stroke="#64f8d0" stroke-width="3" stroke-dasharray="0 176" transform="rotate(-90 32 32)"/></svg><b>+</b><small id="healtext">0%</small></button><div class="style"><span id="combatStyle">SNIPE</span><div class="micro" id="styleIndex">COMBAT STYLE / 01</div><button id="styleMenu" type="button">STYLE</button></div></div></div><div id="overlay" data-page="enter"><section id="enterPage" class="panel" aria-label="エンターページ"><div class="towerMark">◇</div><div class="logo">CLIMBER</div><div class="tag">ASCEND BEYOND YOUR LIMITS.</div><p>PHASE 03.3 // QUANTUM BLADE &amp; GUARDIAN<br>量子戦闘領域へのアクセスを開始する。</p><button id="enter" type="button">ENTER</button><p id="intro" style="font-size:11px">QUANTUM COMBAT SYSTEM / STANDBY</p></section>
+<section id="gatePage" aria-labelledby="gateTitle" hidden><header class="gateHeader"><div><div class="gateEyebrow">DEPLOYMENT / CLASS GATE</div><h1 id="gateTitle" class="gateTitle">CLASS BRIEFING</h1><p class="gateGuide">戦闘スタイルを選択し、出撃を準備してください。</p></div><button id="gateBack" type="button">BACK</button></header><div class="gateDetail"><div class="gateWeapon"><svg id="weaponImage" viewBox="0 0 180 160" aria-hidden="true"></svg></div><div class="gateActions"><div class="gateClassHead"><div id="briefClass">SNIPE</div><div id="briefRole">PRECISION / RANGED</div></div><div id="briefAction0" class="briefAction"></div><div id="briefAction1" class="briefAction"></div><div id="briefAction2" class="briefAction"></div><div id="briefAction3" class="briefAction" hidden></div></div></div><div class="gateCards" id="styleSelect" role="group" aria-label="職業選択"><button class="gateCard" id="selectSnipe" type="button" aria-pressed="true" data-locked="false" style="--card-light:#8deaff"><span class="cardIndex">01 / RANGED</span><span class="cardName">SNIPE</span><span class="cardStatus" id="statusSnipe">AVAILABLE</span></button><button class="gateCard" id="selectMagi" type="button" aria-pressed="false" data-locked="false" style="--card-light:#c1a4ff"><span class="cardIndex">02 / CASTER</span><span class="cardName">MAGI</span><span class="cardStatus" id="statusMagi">AVAILABLE</span></button><button class="gateCard" id="selectSlash" type="button" aria-pressed="false" data-locked="false" style="--card-light:#ff6b89"><span class="cardIndex">03 / MELEE</span><span class="cardName">SLASH</span><span class="cardStatus" id="statusSlash">AVAILABLE</span></button><button class="gateCard" id="selectShield" type="button" aria-pressed="false" data-locked="false" style="--card-light:#83e5d0"><span class="cardIndex">04 / DEFENSE</span><span class="cardName">SHIELD</span><span class="cardStatus" id="statusShield">AVAILABLE</span></button></div><div class="gateDescription"><div class="gateEyebrow">OPERATION / FIELD NOTES</div><p id="briefDescription" aria-live="polite"></p><p id="briefControls"></p></div><footer class="gateFooter"><div id="gateStatus" role="status">READY FOR DEPLOYMENT</div><button id="start" type="button">START</button></footer></section>
 <section id="countdownPage" hidden role="status" aria-live="polite"><div class="countRing"></div><div class="countLabel">QUANTUM LINK / SYNCHRONIZING</div><div id="countNumber">3</div><div id="countClass" class="countLabel">SNIPE / DEPLOYMENT</div><div class="countProgress"><i id="countProgress"></i></div></section></div>
 <script>
 (()=>{'use strict';const $=s=>document.getElementById(s),canvas=$('view'),gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl){$('intro').textContent='WebGLを利用できません。ブラウザの設定をご確認ください。';$('enter').disabled=true;$('start').disabled=true;return;}
@@ -213,6 +217,7 @@ function soundscapeTick(){
 const QA_SETTINGS=Object.freeze({enabled:!/(?:^|[?&])audio=0(?:&|$)/.test(window.location?.search||''),parallel:4,voices:14,gainBudget:1.18,master:.90,attack:.004,release:.055,chargeRelease:.065,impulseTime:.40,burnOffset:.72,burnCrossfade:.38,burnFade:.24,burnLookahead:.20});
 const QA_ASSETS=Object.freeze(["chime","aura-start","aura-max","glass","kick","select","wall","rush","windup","freeze","beam","robot-heavy","robot-hit","just","heal","gravity","orb","ray","bound-ready","fire","evade","cast"]);
 const QA_MIX=Object.freeze({
+ 'guard.hit':['robot-heavy',.35,1.08,.075,null,0,.40], 'guard.open':['aura-start',.26,.84,.10,null,0,.32], 'guard.block':['kick',.39,.76,.07,null,0,.35], 'guard.reflect':['beam',.46,1.10,.10,null,0,.45], 'guard.ready':['aura-max',.32,1.02,.10,null,0,.45], 'guard.geyser':['fire',.53,.90,.15,null,0,1.8],
  'blade.swing':['orb',.21,1.24,.055,null,0,.25], 'blade.hit':['robot-hit',.38,1.16,.06,null,0,.35], 'blade.hit2':['robot-hit',.42,1.05,.06,null,0,.35], 'blade.hit3':['robot-heavy',.46,1.08,.09,null,0,.45], 'blade.counter':['freeze',.44,1.12,.12,null,0,.5], 'blade.charge':['aura-start',.24,.92,.10,'charge'], 'blade.max':['aura-max',.30,.95,.12,'charge'], 'blade.storm':['robot-hit',.31,1.22,.065,null,0,.21], 'blade.break':['robot-heavy',.56,.84,.13,null,0,.85],
  'common.evade':['evade',.32,1,.04], 'common.just':['just',.48,1,.06], 'common.damage':['kick',.40,1,.03], 'common.heal':['heal',.30,1,.12],
  'snipe.charge':['aura-start',.24,1,.08,'charge'], 'snipe.charged':['aura-max',.31,1,.10,'charge'],
@@ -1220,7 +1225,7 @@ const MAGI_IMPACT=Object.freeze({
 const MAGI_COLORS={orbs:[.2,.8,1],explosion:[.66,.36,1],ray:[.74,.97,1],burn:[1,.29,.09],gravity:[.72,.49,1],gravityTick:[.72,.49,1]};
 let combatStyle='SNIPE',magiInput=null,magiPending=null,magiEvents=[],magiFx=[],magiBurn=null,magiGravityDot=null,magiGravityUntil=0,magiImpacts=[],magiVoices=[];
 // Data-driven class briefing; locked classes cannot enter combat.
-const CLASS_INFO=Object.freeze({"SNIPE":{"card":"Snipe","index":"01","color":"#8deaff","ready":true,"role":"PRECISION / RANGED","actions":[["NORMAL SHOT","チャージ後に離して射撃"],["CHARGE SHOT","長押しで量子エイム"],["FULL CHARGE","FREEZE後に長押し → 発射"]],"description":"高精度の遠距離職。長押しで量子エイムを構え、弱点を撃ち抜く。全マーカー破壊でFREEZEが発動し、高威力の追撃チャンスが生まれる。回避・位置取り・正確なエイムが重要。","hint":"WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避","art":"<path d=\"M90 17 Q138 41 106 80 Q138 119 90 143 M90 17 L66 80 L90 143 M106 80 L45 80 M45 80 L60 73 M45 80 L60 87\"/><path d=\"M90 17 L99 33 M90 143 L99 127 M106 72 L118 80 L106 88 L94 80 Z\" stroke-width=\"3\"/><path d=\"M88 26 Q121 48 99 75 M99 85 Q121 112 88 134\" opacity=\".45\"/><circle cx=\"66\" cy=\"80\" r=\"9\" stroke-dasharray=\"2 3\"/>"},"MAGI":{"card":"Magi","index":"02","color":"#c1a4ff","ready":true,"role":"RESONANCE / CASTER","actions":[["LV.1 CAST","0.6秒の短め長押し"],["LV.2 CAST","2秒の中チャージ"],["MAXIMUM CAST","4秒 → 離して設置 → 3秒以内に選択"]],"description":"高火力の遠距離魔法職。長押しで量子魔法陣を展開し、段階に応じた魔法を放つ。最大魔法は設置位置と発動タイミングが重要。自由な移動と圧倒的な爆発力が特徴。","hint":"長押し → 魔法陣を移動 → リリース / MAX：離して設置 → 魔法をタップ","art":"<ellipse cx=\"90\" cy=\"108\" rx=\"53\" ry=\"20\"/><ellipse cx=\"90\" cy=\"108\" rx=\"40\" ry=\"13\" stroke-dasharray=\"5 3\"/><path d=\"M43 108 L90 93 L137 108 L90 123 Z M90 27 L111 62 L90 89 L69 62 Z\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(-35 90 61)\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(35 90 61)\"/><circle cx=\"90\" cy=\"61\" r=\"11\" fill=\"currentColor\" fill-opacity=\".13\"/><path d=\"M90 89 V108\" stroke-dasharray=\"2 3\"/>"},"SLASH":{"card":"Slash","index":"03","color":"#ff6b89","ready":true,"role":"RHYTHM / MELEE","actions":[["NORMAL COMBO","タイミングよくタップで3連撃"],["JUST COUNTER","敵の攻撃に斬撃を合わせて相殺"],["CHARGE BLADE","長押し → 離して2種の大技を選択"]],"description":"近接連撃職。踏み込み斬撃をリズムよくつなぎ、敵の攻撃をジャストカウンターで相殺。チャージ中は移動速度が低下し、被ダメージを少し軽減する。","hint":"タップで3連撃 / 長押し → 離して最大技選択 / 敵の攻撃に斬撃を合わせる","art":"<path d=\"M132 19 L106 96 L87 113 L72 98 L89 79 Z M132 19 L92 94 M66 94 L91 119 M79 107 L50 136 L43 129 L72 100\"/><path d=\"M124 34 L101 87 M37 141 L49 144\" opacity=\".6\"/>"},"SHIELD":{"card":"Shield","index":"04","color":"#83e5d0","ready":false,"role":"GUARD / COUNTER","actions":[["GUARD","防御 / 予定"],["PARRY","パリィ / 予定"],["COUNTER","反撃 / 予定"]],"description":"防御・パリィ特化職。ガード、パリィ、反撃を主体とする予定。COMING SOON","hint":"","art":"<path d=\"M90 22 L132 40 L125 92 Q118 122 90 139 Q62 122 55 92 L48 40 Z\"/><path d=\"M90 36 L119 49 L113 88 Q108 110 90 123 Q72 110 67 88 L61 49 Z\"/><path d=\"M90 52 L110 80 L90 108 L70 80 Z M90 40 V120 M59 80 H121\"/>"}});
+const CLASS_INFO=Object.freeze({"SNIPE":{"card":"Snipe","index":"01","color":"#8deaff","ready":true,"role":"PRECISION / RANGED","actions":[["NORMAL SHOT","チャージ後に離して射撃"],["CHARGE SHOT","長押しで量子エイム"],["FULL CHARGE","FREEZE後に長押し → 発射"]],"description":"高精度の遠距離職。長押しで量子エイムを構え、弱点を撃ち抜く。全マーカー破壊でFREEZEが発動し、高威力の追撃チャンスが生まれる。回避・位置取り・正確なエイムが重要。","hint":"WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避","art":"<path d=\"M90 17 Q138 41 106 80 Q138 119 90 143 M90 17 L66 80 L90 143 M106 80 L45 80 M45 80 L60 73 M45 80 L60 87\"/><path d=\"M90 17 L99 33 M90 143 L99 127 M106 72 L118 80 L106 88 L94 80 Z\" stroke-width=\"3\"/><path d=\"M88 26 Q121 48 99 75 M99 85 Q121 112 88 134\" opacity=\".45\"/><circle cx=\"66\" cy=\"80\" r=\"9\" stroke-dasharray=\"2 3\"/>"},"MAGI":{"card":"Magi","index":"02","color":"#c1a4ff","ready":true,"role":"RESONANCE / CASTER","actions":[["LV.1 CAST","0.6秒の短め長押し"],["LV.2 CAST","2秒の中チャージ"],["MAXIMUM CAST","4秒 → 離して設置 → 3秒以内に選択"]],"description":"高火力の遠距離魔法職。長押しで量子魔法陣を展開し、段階に応じた魔法を放つ。最大魔法は設置位置と発動タイミングが重要。自由な移動と圧倒的な爆発力が特徴。","hint":"長押し → 魔法陣を移動 → リリース / MAX：離して設置 → 魔法をタップ","art":"<ellipse cx=\"90\" cy=\"108\" rx=\"53\" ry=\"20\"/><ellipse cx=\"90\" cy=\"108\" rx=\"40\" ry=\"13\" stroke-dasharray=\"5 3\"/><path d=\"M43 108 L90 93 L137 108 L90 123 Z M90 27 L111 62 L90 89 L69 62 Z\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(-35 90 61)\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(35 90 61)\"/><circle cx=\"90\" cy=\"61\" r=\"11\" fill=\"currentColor\" fill-opacity=\".13\"/><path d=\"M90 89 V108\" stroke-dasharray=\"2 3\"/>"},"SLASH":{"card":"Slash","index":"03","color":"#ff6b89","ready":true,"role":"RHYTHM / MELEE","actions":[["NORMAL COMBO","タイミングよくタップで3連撃"],["JUST COUNTER","敵の攻撃に斬撃を合わせて相殺"],["CHARGE BLADE","長押し → 離して2種の大技を選択"]],"description":"近接連撃職。踏み込み斬撃をリズムよくつなぎ、敵の攻撃をジャストカウンターで相殺。チャージ中は移動速度が低下し、被ダメージを少し軽減する。","hint":"タップで3連撃 / 長押し → 離して最大技選択 / 敵の攻撃に斬撃を合わせる","art":"<path d=\"M132 19 L106 96 L87 113 L72 98 L89 79 Z M132 19 L92 94 M66 94 L91 119 M79 107 L50 136 L43 129 L72 100\"/><path d=\"M124 34 L101 87 M37 141 L49 144\" opacity=\".6\"/>"},"SHIELD":{"card":"Shield","index":"04","color":"#83e5d0","ready":true,"role":"GUARD / DEFENSE","actions":[["NORMAL ATTACK","タップで近接攻撃"],["FULL GUARD","長押しで完全防御 / 2.5秒上限"],["JUST REFLECT","遠距離攻撃のガード直後に右フリック"],["HOWLING GEYSER","専用ゲージMAX → 中距離でアイコンをタップ"]],"description":"防御・反射職。時間制限付きの完全防御で攻撃を防ぎ、専用ゲージを蓄積する。遠距離攻撃はジャストフリックで反射。ゲージ満タンで強力な量子噴流を放つ。ガード中は移動速度が下がる。","hint":"タップ攻撃 / 長押しガード / 防御直後に右フリックで反射","art":"<path d=\"M90 22 L132 40 L125 92 Q118 122 90 139 Q62 122 55 92 L48 40 Z\"/><path d=\"M90 36 L119 49 L113 88 Q108 110 90 123 Q72 110 67 88 L61 49 Z\"/><path d=\"M90 52 L110 80 L90 108 L70 80 Z M90 40 V120 M59 80 H121\"/>"}});
 const GATE_SETTINGS=Object.freeze({countStep:.70,startHold:.35});
 let gatePage='enter',gateSelection='SNIPE',gateCountdown=null;
 function gateShow(page){
@@ -1234,7 +1239,7 @@ function gateSelect(style){
  gateSelection=style;const info=CLASS_INFO[style];
  for(const [key,c] of Object.entries(CLASS_INFO)){const card=$('select'+c.card);card.setAttribute('aria-pressed',String(key===style));card.setAttribute('data-locked',String(!c.ready));$('status'+c.card).textContent=c.ready?'AVAILABLE':'COMING SOON';}
  $('gatePage').style.setProperty('--class-light',info.ready?info.color:'#a1afc1');$('briefClass').textContent=style;$('briefRole').textContent=info.role;
- for(let j=0;j<3;j++){const [label,detail]=info.actions[j];$('briefAction'+j).innerHTML='<b>'+label+'</b><small>'+detail+'</small>';}
+ for(let j=0;j<4;j++){const el=$('briefAction'+j),action=info.actions[j];el.hidden=!action;if(action){const [label,detail]=action;el.innerHTML='<b>'+label+'</b><small>'+detail+'</small>';}}
  $('briefDescription').textContent=info.description;$('briefControls').textContent=info.ready?'PC：WASD移動 / SPACE回避　｜　スマホ：左下ホールド移動 / フリック回避・右下長押し攻撃':'';
  $('weaponImage').innerHTML='<g fill="none" stroke="currentColor" stroke-width="1" opacity=".24"><circle cx="90" cy="80" r="63"/><circle cx="90" cy="80" r="53" stroke-dasharray="1 7"/><g class="weaponOrbit"><circle cx="90" cy="80" r="69" stroke-dasharray="42 66"/><path d="M90 11 V17 M159 80 H153 M90 149 V143 M21 80 H27"/></g></g><g class="weaponForm" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px currentColor);opacity:'+(info.ready?'1':'.48')+'">'+info.art+'</g>';
  $('start').disabled=!info.ready;$('start').textContent=info.ready?'START':'COMING SOON';$('gateStatus').textContent=info.ready?'READY / '+style:'LOCKED / CLASS IN DEVELOPMENT';
@@ -1263,9 +1268,12 @@ function gateTick(){
 // Phase 3.3A: melee input and contact adapter. Timing uses monotonic milliseconds.
 const BLADE=Object.freeze({damage:3,combo:[1,1.3,1.8],comboMin:.26,comboMax:.62,recovery:.22,hitRequiresCombo:false,tapHold:.17,tapTravel:18,lunge:.9,lungeTime:.10,range:3.45,counterWindow:.12,chargeTime:2.5,chargeMovementLimited:true,reduction:.20,selectWindow:3,storm:[1,1.1,1.2,1.3,1.4,1.5,1.6,1.8],stormTime:1.2,breakMultiplier:9.5,breakDelay:.24,healNormal:8,healSkill:22});
 const BLADE_COLOR=[1,.16,.34];
+const GUARDIAN=Object.freeze({damage:3,range:3.45,recovery:.30,tapHold:.17,tapTravel:18,guardTime:2.5,chargeMovementLimited:true,gaugePerSecond:8,reflectWindow:.20,flickDistance:22,flickSpeed:.65,flickWindow:85,reflectMultiplier:.65,geyserRange:8.5,geyserDamage:30,geyserTime:2.2,healNormal:8,healReflect:12,healGeyser:22,threat:{normal:10,reflect:15,geyser:80},threatLimit:64});
+const GUARD_COLOR=[.12,1,.65];
+let guardianGauge=0,guardianLast=-Infinity,guardianContacts=[],guardianContactIds=new WeakSet(),guardianThreatEvents=[],guardianContactSerial=0;
 let meleeInput=null,bladePending=null,bladeCombo=0,bladeLast=-Infinity,bladeLastHit=false,bladeCounter=null,bladeLunge=null,meleeEvents=[],meleeFx=[],meleeBusyUntil=0;
-function meleeClass(){return combatStyle==='SLASH';}
-function meleeSlow(){return combatStyle==='SLASH'&&BLADE.chargeMovementLimited&&meleeInput?.phase==='charge';}
+function meleeClass(){return combatStyle==='SLASH'||combatStyle==='SHIELD';}
+function meleeSlow(){return combatStyle==='SHIELD'?GUARDIAN.chargeMovementLimited&&guardianActive():combatStyle==='SLASH'&&BLADE.chargeMovementLimited&&meleeInput?.phase==='charge';}
 function meleeSound(event){if(!qaPlay(event))audio(event.includes('charge')?260:event.includes('max')?760:150,.12,'triangle',75,.035);}
 function meleeSurface(p=eye){const q=rot(sub(p,bossPos),-yaw);return Math.hypot(Math.max(0,Math.abs(q[0])-1.3),Math.max(0,Math.abs(q[2])-1.3));}
 function meleeClipMove(oldTheta,oldRadius){
@@ -1274,17 +1282,19 @@ function meleeClipMove(oldTheta,oldRadius){
  const steps=Math.max(1,Math.ceil(distance/.15));for(let j=1;j<=steps;j++){const p=mix(a,b,j/steps);if(meleeSurface(p)<.38){theta=oldTheta;radius=oldRadius;return;}}
 }
 function meleeFxAdd(kind,pos,duration,extra={}){meleeFx.push({kind,pos:pos.slice(),at:now,duration,...extra});if(meleeFx.length>24)meleeFx.shift();}
-function meleeCancel(){if(meleeInput||bladePending)qaStopGroup('charge');meleeInput=null;bladePending=null;bladeCounter=null;bladeLunge=null;bladeCombo=0;bladeLast=-Infinity;bladeLastHit=false;meleeEvents=[];meleeFx=[];meleeBusyUntil=0;$('bladeChoice').hidden=true;}
-function meleeReset(){meleeCancel();}
-function meleeCanInput(){if(bladePending&&performance.now()>=bladePending.deadline)bladePending=null;return !bladePending&&now>=meleeBusyUntil;}
-function meleeBegin(e){meleeInput={at:performance.now(),phase:'tap',x:e.clientX,y:e.clientY,travel:0};}
+function meleeCancel(){guardianContacts=[];if(meleeInput||bladePending)qaStopGroup('charge');meleeInput=null;bladePending=null;bladeCounter=null;bladeLunge=null;bladeCombo=0;bladeLast=-Infinity;bladeLastHit=false;meleeEvents=[];meleeFx=[];meleeBusyUntil=0;$('bladeChoice').hidden=true;}
+function meleeReset(){meleeCancel();guardianGauge=0;guardianLast=-Infinity;guardianThreatEvents=[];guardianContactIds=new WeakSet();guardianContactSerial=0;}
+function meleeCanInput(){if(combatStyle==='SHIELD')return true;if(bladePending&&performance.now()>=bladePending.deadline)bladePending=null;return !bladePending&&now>=meleeBusyUntil;}
+function meleeBegin(e){meleeInput={at:performance.now(),phase:'tap',x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,travel:0,samples:[]};}
 function meleeInputTick(t){
+ if(combatStyle==='SHIELD'){guardianInputTick(t);return;}
  const m=meleeInput;if(!m)return;
  if(m.phase==='tap'&&t-m.at>=BLADE.tapHold*1000){m.phase='charge';bladeCombo=0;bladeLast=-Infinity;bladeCounter=null;meleeSound('blade.charge');}
  if(m.phase==='charge'&&!m.max&&t-m.at>=BLADE.chargeTime*1000){m.max=true;meleeSound('blade.max');}
 }
-function meleeDrag(e){if(!meleeInput)return;meleeInput.travel=Math.max(meleeInput.travel,Math.hypot(e.clientX-meleeInput.x,e.clientY-meleeInput.y)*400/Math.min(viewWidth,viewHeight));meleeInputTick(performance.now());}
+function meleeDrag(e){if(combatStyle==='SHIELD'){guardianDrag(e);return;}if(!meleeInput)return;meleeInput.travel=Math.max(meleeInput.travel,Math.hypot(e.clientX-meleeInput.x,e.clientY-meleeInput.y)*400/Math.min(viewWidth,viewHeight));meleeInputTick(performance.now());}
 function meleeRelease(e){
+ if(combatStyle==='SHIELD'){guardianRelease(e);return;}
  meleeDrag(e);const m=meleeInput;meleeInput=null;if(!m)return;
  if(m.phase==='charge'){qaStopGroup('charge');if(m.max){bladePending={deadline:performance.now()+BLADE.selectWindow*1000};$('bladeChoice').hidden=false;}return;}
  if(m.travel<=BLADE.tapTravel)bladeTap();
@@ -1330,10 +1340,12 @@ function meleeTick(){
 }
 function meleeIncoming(amount,dir,source,kind,at){
  if(!playing)return 0;
+ if(combatStyle==='SHIELD')return guardianIncoming(amount,dir,source,kind,at);
  const c=bladeCounter;if(c&&!c.used&&at>=c.start&&at<=c.end){c.used=true;if(source&&kind!=='rush')source.meleeBroken=true;flash('JUST COUNTER',.65);camera();const p=add(eye,mul(norm(dir),-.8));meleeFxAdd('counter',p,.42);responseBurst('counter',p,BLADE_COLOR,72,5);meleeSound('blade.counter');return 0;}
  return combatStyle==='SLASH'&&meleeInput?.phase==='charge'?Math.round(amount*(1-BLADE.reduction)):amount;
 }
 function meleeDraw(){
+ if(combatStyle==='SHIELD'){guardianDraw();return;}
  if(!meleeClass())return;
  if(meleeInput?.phase==='charge'){const f=clamp((performance.now()-meleeInput.at)/(BLADE.chargeTime*1000),0,1),p=add(eye,add(mul(fwd,1.4),mul(up,-.3)));for(let j=0;j<3;j++){const a=now*2.7+j*TAU/3,axis=norm(add(fwd,mul(right,Math.cos(a)*.4)));responseRing(p,axis,.3+f*.35,col(BLADE_COLOR,.35+.35*f),40);if(SPECTACLE.enabled)spectacleBand(p,axis,.3+f*.35,.06,BLADE_COLOR,.45*f,32);}magiPoint(p,col(BLADE_COLOR,.8*f),5+10*f);}
  meleeFx=meleeFx.filter(e=>now-e.at<e.duration);
@@ -1345,12 +1357,138 @@ function meleeDraw(){
  }
 }
 function meleeHud(){
+ if(combatStyle==='SHIELD'){guardianHud();return;}
  const active=playing&&combatStyle==='SLASH',m=meleeInput,ready=active&&!!bladePending;
  $('bladeChoice').hidden=!ready;$('guardianHud').hidden=true;$('chooseGeyser').hidden=true;if(!active)return;
  const f=m?.phase==='charge'?clamp((performance.now()-m.at)/(BLADE.chargeTime*1000),0,1):0;
  $('weak').textContent=meleeSurface()<=BLADE.range?'MELEE / IN RANGE':'MELEE / APPROACH';
  $('chargeText').textContent=ready?'SELECT BLADE / '+Math.max(0,(bladePending.deadline-performance.now())/1000).toFixed(1)+'s':m?.phase==='charge'?(m.max?'MAX / RELEASE':'BLADE CHARGE / '+Math.round(f*100)+'%'):now<meleeBusyUntil?'BLADE / EXECUTING':bladeCombo?'COMBO 0'+bladeCombo:'SLASH / READY';
  $('chargeText').style.color='#ff9bb0';$('chargebar').style.background='#ff547b';$('chargebar').style.width=(ready?clamp((bladePending.deadline-performance.now())/(BLADE.selectWindow*1000),0,1):f)*100+'%';
+}
+// Phase 3.3B: guard clock and reflect contact tokens, independent of left-hand motion.
+function guardianActive(at=performance.now()){
+ const m=meleeInput;return combatStyle==='SHIELD'&&!!m&&m.phase==='guard'&&at>=m.guardFrom&&at<m.guardUntil-1e-7;
+}
+function guardianAccrue(t){
+ const m=meleeInput;if(!m||m.guardFrom===undefined)return;
+ const end=Math.min(t,m.guardUntil),seconds=Math.max(0,end-m.accounted)/1000;
+ if(seconds<=0)return;
+ m.accounted=end;const prior=guardianGauge;guardianGauge=clamp(guardianGauge+seconds*GUARDIAN.gaugePerSecond,0,100);
+ if(guardianGauge>=100-1e-7)guardianGauge=100;
+ if(prior<100&&guardianGauge===100){meleeSound('guard.ready');flash('HOWLING GEYSER READY',.9);}
+}
+function guardianInputTick(t){
+ const m=meleeInput;if(!m)return;
+ if(m.phase==='tap'&&t>=m.at+GUARDIAN.tapHold*1000){
+  m.phase='guard';m.guardFrom=m.at+GUARDIAN.tapHold*1000;m.guardUntil=m.guardFrom+GUARDIAN.guardTime*1000;m.accounted=m.guardFrom;
+  m.samples=[{x:m.lastX,y:m.lastY,t}];m.lastMotionAt=t;guardianContacts=[];meleeSound('guard.open');
+ }
+ if(m.phase==='guard'){
+  guardianAccrue(t);
+  if(t+1e-7>=m.guardUntil){guardianAccrue(m.guardUntil);m.phase='expired';guardianContacts=[];m.samples=[];}
+  else guardianContacts=guardianContacts.filter(c=>t-c.at<=GUARDIAN.reflectWindow*1000);
+ }
+}
+function guardianDrag(e){
+ const m=meleeInput;if(!m)return;
+ const t=performance.now(),scale=400/Math.max(1,Math.min(viewWidth,viewHeight));guardianInputTick(t);
+ m.travel=Math.max(m.travel,Math.hypot(e.clientX-m.x,e.clientY-m.y)*scale);
+ const priorX=m.lastX,priorY=m.lastY,gap=t-(m.lastMotionAt??t);
+ m.lastX=e.clientX;m.lastY=e.clientY;
+ if(!guardianActive(t))return;
+ // A stationary hold is not part of the flick. Sample a new movement segment after idle.
+ if(priorX!==e.clientX||priorY!==e.clientY){
+  if(gap>34)m.samples=[{x:priorX,y:priorY,t:t-Math.min(32,GUARDIAN.flickWindow)}];
+  m.lastMotionAt=t;
+ }
+ m.samples=m.samples.filter(v=>t-v.t<=GUARDIAN.flickWindow);if(!m.samples.length)m.samples.push({x:priorX,y:priorY,t:t-Math.min(32,GUARDIAN.flickWindow)});
+ const p=m.samples[0],distance=Math.hypot(e.clientX-p.x,e.clientY-p.y)*scale,elapsed=Math.max(1,t-p.t);
+ if(distance>=GUARDIAN.flickDistance&&distance/elapsed>=GUARDIAN.flickSpeed){
+  guardianReflect(t);m.samples=[{x:e.clientX,y:e.clientY,t}];
+ }else{m.samples.push({x:e.clientX,y:e.clientY,t});if(m.samples.length>12)m.samples.shift();}
+}
+function guardianRelease(e){
+ guardianDrag(e);const m=meleeInput;if(!m)return;
+ const tap=m.phase==='tap'&&m.travel<=GUARDIAN.tapTravel;meleeInput=null;guardianContacts=[];
+ if(tap)guardianTap();
+}
+function guardianThreat(kind,amount){
+ // No consumer in solo mode: future enemy threat table can subscribe to this event record.
+ guardianThreatEvents.push({attacker:'player',target:'cube-core',kind,amount,time:now});
+ if(guardianThreatEvents.length>GUARDIAN.threatLimit)guardianThreatEvents.shift();
+}
+function guardianAttack(kind,amount,healGain,profile,event){
+ if(!playing)return false;guardianThreat(kind,GUARDIAN.threat[kind]);return meleeDamage(amount,{credited:false},healGain,profile,event,GUARD_COLOR);
+}
+function guardianTap(){
+ if(!playing||now-guardianLast<GUARDIAN.recovery)return;guardianLast=now;camera();
+ const hit=meleeSurface()<=GUARDIAN.range,p=hit?bossPos:add(eye,mul(fwd,2.1));meleeFxAdd('guardStrike',p,.38);
+ if(hit)guardianAttack('normal',GUARDIAN.damage,GUARDIAN.healNormal,'hit','guard.hit');else meleeSound('blade.swing');
+}
+function guardianIncoming(amount,dir,source,kind,at){
+ const m=meleeInput;
+ // Keep the exact contact interval, even if the frame ends just after guard expiry.
+ if(!m||m.guardFrom===undefined||at<m.guardFrom||at>=m.guardUntil-1e-7)return amount;
+ const p=add(eye,mul(norm(dir),-.65));
+ if(source&&guardianContactIds.has(source))return 0;
+ if(source)guardianContactIds.add(source);
+ if(source&&kind!=='rush')source.meleeBroken=true;
+ meleeFxAdd('guardBlock',p,.42);responseBurst('guard',p,GUARD_COLOR,48,3.5);meleeSound('guard.block');flash('FULL GUARD',.4);
+ if(source&&['wall','shot','drop'].includes(kind)&&guardianActive()&&performance.now()-at<=GUARDIAN.reflectWindow*1000){
+  guardianContacts.push({id:++guardianContactSerial,at,amount,pos:p.slice()});if(guardianContacts.length>8)guardianContacts.shift();
+  // An idle pointer's last movement may be much older than the contact. Anchor the next flick here.
+  m.samples=[{x:m.lastX,y:m.lastY,t:at}];
+ }
+ return 0;
+}
+function guardianReflect(t){
+ if(!guardianActive(t))return false;
+ guardianContacts=guardianContacts.filter(c=>t>=c.at&&t-c.at<=GUARDIAN.reflectWindow*1000);
+ const c=guardianContacts.pop();if(!c)return false;
+ flash('JUST REFLECT',.8);meleeFxAdd('reflect',c.pos,.48,{end:bossPos.slice()});
+ guardianAttack('reflect',c.amount*GUARDIAN.reflectMultiplier,GUARDIAN.healReflect,'weak','guard.reflect');return true;
+}
+function guardianGeyser(){
+ if(!playing||combatStyle!=='SHIELD'||guardianGauge<100)return false;camera();
+ if(meleeSurface()>GUARDIAN.geyserRange)return false;
+ guardianGauge=0;flash('HOWLING GEYSER',1);meleeFxAdd('geyser',V(bossPos[0],.05,bossPos[2]),GUARDIAN.geyserTime);
+ guardianAttack('geyser',GUARDIAN.geyserDamage,GUARDIAN.healGeyser,'explosion','guard.geyser');return true;
+}
+function guardianBand(p,axis,r,width,color,alpha,segments=40){
+ if(SPECTACLE.enabled)spectacleBand(p,axis,r,width,color,alpha,segments);else responseRing(p,axis,r,col(color,alpha),segments);
+}
+function guardianDraw(){
+ if(guardianActive()){
+  const p=add(eye,mul(fwd,1.25)),r=.96+.035*Math.sin(now*5),pts=[];
+  for(let j=0;j<6;j++){const a=j*TAU/6+Math.PI/6;pts.push(add(p,add(mul(right,r*Math.cos(a)),mul(up,r*Math.sin(a)))));}
+  for(let j=0;j<6;j++){const a=pts[j],b=pts[(j+1)%6];tri(T,p,a,b,col(GUARD_COLOR,.045));beam(a,b,.055,col(GUARD_COLOR,.72));line(a,b,col(white,.50));}
+  guardianBand(p,fwd,r*.87,.045,GUARD_COLOR,.65);guardianBand(p,fwd,r*1.16,.025,GUARD_COLOR,.30);
+  for(let j=0;j<30;j++){const a=j*TAU/30+now*.8;const q=add(p,add(mul(right,Math.cos(a)*r*1.12),mul(up,Math.sin(a)*r*1.12)));magiPoint(q,col(GUARD_COLOR,.50),2.2);}
+ }
+ meleeFx=meleeFx.filter(e=>now-e.at<e.duration);
+ for(const e of meleeFx){
+  const t=clamp((now-e.at)/e.duration,0,1),a=(1-t)**1.25,p=e.pos,c=GUARD_COLOR;
+  if(e.kind==='reflect'){
+   const end=e.end,q=mix(p,end,smoothUnit(t/.38));beam(p,q,.29,col(c,.66*a));if(SPECTACLE.enabled)spectacleBeam(p,q,.13,white,.90*a);guardianBand(q,fwd,.25+t*.8,.10,c,.9*a);magiPoint(q,col(white,a),13);
+   for(let j=0;j<60;j++){const f=j/59,v=mix(p,q,f),ang=j*2.39996+now*9,w=.18*(1-f);magiPoint(add(v,add(mul(right,Math.cos(ang)*w),mul(up,Math.sin(ang)*w))),col(c,.75*a),2+j%3);}
+  }else if(e.kind==='geyser'){
+   const envelope=Math.min(1,t/.16)*(1-smoothUnit((t-.68)/.32)),height=6.8*envelope;
+   guardianBand(p,V(0,1,0),1.1+t*1.8,.20,c,.8*a);guardianBand(p,V(0,1,0),2.0+t*2,.13,white,.45*a);
+   for(let k=0;k<9;k++){let prior=null;for(let j=0;j<=30;j++){const f=j/30,angle=k*TAU/9+f*TAU*2.1-now*7.5,r=(.48+1.45*f)*(.8+.2*Math.sin(f*10+now*3)),q=add(p,V(Math.cos(angle)*r,height*f,Math.sin(angle)*r));if(prior){beam(prior,q,.26*envelope,col(c,.44*a));if(SPECTACLE.enabled)spectacleBeam(prior,q,.09*envelope,white,.64*a);}prior=q;}}
+   for(let j=0;j<200;j++){const f=(j*.618033+now*1.15)%1,angle=j*2.39996+now*5,r=(.45+1.7*f)*(j%7/7+.25);magiPoint(add(p,V(Math.cos(angle)*r,height*f,Math.sin(angle)*r)),col(mix(c,white,j%4/4),.78*a*envelope*(1-f*.6)),2+j%4);}
+   beam(p,add(p,V(0,height+.01,0)),.72*envelope,col(c,.28*a));magiPoint(add(p,V(0,.45,0)),col(white,a*envelope),22);
+  }else{const r=.18+t*(e.kind==='guardBlock'?2.0:2.5);guardianBand(p,fwd,r,.14,c,.82*a);guardianBand(p,fwd,r*.78,.07,white,.76*a);magiPoint(p,col(c,.80*a),12);for(let j=0;j<50;j++){const angle=j*2.39996,q=add(p,add(mul(right,Math.cos(angle)*r),mul(up,Math.sin(angle)*r)));magiPoint(q,col(c,.65*a),2+j%3);}}
+ }
+}
+function guardianHud(){
+ const active=playing&&combatStyle==='SHIELD',m=meleeInput,guard=active&&guardianActive();
+ $('bladeChoice').hidden=true;$('guardianHud').hidden=!active;$('chooseGeyser').hidden=!active||guardianGauge<100;
+ if(!active)return;
+ $('guardianPercent').textContent=Math.floor(guardianGauge+1e-7)+'%';$('guardianFill').style.width=guardianGauge+'%';
+ $('chooseGeyser').disabled=meleeSurface()>GUARDIAN.geyserRange;
+ const left=guard?Math.max(0,(m.guardUntil-performance.now())/1000):0;
+ $('weak').textContent=guardianGauge===100?($('chooseGeyser').disabled?'GEYSER / APPROACH':'GEYSER / READY'):guard?'QUANTUM BARRIER':'GUARDIAN / STANDBY';
+ $('chargeText').textContent=guard?'FULL GUARD / '+left.toFixed(1)+'s':m?.phase==='expired'?'GUARD LIMIT / RELEASE':'SHIELD / READY';$('chargeText').style.color='#83e5d0';$('chargebar').style.background='#65ffc5';$('chargebar').style.width=clamp(left/GUARDIAN.guardTime,0,1)*100+'%';
 }
 function cancelMagi(){magiInput=null;magiPending=null;stopMagiVoices(true);$('magiChoice').hidden=true;}
 function resetMagi(){cancelMagi();stopMagiVoices();magiEvents=[];magiFx=[];magiImpacts=[];magiBurn=null;magiGravityDot=null;magiGravityUntil=0;}
@@ -1790,7 +1928,7 @@ function safeStart(e){return e.clientX>=viewX+safe[3]&&e.clientX<viewX+viewWidth
 function prevent(e){if(e.cancelable)e.preventDefault();}
 function capture(id){try{canvas.setPointerCapture(id);return true;}catch{return false;}}
 function dropCapture(id){if(id==null)return;try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch{}}
-function cancelInputs(){meleeCancel();stopCollapseAudio();qaStopAll();cancelMagi();dashInput=null;if(dashMobile||dashMotion||mobileReadyAt!==null){dashMotion=null;mobileReadyAt=null;dash=0;dashCD=0;}dipRelease=null;resetResponse();let a=aimPointer,m=mover?.id;aimPointer=null;aimInput=null;mover=null;charging=false;charge=0;keys.clear();clearAimTrail();dropCapture(a);dropCapture(m);}
+function cancelInputs(){meleeCancel();if(combatStyle==='SHIELD'){guardianGauge=0;guardianContactIds=new WeakSet();}stopCollapseAudio();qaStopAll();cancelMagi();dashInput=null;if(dashMobile||dashMotion||mobileReadyAt!==null){dashMotion=null;mobileReadyAt=null;dash=0;dashCD=0;}dipRelease=null;resetResponse();let a=aimPointer,m=mover?.id;aimPointer=null;aimInput=null;mover=null;charging=false;charge=0;keys.clear();clearAimTrail();dropCapture(a);dropCapture(m);}
 function end(e,cancel=false){
   let id=e.pointerId;
   if(mover&&mover.id===id){const m=mover;mover=null;if(cancel){dashInput=null;if(dashMotion)stopMotion(performance.now(),true);dipRelease=null;clearMotionResponse();}else finishShortPress(m,e);dropCapture(id);return;}
@@ -1888,7 +2026,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelInpu
 document.addEventListener('click',bgmGesture,true);
 document.addEventListener('keydown',bgmGesture,true);
 canvas.addEventListener('wheel',e=>{if(playing){e.preventDefault();moveBy(0,chargeMovementLimited()?clamp(e.deltaY*.008,-MOVEMENT.moveRadialSpeed*walkRunStrength(MOVEMENT.driveStart)*dt,MOVEMENT.moveRadialSpeed*walkRunStrength(MOVEMENT.driveStart)*dt):e.deltaY*.008);}},{passive:false});
-$('chooseStorm').onclick=()=>bladeSelect('storm');$('chooseBreak').onclick=()=>bladeSelect('break');$('chooseRay').onclick=()=>magiSelect('ray');$('chooseBurn').onclick=()=>magiSelect('burn');$('chooseGravity').onclick=()=>magiSelect('gravity');
+$('chooseGeyser').onclick=guardianGeyser;$('chooseStorm').onclick=()=>bladeSelect('storm');$('chooseBreak').onclick=()=>bladeSelect('break');$('chooseRay').onclick=()=>magiSelect('ray');$('chooseBurn').onclick=()=>magiSelect('burn');$('chooseGravity').onclick=()=>magiSelect('gravity');
 $('enter').onclick=gateEnter;$('gateBack').onclick=gateBack;
 for(const [style,info] of Object.entries(CLASS_INFO))$('select'+info.card).onclick=()=>{if(gatePage==='gate'){gateSelect(style);bgmLobby();}};
 $('styleMenu').onclick=()=>{if(gatePage!=='battle')return;playing=false;resetDestruction();finishStress();resetMagi();resetResponse();cancelInputs();clearDamageNumbers();gateSelection=combatStyle;openClassGate();};
