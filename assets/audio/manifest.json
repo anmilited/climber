@@ -1,0 +1,156 @@
+{
+  "chime": {
+    "path": "assets/audio/chime.mp3",
+    "source": "きらーん1.mp3",
+    "bytes": 55796,
+    "duration": 2.299,
+    "git_blob_sha": "523028bb476baad15f90942deaeca59d5fea4765"
+  },
+  "aura-start": {
+    "path": "assets/audio/aura-start.mp3",
+    "source": "オーラ1.mp3",
+    "bytes": 228204,
+    "duration": 9.482,
+    "git_blob_sha": "68f6529c508f55bbbdc8f723054dd405428a0fe5"
+  },
+  "aura-max": {
+    "path": "assets/audio/aura-max.mp3",
+    "source": "オーラ2.mp3",
+    "bytes": 100224,
+    "duration": 4.101,
+    "git_blob_sha": "9f91299d9a3bd2a6565b25c3602e732ec1fe51be"
+  },
+  "glass": {
+    "path": "assets/audio/glass.mp3",
+    "source": "ガラスが割れる2.mp3",
+    "bytes": 31680,
+    "duration": 1.296,
+    "git_blob_sha": "9f99cce65e9b865f08d8ca7a47ff1c8e8fc45e1f"
+  },
+  "kick": {
+    "path": "assets/audio/kick.mp3",
+    "source": "キックの素振り3.mp3",
+    "bytes": 25920,
+    "duration": 1.056,
+    "git_blob_sha": "16b6e98db3622a93f55c6ffb880a57ca770773ac"
+  },
+  "select": {
+    "path": "assets/audio/select.mp3",
+    "source": "キャンセル5.mp3",
+    "bytes": 16299,
+    "duration": 0.653,
+    "git_blob_sha": "8c7bd5cd1cb03da21f9778dfed876e6db07c470a"
+  },
+  "wall": {
+    "path": "assets/audio/wall.mp3",
+    "source": "ショット.mp3",
+    "bytes": 21315,
+    "duration": 0.862,
+    "git_blob_sha": "c6b0415d803febc26c642b6fc2ff54860a0bd7da"
+  },
+  "rush": {
+    "path": "assets/audio/rush.mp3",
+    "source": "ショット命中.mp3",
+    "bytes": 13791,
+    "duration": 0.549,
+    "git_blob_sha": "047c2a51abe3728974107e7f14a80620c612f13c"
+  },
+  "windup": {
+    "path": "assets/audio/windup.mp3",
+    "source": "パワーアップ.mp3",
+    "bytes": 23195,
+    "duration": 0.94,
+    "git_blob_sha": "b8b23cf033f8bc753b7205f3e2e980dac3faecdd"
+  },
+  "freeze": {
+    "path": "assets/audio/freeze.mp3",
+    "source": "パンチの風切り音（スローモーション）2.mp3",
+    "bytes": 55168,
+    "duration": 2.247,
+    "git_blob_sha": "0d083f2566092034ae524c7907e44cd6cb9052c1"
+  },
+  "beam": {
+    "path": "assets/audio/beam.mp3",
+    "source": "ビーム砲1.mp3",
+    "bytes": 84635,
+    "duration": 3.5,
+    "git_blob_sha": "f3578bcf7cbdf4139c50b8245c1478894a81e896"
+  },
+  "robot-heavy": {
+    "path": "assets/audio/robot-heavy.mp3",
+    "source": "ロボットを強く殴る1.mp3",
+    "bytes": 22400,
+    "duration": 0.816,
+    "git_blob_sha": "5748ecc16a213663af3436cb88fb65641582c32d"
+  },
+  "robot-hit": {
+    "path": "assets/audio/robot-hit.mp3",
+    "source": "ロボットを殴る2.mp3",
+    "bytes": 26496,
+    "duration": 1.032,
+    "git_blob_sha": "1a789075a37c46fee037fbf1685374f3fae624e4"
+  },
+  "just": {
+    "path": "assets/audio/just.mp3",
+    "source": "刀で打ち合う3.mp3",
+    "bytes": 15672,
+    "duration": 0.627,
+    "git_blob_sha": "f45687fd111af647d20db68a73a0c2f63fd0569d"
+  },
+  "heal": {
+    "path": "assets/audio/heal.mp3",
+    "source": "回復魔法1.mp3",
+    "bytes": 51408,
+    "duration": 2.116,
+    "git_blob_sha": "7b3d8a2e4053e3454359ad5e701617168d2cc55e"
+  },
+  "gravity": {
+    "path": "assets/audio/gravity.mp3",
+    "source": "暗黒魔法.mp3",
+    "bytes": 100936,
+    "duration": 4.18,
+    "git_blob_sha": "8f162c8ff3b3545706e65e383bd54d967c2793f3"
+  },
+  "orb": {
+    "path": "assets/audio/orb.mp3",
+    "source": "気弾1.mp3",
+    "bytes": 37615,
+    "duration": 1.541,
+    "git_blob_sha": "3a977503ed91826fd0e2ad21e2abdc3c866f273c"
+  },
+  "ray": {
+    "path": "assets/audio/ray.mp3",
+    "source": "氷魔法3.mp3",
+    "bytes": 67081,
+    "duration": 2.769,
+    "git_blob_sha": "93b6cc4455078ded8fbb84277d080b5e7f9adb2e"
+  },
+  "bound-ready": {
+    "path": "assets/audio/bound-ready.mp3",
+    "source": "決定ボタンを押す16.mp3",
+    "bytes": 41377,
+    "duration": 1.698,
+    "git_blob_sha": "3889897e57ad5f0b24e5aab77734d341eda41b7a"
+  },
+  "fire": {
+    "path": "assets/audio/fire.mp3",
+    "source": "火炎魔法2.mp3",
+    "bytes": 85888,
+    "duration": 3.474,
+    "git_blob_sha": "8b390381c185d6272077c46f71b8fd6d9d8b9546"
+  },
+  "evade": {
+    "path": "assets/audio/evade.mp3",
+    "source": "高速移動.mp3",
+    "bytes": 31346,
+    "duration": 1.28,
+    "git_blob_sha": "1caea8765d9fca8b0dd5302630f49edbc6e148a7"
+  },
+  "cast": {
+    "path": "assets/audio/cast.mp3",
+    "source": "魔法陣を展開.mp3",
+    "bytes": 85262,
+    "duration": 3.527,
+    "git_blob_sha": "e914355f2b7d2e50ad6afeb0f909f6a93bb30b49"
+  }
+}
