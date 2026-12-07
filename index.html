@@ -676,8 +676,8 @@ function selectCombatStyle(style){
  if(playing)return;combatStyle=style;
  $('selectSnipe').setAttribute('aria-pressed',String(style==='SNIPE'));$('selectMagi').setAttribute('aria-pressed',String(style==='MAGI'));
  $('combatStyle').textContent=style;$('styleIndex').textContent='COMBAT STYLE / '+(style==='MAGI'?'02':'01');
- $('intro').innerHTML=style==='MAGI'?'PC：WASD・左クリック長押し・ドラッグ<br>スマホ：右下長押し → 魔法陣をボスの足元へ → 離して発動<br>最大チャージ：魔法陣を固定 → 3秒以内に魔法をタップ':'PC：WASD・マウス長押し・SPACE<br>スマホ：左下で引っ張ってホールド移動・フリック回避、右下で長押し・相対照準・射撃';
- $('hint').textContent=style==='MAGI'?'長押し → 魔法陣を移動 → リリース / MAX：魔法をタップ':'WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避';
+ $('intro').innerHTML=style==='MAGI'?'PC：WASD・左クリック長押し・ドラッグ<br>スマホ：右下長押し → 魔法陣をボスの足元へ → 離して発動<br>最大チャージ後も位置調整 → 指を離して設置 → 3秒以内に魔法をタップ':'PC：WASD・マウス長押し・SPACE<br>スマホ：左下で引っ張ってホールド移動・フリック回避、右下で長押し・相対照準・射撃';
+ $('hint').textContent=style==='MAGI'?'長押し → 魔法陣を移動 → リリース / MAX：離して設置 → 魔法をタップ':'WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避';
 }
 function cancelMagi(){magiInput=null;magiPending=null;stopMagiVoices(true);$('magiChoice').hidden=true;}
 function resetMagi(){cancelMagi();stopMagiVoices();magiEvents=[];magiFx=[];magiImpacts=[];magiBurn=null;magiGravityUntil=0;}
@@ -752,7 +752,7 @@ function magiLock(){
  if(!magiInput||magiPending)return;
  camera();magiClamp();
  magiPending={pos:magiInput.pos.slice(),deadline:performance.now()+MAGI.selectWindow*1000};
- // MAX ends the hold, but leaves an independently placed circle for the tap.
+ // Only a valid release at MAX places the circle and starts the selection window.
  const id=aimPointer;magiInput=null;aimPointer=null;aimInput=null;charging=false;charge=0;
  $('magiChoice').hidden=false;dropCapture(id);
 }
@@ -767,6 +767,7 @@ function magiSchedule(kind,amount,delay,cast){magiEvents.push({kind,amount,at:no
 function magiRelease(){
  if(!magiInput)return;magiUpdateCharge(now+clamp((performance.now()-prev)/1000,0,.05));
  const m=magiInput;if(!m)return;camera();magiClamp();
+ if(m.level===3){magiLock();return;}
  const kind=m.level===1?'orbs':m.level===2?'explosion':null,pos=m.pos.slice();cancelMagi();
  if(kind)magiCast(kind,pos);
 }
@@ -787,7 +788,7 @@ function magiDamage(kind,amount,cast){
  magiSound(kind);
  if(bhp<=0){won=true;playing=false;walls=[];finishStress();burst(bossPos,blue,180,7);flash('CORE DESTROYED',30);audio(420,.65,'triangle',860,.1);}
 }
-function magiUpdateCharge(time){const m=magiInput;if(!m||!charging)return;const elapsed=Math.max(0,time-m.at),l=Math.max(m.level,magiLevel(elapsed));if(l!==m.level){m.level=l;magiSound('level'+l);}charge=clamp(elapsed/MAGI.levels[2],0,1);camera();magiClamp();if(l===3)magiLock();}
+function magiUpdateCharge(time){const m=magiInput;if(!m||!charging)return;const elapsed=Math.max(0,time-m.at),l=Math.max(m.level,magiLevel(elapsed));if(l!==m.level){m.level=l;magiSound('level'+l);}charge=clamp(elapsed/MAGI.levels[2],0,1);camera();magiClamp();}
 function magiTick(){
  const m=magiInput;
  magiExpire();if(m&&charging)magiUpdateCharge(now);
@@ -882,8 +883,8 @@ function magiHud(){
  $('magiChoice').hidden=!ready;
  $('weak').textContent=magiHeld()?'GRAVITY LOCK / '+Math.max(0,magiGravityUntil-now).toFixed(1)+'s':magiBurn?'QUANTUM BURN':'QUANTUM CASTING';
  const left=ready?Math.max(0,(magiPending.deadline-performance.now())/1000):0;
- $('chargeText').textContent=ready?'SELECT MAGIC / '+left.toFixed(1)+'s':!m?'MAGI / READY':'MAGI / '+(l?'Lv.'+l:'CHARGING');
- const color=ready?'#fff1c8':l===2?'#b99aff':'#83e6ff';$('chargeText').style.color=color;$('chargebar').style.background=color;
+ $('chargeText').textContent=ready?'SELECT MAGIC / '+left.toFixed(1)+'s':!m?'MAGI / READY':l===3?'MAX / RELEASE TO PLACE':'MAGI / '+(l?'Lv.'+l:'CHARGING');
+ const color=ready||l===3?'#fff1c8':l===2?'#b99aff':'#83e6ff';$('chargeText').style.color=color;$('chargebar').style.background=color;
  if(ready)$('chargebar').style.width=clamp(left/MAGI.selectWindow,0,1)*100+'%';
 }
 const DAMAGE_HUD=Object.freeze({
