@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#030710"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CLIMBER"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>CLIMBER // Phase 3.1.1</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#030710"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CLIMBER"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>CLIMBER // Phase 3.2</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030710;color:#d9faff;font-family:Arial,'Helvetica Neue',sans-serif;touch-action:none;user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#hud{position:fixed;inset:0;pointer-events:none;padding:max(18px,env(safe-area-inset-top)) 24px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at center,transparent 48%,#02061055 100%)}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.brand{font-weight:300;font-size:clamp(18px,3.2vw,32px);letter-spacing:.28em;text-shadow:0 0 15px #31d7ff}.micro{font-size:9px;letter-spacing:.23em;color:#78a9c1;line-height:1.6}.boss{width:min(44vw,390px);text-align:center}.bossname{font-size:13px;letter-spacing:.25em;margin:4px 0 9px}.bar{height:5px;background:#234356;overflow:hidden;transform:skew(-16deg);box-shadow:0 0 12px #155b7140}.bar i{display:block;height:100%;width:100%;background:#ff456f;box-shadow:0 0 12px #ff426e;transition:width .15s}.vital .bar i{background:#58f8d4;box-shadow:0 0 12px #4af5cb}.tools{display:flex;gap:8px;pointer-events:auto}button{font:inherit;color:#bdebf7;border:1px solid #3b718a;background:#071824b5;letter-spacing:.1em;cursor:pointer;border-radius:0;padding:9px 11px;touch-action:none}button:active{background:#19536b}button:disabled{opacity:.45;cursor:default}.bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}.vital{width:min(29vw,220px)}.vital strong{font-size:22px;font-weight:300;letter-spacing:.12em}.heal{pointer-events:auto;width:62px;height:62px;border-radius:50%;position:relative;border:1px solid #416965;background:radial-gradient(circle,#0f393b,#06141c);display:grid;place-items:center;padding:0;overflow:hidden}.heal svg{position:absolute;inset:0;width:100%;height:100%}.heal b{font-size:27px;font-weight:300;color:#78fbd0}.heal small{position:absolute;bottom:5px;font-size:8px;letter-spacing:.07em}.heal.ready{box-shadow:0 0 20px #4ef8c980}.style{text-align:right;letter-spacing:.27em;font-size:20px}.status{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);text-align:center;white-space:nowrap;letter-spacing:.25em;font-size:11px;color:#91ddf6;text-shadow:0 0 12px currentColor}.chargebar{width:122px;height:2px;background:#253b4e;margin:8px auto}.chargebar i{height:100%;display:block;background:#70dcff;width:0%;box-shadow:0 0 12px currentColor}.notice{position:absolute;top:24%;left:50%;transform:translate(-50%,-50%);font-size:clamp(16px,3vw,28px);letter-spacing:.28em;text-align:center;color:#c9fbff;text-shadow:0 0 18px #4bf6ff;opacity:0;transition:opacity .12s}.hint{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);text-align:center;color:#7faabb;font-size:10px;white-space:nowrap;letter-spacing:.08em}#overlay{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#07152399,#02060dd9);z-index:3;padding:24px}.panel{max-width:460px;width:100%;text-align:center;border-top:1px solid #52cfee88;border-bottom:1px solid #52cfee88;padding:32px 18px;background:#06131caa;box-shadow:0 0 65px #1a6c9820}.logo{font-size:clamp(40px,8vw,66px);font-weight:300;letter-spacing:.23em;margin-right:-.23em;text-shadow:0 0 24px #36ceff}.tag{font-size:10px;letter-spacing:.3em;color:#a0d8ef;margin:12px 0 28px}.panel p{font-size:13px;line-height:1.8;color:#a1bfce}.panel button{padding:14px 28px;margin:12px 0 0;border-color:#69d8f8;box-shadow:0 0 18px #41c9ff30}.towerMark{font-size:32px;color:#7ee5ff;letter-spacing:.12em;text-shadow:0 0 20px #39d9ff}.fade{display:none!important}@media(max-width:600px){#hud{padding: max(15px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))}.top{gap:8px}.brand{font-size:16px;letter-spacing:.18em}.boss{width:43vw}.bossname{font-size:10px}.tools{gap:3px}.tools button{font-size:9px;padding:6px}.micro{font-size:8px;letter-spacing:.12em}.style{font-size:15px}.hint{bottom:12%;font-size:9px}.status{bottom:23%;font-size:10px}.vital strong{font-size:18px}}
 
 /* Phase 1: game-surface gesture protection; buttons retain normal clicks. */
@@ -52,7 +52,7 @@ html,body{overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callou
 #clearPresentation .clearBracket{position:absolute;top:0;bottom:0;width:13px;border-block:1px solid #8de7ff77}
 #clearPresentation .clearBracket:first-child{left:0;border-left:1px solid #8de7ff77}#clearPresentation .clearBracket:nth-child(2){right:0;border-right:1px solid #8de7ff77}
 @media(orientation:landscape) and (max-height:550px){#clearPresentation{padding:13px 8px}#clearPresentation .clearMain{font-size:clamp(18px,3vw,28px)}#clearPresentation .clearSub{margin-top:8px}}
-</style></head><body><div id="safeInsets" aria-hidden="true"></div><canvas id="view"></canvas><div id="hud"><div class="top"><div><div class="brand">CLIMBER</div><div class="micro">PHASE 03.1.1 / QUANTUM COLLAPSE</div></div><div class="boss"><div class="micro" id="floorHud">FLOOR 001 // CORE</div><div class="bossname" id="bossname">CUBE CORE</div><div class="bar"><i id="bossbar"></i></div><div class="micro" id="weak">WEAK POINT 00 / 04</div></div><div class="tools"><button id="sound">SOUND ON</button><button id="reset">RESET</button><button id="fullscreen" type="button" aria-label="全画面表示" title="全画面表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreenIcon" d="M9 3H3V9 M15 3H21V9 M3 15V21H9 M21 15V21H15"/></svg></button></div></div><div id="viewHelp" hidden role="status"><button id="viewHelpClose" type="button" aria-label="閉じる">×</button><span id="viewHelpText"></span></div><div id="damageLayer" aria-hidden="true"></div><div id="clearPresentation" role="status" aria-live="polite" hidden><i class="clearBracket" aria-hidden="true"></i><i class="clearBracket" aria-hidden="true"></i><div class="clearMain">ENEMY ELIMINATED</div><div class="clearSub" id="clearFloor">FLOOR 001 / CLEARED</div></div><div class="notice" id="notice"></div><div id="magiChoice" hidden role="group" aria-label="最大魔法を発動"><button id="chooseRay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v13m-3-4 3 4 3-4M12 1v19m-3-4 3 4 3-4M19 3v13m-3-4 3 4 3-4"/></svg><span>SHINING RAY</span></button><button id="chooseBurn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 1 1-14 0c0-4 3-7 4-9 0 4 2 5 3 6 2-3 2-6 0-10Z"/><path d="M12 14c-3 3-3 6 0 7 3-1 3-4 0-7Z"/></svg><span>BURNING<br>EXPLOSION</span></button><button id="chooseGravity" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-45 12 12)"/></svg><span>GRAVITY</span></button></div><div class="status"><span id="chargeText">SNIPE / READY</span><div class="chargebar"><i id="chargebar"></i></div></div><div class="hint" id="hint">WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避</div><div class="bottom"><div class="vital"><div class="micro">VITAL INTEGRITY</div><strong id="hptext">100 / 100</strong><div class="bar"><i id="hpbar"></i></div></div><button id="heal" class="heal" disabled aria-label="回復"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#1c5255" stroke-width="2"/><circle id="healring" cx="32" cy="32" r="28" fill="none" stroke="#64f8d0" stroke-width="3" stroke-dasharray="0 176" transform="rotate(-90 32 32)"/></svg><b>+</b><small id="healtext">0%</small></button><div class="style"><span id="combatStyle">SNIPE</span><div class="micro" id="styleIndex">COMBAT STYLE / 01</div><button id="styleMenu" type="button">STYLE</button></div></div></div><div id="overlay"><div class="panel"><div class="towerMark">◇</div><div class="logo">CLIMBER</div><div class="tag">ASCEND BEYOND YOUR LIMITS.</div><p>PHASE 03.1.1 // QUANTUM COLLAPSE<br>光の空間で旋回し、弱点を撃ち抜く。</p><div id="styleSelect"><button id="selectSnipe" type="button" aria-pressed="true">SNIPE</button><button id="selectMagi" type="button" aria-pressed="false">MAGI</button></div><button id="start">ENTER THE CORE</button><p id="intro" style="font-size:11px">PC：WASD・マウス長押し・SPACE<br>スマホ：左下で引っ張ってホールド移動・フリック回避、右下で長押し・相対照準・射撃</p></div></div>
+</style></head><body><div id="safeInsets" aria-hidden="true"></div><canvas id="view"></canvas><div id="hud"><div class="top"><div><div class="brand">CLIMBER</div><div class="micro">PHASE 03.2 / QUANTUM SOUNDTRACK</div></div><div class="boss"><div class="micro" id="floorHud">FLOOR 001 // CORE</div><div class="bossname" id="bossname">CUBE CORE</div><div class="bar"><i id="bossbar"></i></div><div class="micro" id="weak">WEAK POINT 00 / 04</div></div><div class="tools"><button id="sound">SOUND ON</button><button id="reset">RESET</button><button id="fullscreen" type="button" aria-label="全画面表示" title="全画面表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreenIcon" d="M9 3H3V9 M15 3H21V9 M3 15V21H9 M21 15V21H15"/></svg></button></div></div><div id="viewHelp" hidden role="status"><button id="viewHelpClose" type="button" aria-label="閉じる">×</button><span id="viewHelpText"></span></div><div id="damageLayer" aria-hidden="true"></div><div id="clearPresentation" role="status" aria-live="polite" hidden><i class="clearBracket" aria-hidden="true"></i><i class="clearBracket" aria-hidden="true"></i><div class="clearMain">ENEMY ELIMINATED</div><div class="clearSub" id="clearFloor">FLOOR 001 / CLEARED</div></div><div class="notice" id="notice"></div><div id="magiChoice" hidden role="group" aria-label="最大魔法を発動"><button id="chooseRay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v13m-3-4 3 4 3-4M12 1v19m-3-4 3 4 3-4M19 3v13m-3-4 3 4 3-4"/></svg><span>SHINING RAY</span></button><button id="chooseBurn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 1 1-14 0c0-4 3-7 4-9 0 4 2 5 3 6 2-3 2-6 0-10Z"/><path d="M12 14c-3 3-3 6 0 7 3-1 3-4 0-7Z"/></svg><span>BURNING<br>EXPLOSION</span></button><button id="chooseGravity" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-45 12 12)"/></svg><span>GRAVITY</span></button></div><div class="status"><span id="chargeText">SNIPE / READY</span><div class="chargebar"><i id="chargebar"></i></div></div><div class="hint" id="hint">WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避</div><div class="bottom"><div class="vital"><div class="micro">VITAL INTEGRITY</div><strong id="hptext">100 / 100</strong><div class="bar"><i id="hpbar"></i></div></div><button id="heal" class="heal" disabled aria-label="回復"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#1c5255" stroke-width="2"/><circle id="healring" cx="32" cy="32" r="28" fill="none" stroke="#64f8d0" stroke-width="3" stroke-dasharray="0 176" transform="rotate(-90 32 32)"/></svg><b>+</b><small id="healtext">0%</small></button><div class="style"><span id="combatStyle">SNIPE</span><div class="micro" id="styleIndex">COMBAT STYLE / 01</div><button id="styleMenu" type="button">STYLE</button></div></div></div><div id="overlay"><div class="panel"><div class="towerMark">◇</div><div class="logo">CLIMBER</div><div class="tag">ASCEND BEYOND YOUR LIMITS.</div><p>PHASE 03.2 // QUANTUM SOUNDTRACK<br>光の空間で旋回し、弱点を撃ち抜く。</p><div id="styleSelect"><button id="selectSnipe" type="button" aria-pressed="true">SNIPE</button><button id="selectMagi" type="button" aria-pressed="false">MAGI</button></div><button id="start">ENTER THE CORE</button><p id="intro" style="font-size:11px">PC：WASD・マウス長押し・SPACE<br>スマホ：左下で引っ張ってホールド移動・フリック回避、右下で長押し・相対照準・射撃</p></div></div>
 <script>
 (()=>{'use strict';const $=s=>document.getElementById(s),canvas=$('view'),gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl){$('intro').textContent='WebGLを利用できません。ブラウザの設定をご確認ください。';$('start').disabled=true;return;}
 const V=(x=0,y=0,z=0)=>[x,y,z], add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(a,k)=>a.map(x=>x*k), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),norm=a=>mul(a,1/(len(a)||1)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),rot=(p,a)=>[p[0]*Math.cos(a)+p[2]*Math.sin(a),p[1],-p[0]*Math.sin(a)+p[2]*Math.cos(a)],TAU=Math.PI*2;
@@ -91,6 +91,79 @@ function audioBus(){
   master.gain.value=muted?0:SOUNDSCAPE.master;sfx.gain.value=SOUNDSCAPE.sfx;ambient.gain.value=SOUNDSCAPE.ambient;bgm.gain.value=SOUNDSCAPE.bgm;
   sfx.connect(master);ambient.connect(master);bgm.connect(master);master.connect(ac.destination);soundBus={master,sfx,ambient,bgm};
  }return soundBus;
+}
+// Phase 3.2 soundtrack: a single streaming media element, independent from SE/ambient.
+ // Track paths and per-track gains mirror bgm_manifest.json; embedded for synchronous iOS gestures.
+const BGM_LIBRARY=Object.freeze({"menu":"bgm/virtual-reality-grid.mp3","battle":["bgm/unlimited-nexus.mp3","bgm/realiation-etude.mp3","bgm/reality-emulation.mp3","bgm/raison-detre.mp3","bgm/pandemic.mp3","bgm/new-world.mp3","bgm/summer-dance.mp3","bgm/accelerator.mp3"],"gains":{"bgm/virtual-reality-grid.mp3":1,"bgm/unlimited-nexus.mp3":1,"bgm/realiation-etude.mp3":1,"bgm/reality-emulation.mp3":1,"bgm/raison-detre.mp3":1,"bgm/pandemic.mp3":1,"bgm/new-world.mp3":1,"bgm/summer-dance.mp3":1,"bgm/accelerator.mp3":1}});
+const BGM_SETTINGS=Object.freeze({enabled:!/(?:^|[?&])bgm=0(?:&|$)/.test(window.location?.search||''),menuGain:.76,battleGain:.82,clearFade:1.0});
+let bgmMode='lobby',bgmTrack=BGM_LIBRARY.menu,bgmMedia=null,bgmLoaded=null,bgmNode=null,bgmGain=null,bgmUnlocked=false,bgmPending=false,bgmGeneration=0,bgmFailed=false,bgmFade=null,bgmHidden=false;
+let bgmSeed=(Date.now()^(Math.floor(performance.now()*1000)))>>>0;
+function bgmRandomIndex(n){
+ // Never draw from the game's RNG. Rejection sampling avoids modulo bias.
+ const limit=4294967296-4294967296%n;let value;
+ do{try{const a=new Uint32Array(1);window.crypto.getRandomValues(a);value=a[0];}catch{bgmSeed=(Math.imul(bgmSeed,1664525)+1013904223)>>>0;value=bgmSeed;}}while(value>=limit);
+ return value%n;
+}
+function bgmLevel(){return clamp((bgmMode==='lobby'?BGM_SETTINGS.menuGain:BGM_SETTINGS.battleGain)*(BGM_LIBRARY.gains[bgmTrack]??1),0,1);}
+function bgmVolume(value){
+ if(bgmGain){const p=bgmGain.gain,t=ac.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(value,t);}
+ else if(bgmMedia)bgmMedia.volume=clamp(value*SOUNDSCAPE.bgm*SOUNDSCAPE.master,0,1);
+}
+function bgmEnsure(){
+ if(bgmMedia)return true;
+ try{
+  const media=new window.Audio();media.preload='none';media.loop=true;media.playsInline=true;media.setAttribute('playsinline','');media.setAttribute('webkit-playsinline','');
+  bgmMedia=media;
+  media.addEventListener('error',()=>{if(!bgmLoaded||!media.error)return;bgmFailed=true;bgmPending=false;try{media.pause();}catch{}});
+  // Web Audio gain supports independent volume on iOS, including the fade.
+  try{ac??=new (window.AudioContext||window.webkitAudioContext)();bgmNode=ac.createMediaElementSource(media);bgmGain=ac.createGain();bgmNode.connect(bgmGain);bgmGain.connect(audioBus().bgm);}catch{}
+  return true;
+ }catch{return false;}
+}
+function bgmPause(){
+ bgmGeneration++;bgmPending=false;if(bgmMedia)try{bgmMedia.pause();}catch{}
+}
+function bgmUnload(){
+ bgmPause();bgmFade=null;bgmFailed=false;
+ if(bgmMedia&&bgmLoaded){bgmLoaded=null;try{bgmMedia.removeAttribute('src');bgmMedia.load();}catch{}}
+}
+function bgmAttempt(){
+ if(!BGM_SETTINGS.enabled||!bgmUnlocked||muted||bgmHidden||document.hidden||!bgmTrack||!['lobby','battle'].includes(bgmMode)||!bgmEnsure())return;
+ if(bgmLoaded!==bgmTrack){
+  bgmUnload();bgmLoaded=bgmTrack;bgmMedia.src='./'+bgmTrack;bgmMedia.loop=true;
+ }
+ if(bgmFailed||bgmPending||!bgmMedia.paused)return;
+ bgmVolume(bgmLevel());try{if(ac?.state==='suspended')ac.resume()?.catch?.(()=>{});}catch{}
+ const token=++bgmGeneration;bgmPending=true;
+ try{const promise=bgmMedia.play();Promise.resolve(promise).then(()=>{if(token===bgmGeneration)bgmPending=false;},()=>{if(token===bgmGeneration)bgmPending=false;});}catch{if(token===bgmGeneration)bgmPending=false;}
+}
+function bgmLobby(){
+ if(bgmMode!=='lobby'||bgmTrack!==BGM_LIBRARY.menu){bgmUnload();bgmMode='lobby';bgmTrack=BGM_LIBRARY.menu;}
+ bgmUnlocked=true;bgmAttempt();
+}
+function bgmBattle(){
+ bgmUnload();bgmMode='battle';bgmTrack=BGM_LIBRARY.battle[bgmRandomIndex(BGM_LIBRARY.battle.length)];bgmUnlocked=true;bgmAttempt();
+}
+function bgmFinish(clear){
+ if(bgmMode!=='battle')return;
+ const level=bgmLevel();bgmMode=clear?'clear':'defeat';bgmTrack=null;
+ if(!clear||!bgmMedia||bgmMedia.paused||muted||document.hidden||bgmHidden){bgmUnload();return;}
+ // Leave only this element playing during the short victory fade; the new clear SE is untouched.
+ const t=performance.now(),ms=BGM_SETTINGS.clearFade*1000;
+ bgmFade={start:t,end:t+ms,level};if(bgmGain){const p=bgmGain.gain,at=ac.currentTime;if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(at);else{p.cancelScheduledValues(at);p.setValueAtTime(level,at);}p.linearRampToValueAtTime(0,at+BGM_SETTINGS.clearFade);}
+}
+function bgmTick(){
+ if(!bgmFade)return;
+ const time=performance.now(),f=clamp((bgmFade.end-time)/(bgmFade.end-bgmFade.start),0,1);
+ if(f<=0){bgmUnload();return;}if(!bgmGain)bgmVolume(bgmFade.level*f);
+}
+function bgmSuspend(){
+ if(bgmFade)bgmUnload();else bgmPause();
+}
+function bgmGesture(e){
+ // Start/reset/menu/sound buttons own their transition, so an ENTER gesture never fetches lobby first.
+ if(e?.target?.closest?.('#start,#reset,#styleMenu,#sound,#selectSnipe,#selectMagi'))return;
+ bgmUnlocked=true;bgmAttempt();
 }
 function tone(bus,freq,dur,type,end,vol,delay=0,pan=0){
  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
@@ -353,7 +426,7 @@ function completeBoss(){
  $('notice').style.opacity='0';noticeUntil=now;
  resetDestruction();destruction=collapsePrepare(spec);$('clearFloor').textContent=floorLabel(spec.floor)+' / CLEARED';collapseTick();
 }
-function flash(text,sec=.8){$('notice').textContent=text;$('notice').style.opacity=1;noticeUntil=now+sec;}function reset(){resetDestruction();$('floorHud').textContent=floorLabel(floorNumber)+' // CORE';resetMagi();resetStress();resetResponse();clearDamageNumbers();hp=100;bhp=BOSS_MAX_HP;heal=0;stun=0;attackIn=2.6;wallIndex=0;walls=[];sparks=[];shots=[];marks.forEach(m=>m.hit=false);theta=.72;radius=7.8;yaw=0;charging=false;charge=0;dash=0;dashCD=0;dashMobile=false;hurt=0;won=false;playing=true;cancelInputs();$('overlay').classList.add('fade');flash(floorLabel(floorNumber),1.1);}
+function flash(text,sec=.8){$('notice').textContent=text;$('notice').style.opacity=1;noticeUntil=now+sec;}function reset(){resetDestruction();$('floorHud').textContent=floorLabel(floorNumber)+' // CORE';resetMagi();resetStress();resetResponse();clearDamageNumbers();hp=100;bhp=BOSS_MAX_HP;heal=0;stun=0;attackIn=2.6;wallIndex=0;walls=[];sparks=[];shots=[];marks.forEach(m=>m.hit=false);theta=.72;radius=7.8;yaw=0;charging=false;charge=0;dash=0;dashCD=0;dashMobile=false;hurt=0;won=false;playing=true;cancelInputs();$('overlay').classList.add('fade');flash(floorLabel(floorNumber),1.1);bgmBattle();}
 function camera(){eye=V(Math.sin(theta)*radius,2.05,Math.cos(theta)*radius);fwd=norm(sub(V(0,2.1,0),eye));right=norm(cross(fwd,V(0,1,0)));up=cross(right,fwd)}function ray(x,y){return norm(add(fwd,add(mul(right,(x*2-1)/sx),mul(up,(1-y*2)/sy))))}function aimStart(){return add(eye,add(mul(fwd,.78),add(mul(right,.18),mul(up,-.38))))}function intersect(dir){let o=rot(sub(eye,bossPos),-yaw),d=rot(dir,-yaw),mn=-Infinity,mx=Infinity;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-7){if(Math.abs(o[i])>1.3)return null;continue;}let a=(-1.3-o[i])/d[i],b=(1.3-o[i])/d[i];mn=Math.max(mn,Math.min(a,b));mx=Math.min(mx,Math.max(a,b));}if(mx<Math.max(0,mn))return null;let t=mn>0?mn:mx;return {p:add(eye,mul(dir,t)),local:add(o,mul(d,t)),t};}function target(){let d=ray(...aim),h=intersect(d),selected=null;if(h&&stun<=0){for(const m of marks){if(m.hit)continue;let n=rot(m.n,yaw),p=world(m.p);if(dot(n,sub(eye,p))<=0)continue;if(len(sub(h.local,m.p))<.25){selected=m;break;}}}return {p:h?h.p:add(eye,mul(d,radius+3)),hit:h,selected};}
 function release(){if(!charging)return;qaStopGroup('charge');let power=charge;charging=false;charge=0;clearAimTrail();if(!playing||power<.97){if(!qaPlay('snipe.abort'))audio(180,.07,'sine',100,.015);return;}camera();let t=target();const bound=stun>0,full=power>=1,style=snipeStyle(power,bound),life=bound?HELIX.boundShotLife:QPS.shotLife;
 shots.push({a:aimStart(),b:t.p,life,max:life,style});responseEvent(bound?'burstShot':'shot',aimStart(),t.p);if(t.hit){const beforeBossHP=bhp;bhp=Math.max(0,bhp-(stun>0?12:3));showDamageNumber(beforeBossHP-bhp,bound?'bound':t.selected?'weak':'normal',t.p);heal=clamp(heal+22,0,100);const local=t.hit.local,faceAxis=local.reduce((best,v,i)=>Math.abs(v)>Math.abs(local[best])?i:best,0),normal=V();
@@ -425,7 +498,7 @@ function suspendStress(){
  if(!STRESS.enabled||!pressure)return;
  pressure.rotation=null;pressure.charge=null;pressure.queue=[];pressure.drops=[];pressure.drones=[];pressure.paused=true;
 }
-function finishStress(){qaFinish();if(combatStyle==='MAGI'){resetMagi();cancelViewInputs();}suspendStress();if(STRESS.enabled)walls=[];stopBed();}
+function finishStress(){bgmFinish(won);qaFinish();if(combatStyle==='MAGI'){resetMagi();cancelViewInputs();}suspendStress();if(STRESS.enabled)walls=[];stopBed();}
 function stressDamage(amount,dir,protectedHit){
  if(!playing)return;
  if(protectedHit){flash('JUST EVADE');responseEvent('just',add(eye,mul(fwd,1)));return;}
@@ -1380,7 +1453,7 @@ function damageHud(){
  });
 }
 function ui(){if(now>noticeUntil)$('notice').style.opacity=0;$('bossbar').style.width=clamp(bhp/BOSS_MAX_HP*100,0,100)+'%';$('hpbar').style.width=hp+'%';$('hptext').textContent=hp+' / 100';$('weak').textContent=stun>0?'CORE BOUND / '+stun.toFixed(1)+'s':'WEAK POINT 0'+marks.filter(m=>m.hit).length+' / 04';$('chargeText').textContent=charging?(stun>0?(charge>=1?'RESONANCE MAX / RELEASE':'RESONANCE / '+Math.round(charge*100)+'%'):(charge>=1?'CHARGE MAX / RELEASE':'CHARGING / '+Math.round(charge*100)+'%')):'SNIPE / READY';$('chargeText').style.color=charging&&stun>0?(charge>=1?'#fff8df':'#ddc48e'):charge>=1?'#ff658a':'#91ddf6';$('chargebar').style.width=charge*100+'%';$('chargebar').style.background=charging&&stun>0?(charge>=1?'#fff6cb':'#e1c997'):charge>=1?'#ff456f':'#70dcff';$('healring').setAttribute('stroke-dasharray',(heal/100*176)+' 176');$('healtext').textContent=heal+'%';$('heal').disabled=heal<100||hp>=100||!playing;$('heal').classList.toggle('ready',heal===100);$('hud').style.boxShadow=hurt>0?'inset 0 0 100px rgba(255,24,72,'+hurt*1.4+')':'none';}
-function frame(t){dt=Math.min(.05,(t-prev)/1000||.016);prev=t;now+=dt;update();soundscapeTick();qaTick();collapseTick();render();ui();if(combatStyle==='MAGI')magiHud();damageHud();collapseHUD();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(t){dt=Math.min(.05,(t-prev)/1000||.016);prev=t;now+=dt;update();soundscapeTick();qaTick();bgmTick();collapseTick();render();ui();if(combatStyle==='MAGI')magiHud();damageHud();collapseHUD();requestAnimationFrame(frame);}requestAnimationFrame(frame);
 /* Phase 1: pointer roles latch at start and remain independent. */
 const CONTROL=Object.freeze({mobileStartY:.5,mobileSplitX:.5,aimGainX:1.25,aimGainY:1.25});
 // Gesture distances use reference pixels for a 400px short screen side.
@@ -1606,6 +1679,8 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 addEventListener('blur',cancelInputs);
 addEventListener('pagehide',cancelInputs);
+addEventListener('pagehide',()=>{bgmHidden=true;bgmSuspend();});
+addEventListener('pageshow',()=>{bgmHidden=false;bgmAttempt();});
 // Resizing invalidates screen coordinates, not combat or active motion.
 function cancelViewInputs(){
  cancelMagi();const a=aimPointer,m=mover?.id;aimPointer=null;aimInput=null;mover=null;charging=false;charge=0;keys.clear();clearAimTrail();clearChargeResponse();dropCapture(a);dropCapture(m);
@@ -1642,10 +1717,12 @@ for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEven
 for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(name,showViewHelp);
 standaloneMode.addEventListener?.('change',syncFullscreen);
 syncFullscreen();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelInputs();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelInputs();bgmSuspend();}else bgmAttempt();});
+document.addEventListener('click',bgmGesture,true);
+document.addEventListener('keydown',bgmGesture,true);
 canvas.addEventListener('wheel',e=>{if(playing){e.preventDefault();moveBy(0,chargeMovementLimited()?clamp(e.deltaY*.008,-MOVEMENT.moveRadialSpeed*walkRunStrength(MOVEMENT.driveStart)*dt,MOVEMENT.moveRadialSpeed*walkRunStrength(MOVEMENT.driveStart)*dt):e.deltaY*.008);}},{passive:false});
 $('chooseRay').onclick=()=>magiSelect('ray');$('chooseBurn').onclick=()=>magiSelect('burn');$('chooseGravity').onclick=()=>magiSelect('gravity');
-$('selectSnipe').onclick=()=>selectCombatStyle('SNIPE');$('selectMagi').onclick=()=>selectCombatStyle('MAGI');$('styleMenu').onclick=()=>{playing=false;resetDestruction();finishStress();resetMagi();resetResponse();cancelInputs();clearDamageNumbers();$('overlay').classList.remove('fade');};
-$('start').onclick=()=>{qaUnlock();audio(330,.2,'sine',660,.05);reset();};$('reset').onclick=reset;$('sound').onclick=()=>{muted=!muted;if(soundBus)soundBus.master.gain.value=muted?0:SOUNDSCAPE.master;if(muted){stopCollapseAudio();qaStopAll();stopBed();stopOverdriveVoices();if(combatStyle==='MAGI')stopMagiVoices();}else qaUnlock();$('sound').textContent=muted?'SOUND OFF':'SOUND ON';};$('heal').onclick=()=>{if(heal===100&&hp<100&&playing){hp=Math.min(100,hp+45);heal=0;flash('VITAL RESTORED');burst(add(eye,mul(fwd,1.5)),[.2,1,.7],48,2);if(!qaPlay('common.heal'))audio(540,.35,'sine',1050,.06);}};
+$('selectSnipe').onclick=()=>{selectCombatStyle('SNIPE');if(!playing&&bgmMode==='lobby')bgmLobby();};$('selectMagi').onclick=()=>{selectCombatStyle('MAGI');if(!playing&&bgmMode==='lobby')bgmLobby();};$('styleMenu').onclick=()=>{playing=false;resetDestruction();finishStress();resetMagi();resetResponse();cancelInputs();clearDamageNumbers();$('overlay').classList.remove('fade');bgmLobby();};
+$('start').onclick=()=>{qaUnlock();audio(330,.2,'sine',660,.05);reset();};$('reset').onclick=reset;$('sound').onclick=()=>{muted=!muted;if(soundBus)soundBus.master.gain.value=muted?0:SOUNDSCAPE.master;if(muted){bgmSuspend();stopCollapseAudio();qaStopAll();stopBed();stopOverdriveVoices();if(combatStyle==='MAGI')stopMagiVoices();}else{qaUnlock();bgmUnlocked=true;bgmAttempt();}$('sound').textContent=muted?'SOUND OFF':'SOUND ON';};$('heal').onclick=()=>{if(heal===100&&hp<100&&playing){hp=Math.min(100,hp+45);heal=0;flash('VITAL RESTORED');burst(add(eye,mul(fwd,1.5)),[.2,1,.7],48,2);if(!qaPlay('common.heal'))audio(540,.35,'sine',1050,.06);}};
 qaPreload();
 })();</script></body></html>

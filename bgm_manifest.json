@@ -1,0 +1,87 @@
+{
+  "menu": "bgm/virtual-reality-grid.mp3",
+  "battle": [
+    "bgm/unlimited-nexus.mp3",
+    "bgm/realiation-etude.mp3",
+    "bgm/reality-emulation.mp3",
+    "bgm/raison-detre.mp3",
+    "bgm/pandemic.mp3",
+    "bgm/new-world.mp3",
+    "bgm/summer-dance.mp3",
+    "bgm/accelerator.mp3"
+  ],
+  "sources": [
+    {
+      "original": "Virtual Reality Grid - Digital Mantra - Treblo.mp3",
+      "file": "bgm/virtual-reality-grid.mp3",
+      "role": "menu",
+      "bytes": 6501391,
+      "git_blob_sha": "94bfcf714465d8f7e625d575b250eeb05e471762",
+      "gain": 1
+    },
+    {
+      "original": "UNLIMITED NEXUS.mp3",
+      "file": "bgm/unlimited-nexus.mp3",
+      "role": "battle",
+      "bytes": 5419480,
+      "git_blob_sha": "0583902e5dbd1368cada55efde60976d7b83cd58",
+      "gain": 1
+    },
+    {
+      "original": "現実演算--realiation-etude-.mp3",
+      "file": "bgm/realiation-etude.mp3",
+      "role": "battle",
+      "bytes": 6973782,
+      "git_blob_sha": "98d486d9826b325b09eb2b9518a83f65e28715ea",
+      "gain": 1
+    },
+    {
+      "original": "reality-emulation---301回目の閃光--.mp3",
+      "file": "bgm/reality-emulation.mp3",
+      "role": "battle",
+      "bytes": 4192158,
+      "git_blob_sha": "981c65f839252b55ad90fc01f42bbf224aaeb72b",
+      "gain": 1
+    },
+    {
+      "original": "存在証明 _ -raison-d'être.mp3",
+      "file": "bgm/raison-detre.mp3",
+      "role": "battle",
+      "bytes": 5235486,
+      "git_blob_sha": "303a17fb3d539143726f40ef849bbc6d9f6597bc",
+      "gain": 1
+    },
+    {
+      "original": "共感汚染-pandemic.mp3",
+      "file": "bgm/pandemic.mp3",
+      "role": "battle",
+      "bytes": 6089694,
+      "git_blob_sha": "a59956c18a1f0fee37d11bc4a2ac48100eb2b4bd",
+      "gain": 1
+    },
+    {
+      "original": "new-world.mp3",
+      "file": "bgm/new-world.mp3",
+      "role": "battle",
+      "bytes": 6431526,
+      "git_blob_sha": "9c3190f68d141826d28b6c3e30b6be7b46530930",
+      "gain": 1
+    },
+    {
+      "original": "summer-dance(1).mp3",
+      "file": "bgm/summer-dance.mp3",
+      "role": "battle",
+      "bytes": 5680542,
+      "git_blob_sha": "e2fac736beaf649c12c091a9cf6db1a1d1ae727a",
+      "gain": 1
+    },
+    {
+      "original": "加速少女-accelerator-Fix.mp3",
+      "file": "bgm/accelerator.mp3",
+      "role": "battle",
+      "bytes": 6923550,
+      "git_blob_sha": "e44f996004389ac7e5856484c7632180bfd45669",
+      "gain": 1
+    }
+  ]
+}
