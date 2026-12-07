@@ -433,7 +433,7 @@ function stressDraw(){
  for(const d of pressure.drops){const p=d.pos,h=STRESS.dropSize/2,u=d.kind==='shot'?d.side:V(1,0,0),v=d.kind==='shot'?d.vertical:V(0,0,1),corner=(x,y)=>add(p,add(mul(u,x*h),mul(v,y*h))),a=corner(-1,-1),b=corner(1,-1),c=corner(1,1),e=corner(-1,1);face(T,a,b,c,e,[.85,.025,.105,.23]);for(const [x,y] of [[a,b],[b,c],[c,e],[e,a]]){beam(x,y,.055,[1,.12,.24,.85]);line(x,y,[1,.6,.66,.85]);}for(let j=1;j<5;j++){line(mix(a,b,j/5),mix(e,c,j/5),[1,.1,.2,.3]);line(mix(a,e,j/5),mix(b,c,j/5),[1,.1,.2,.3]);}}
 }
 function spawnWall(){let a=Math.atan2(eye[0],eye[2]),dir=V(Math.sin(a),0,Math.cos(a)),side=V(Math.cos(a),0,-Math.sin(a)),wide=wallIndex++%3===2;walls.push({dir,side,p:1.45,old:1.45,w:wide?11.5:2.7,h:wide?4.8:3.65,speed:wide?9.4:5.2,wide,checked:false});if(!qaPlay('boss.wall'))audio(wide?88:132,.32,'triangle',42,.055);}
-function update(){if(!playing)return;const beforeMove=V(Math.sin(theta)*radius,2.05,Math.cos(theta)*radius),sweepHeld=dash<=0&&!!mover?.relative,frameEnd=prev,frameStart=frameEnd-dt*1000,activeMotion=dashMotion;let motionPath=null;let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);if((dx||dy)&&!(dash>0&&dashMobile)&&!mover?.relative){lastDir=[dx,dy];const demand=Math.hypot(dx*1.05*radius/MOVEMENT.moveTangentSpeed,dy*4.4/MOVEMENT.moveRadialSpeed),k=charging&&demand>0?Math.min(1,walkRunStrength(MOVEMENT.driveStart)/demand):1;moveBy(dx*dt*1.05*k,dy*dt*4.4*k);}
+function update(){if(!playing)return;const beforeMove=V(Math.sin(theta)*radius,2.05,Math.cos(theta)*radius),sweepHeld=dash<=0&&!!mover?.relative,frameEnd=prev,frameStart=frameEnd-dt*1000,activeMotion=dashMotion;let motionPath=null;let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);if((dx||dy)&&!(dash>0&&dashMobile)&&!mover?.relative){lastDir=[dx,dy];const demand=Math.hypot(dx*1.05*radius/MOVEMENT.moveTangentSpeed,dy*4.4/MOVEMENT.moveRadialSpeed),k=chargeMovementLimited()&&demand>0?Math.min(1,walkRunStrength(MOVEMENT.driveStart)/demand):1;moveBy(dx*dt*1.05*k,dy*dt*4.4*k);}
 if(mobileReadyAt!==null){
   dashCD=Math.max(0,(mobileReadyAt-frameEnd)/1000);
   if(dashCD<=1e-9){dashCD=0;mobileReadyAt=null;}
@@ -963,6 +963,7 @@ function effects(){
 let batchUpload=new Float32Array(4096);function drawBatch(arr,mode,points=0){if(!arr.length)return;if(batchUpload.length<arr.length)batchUpload=new Float32Array(2**Math.ceil(Math.log2(arr.length)));batchUpload.set(arr);gl.bufferData(gl.ARRAY_BUFFER,batchUpload.subarray(0,arr.length),gl.DYNAMIC_DRAW);gl.uniform1f(u.uPoints,points);gl.drawArrays(mode,0,arr.length/8);}function render(){camera();O=[];T=[];L=[];P=[];R=[];F=[];spectacleBegin();environment();bossDraw();wallDraw();stressDraw();effects();magiDraw();responseEffects();impactEffects();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,W,H);gl.clearColor(.012,.021,.043,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(let i=0;i<3;i++){gl.enableVertexAttribArray(attrs[i]);gl.vertexAttribPointer(attrs[i],[3,4,1][i],gl.FLOAT,false,32,[0,12,28][i]);}gl.uniform3fv(u.uEye,eye);gl.uniform3fv(u.uRight,right);gl.uniform3fv(u.uUp,up);gl.uniform3fv(u.uFwd,fwd);gl.uniform2f(u.uScale,sx,sy);gl.uniform1f(u.uDpr,dpr);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);drawBatch(R,gl.TRIANGLES);gl.clear(gl.DEPTH_BUFFER_BIT);drawBatch(F,gl.TRIANGLES);gl.disable(gl.BLEND);drawBatch(O,gl.TRIANGLES);gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);drawBatch(T,gl.TRIANGLES);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);if(SPECTACLE.enabled)drawBatch(spectacleMesh,gl.TRIANGLES);drawBatch(L,gl.LINES);drawBatch(P,gl.POINTS,1);gl.depthMask(true);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.useProgram(post);gl.bindBuffer(gl.ARRAY_BUFFER,quad);let loc=gl.getAttribLocation(post,'pos');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(gl.getUniformLocation(post,'scene'),0);gl.uniform2f(gl.getUniformLocation(post,'texel'),1/W,1/H);const shake=responseShake(),dip=charging&&aimInput&&!aimInput.relative?0:motionDip(prev);gl.uniform2f(gl.getUniformLocation(post,'uShake'),shake[0]/Math.max(1,viewWidth),(shake[1]-dip)/Math.max(1,viewHeight));gl.uniform1f(gl.getUniformLocation(post,'uDamage'),damageEdge());gl.uniform1f(gl.getUniformLocation(post,'uTime'),now%100);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
 // MAGI has its own attack state. The shared charging flag gates only ordinary movement.
 const MAGI=Object.freeze({
+ chargeMovementLimited:false,maxDamageMultiplier:2, // reversible MAGI playtest settings
  levels:[.60,2.00,4.00],rangeFractions:[1,.60,.25],circleRadius:1.05,hitPadding:.10,dragGain:.14,
  deploy:.18,selectWindow:3,selectFade:.35,
  baseDamage:3,orbCount:3,orbGap:.095,orbTravel:.28,explosionDelay:.22,
@@ -1096,7 +1097,9 @@ function magiCast(kind,pos){
  else if(kind==='gravity'){magiFxAdd(kind,pos,.78,{hit});magiSchedule(kind,3.5*D,MAGI.gravityDelay,cast);}
 }
 function magiDamage(kind,amount,cast){
- if(!playing||!cast.hit)return;const before=bhp;bhp=Math.max(0,bhp-amount);const actual=before-bhp;if(!(actual>0))return;
+ if(!playing||!cast.hit)return;
+ if(kind==='ray'||kind==='burn'||kind==='gravity'||kind==='tick')amount*=MAGI.maxDamageMultiplier;
+ const before=bhp;bhp=Math.max(0,bhp-amount);const actual=before-bhp;if(!(actual>0))return;
  if(!cast.credited){cast.credited=true;heal=clamp(heal+MAGI.healPerCast,0,100);}
  const p=add(bossPos,V(0,.15,0));showDamageNumber(actual,['ray','burn','gravity','tick'].includes(kind)?'bound':'normal',p);
  magiImpact(kind,p);
@@ -1362,6 +1365,7 @@ function newMover(e,relative){
     originX:e.clientX,originY:e.clientY,currentX:e.clientX,currentY:e.clientY,downAt:t,maxTravel:0,phase:relative&&dashMobile&&dash>0?dashInput:null,armed:true,fast:[],lowSince:null};
 }
 // Preserve the Phase 1.3.1 throttle through the walk range; add only the high-offset boost.
+function chargeMovementLimited(){return charging&&(combatStyle!=='MAGI'||MAGI.chargeMovementLimited);}
 function walkRunStrength(u){
   u=clamp(u,0,1);
   const base=u*(MOVEMENT.walkGain+(MOVEMENT.runMultiplier-MOVEMENT.walkGain)*u);
@@ -1377,7 +1381,7 @@ function applyHeldMovement(m,seconds){
   const distance=Math.hypot(x,y);
   if(distance<=MOVEMENT.deadZone||seconds<=0)return;
   const input=clamp((distance-MOVEMENT.deadZone)/(MOVEMENT.maxInputRadius-MOVEMENT.deadZone),0,1);
-  const strength=walkRunStrength(charging?Math.min(input,MOVEMENT.driveStart):input);
+  const strength=walkRunStrength(chargeMovementLimited()?Math.min(input,MOVEMENT.driveStart):input);
   const ux=x/distance,uy=y/distance;
   // Preserve the input vector and cardinal speed references; never accelerate diagonally.
   const speed=strength/Math.hypot(ux/MOVEMENT.moveTangentSpeed,uy/MOVEMENT.moveRadialSpeed);
@@ -1454,7 +1458,7 @@ canvas.addEventListener('pointermove',e=>{
   if(mover?.id===e.pointerId){
     if(mover.relative){mobileMove(mover,e);return;}
     let x=e.clientX-mover.x,y=e.clientY-mover.y,t=performance.now(),elapsed=Math.max(1,t-mover.t);
-    if(!charging)moveBy(x*.007,y*.022);else{const seconds=elapsed/1000,tx=x*.007*radius,ry=y*.022,ratio=Math.hypot(tx/MOVEMENT.moveTangentSpeed,ry/MOVEMENT.moveRadialSpeed),k=ratio>0?Math.min(1,seconds*walkRunStrength(MOVEMENT.driveStart)/ratio):1;moveBy(x*.007*k,y*.022*k);}
+    if(!chargeMovementLimited())moveBy(x*.007,y*.022);else{const seconds=elapsed/1000,tx=x*.007*radius,ry=y*.022,ratio=Math.hypot(tx/MOVEMENT.moveTangentSpeed,ry/MOVEMENT.moveRadialSpeed),k=ratio>0?Math.min(1,seconds*walkRunStrength(MOVEMENT.driveStart)/ratio):1;moveBy(x*.007*k,y*.022*k);}
     if(Math.hypot(x,y)>7){lastDir=[x,y];if(Math.hypot(x,y)/elapsed>.95&&Math.hypot(e.clientX-mover.startX,e.clientY-mover.startY)>25)evade(x,y);}
     mover.x=e.clientX;mover.y=e.clientY;mover.t=t;return;
   }
@@ -1509,7 +1513,7 @@ for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventL
 standaloneMode.addEventListener?.('change',syncFullscreen);
 syncFullscreen();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelInputs();});
-canvas.addEventListener('wheel',e=>{if(playing){e.preventDefault();moveBy(0,charging?clamp(e.deltaY*.008,-MOVEMENT.moveRadialSpeed*walkRunStrength(MOVEMENT.driveStart)*dt,MOVEMENT.moveRadialSpeed*walkRunStrength(MOVEMENT.driveStart)*dt):e.deltaY*.008);}},{passive:false});
+canvas.addEventListener('wheel',e=>{if(playing){e.preventDefault();moveBy(0,chargeMovementLimited()?clamp(e.deltaY*.008,-MOVEMENT.moveRadialSpeed*walkRunStrength(MOVEMENT.driveStart)*dt,MOVEMENT.moveRadialSpeed*walkRunStrength(MOVEMENT.driveStart)*dt):e.deltaY*.008);}},{passive:false});
 $('chooseRay').onclick=()=>magiSelect('ray');$('chooseBurn').onclick=()=>magiSelect('burn');$('chooseGravity').onclick=()=>magiSelect('gravity');
 $('selectSnipe').onclick=()=>selectCombatStyle('SNIPE');$('selectMagi').onclick=()=>selectCombatStyle('MAGI');$('styleMenu').onclick=()=>{playing=false;finishStress();resetMagi();resetResponse();cancelInputs();clearDamageNumbers();$('overlay').classList.remove('fade');};
 $('start').onclick=()=>{qaUnlock();audio(330,.2,'sine',660,.05);reset();};$('reset').onclick=reset;$('sound').onclick=()=>{muted=!muted;if(soundBus)soundBus.master.gain.value=muted?0:SOUNDSCAPE.master;if(muted){qaStopAll();stopBed();stopOverdriveVoices();if(combatStyle==='MAGI')stopMagiVoices();}else qaUnlock();$('sound').textContent=muted?'SOUND OFF':'SOUND ON';};$('heal').onclick=()=>{if(heal===100&&hp<100&&playing){hp=Math.min(100,hp+45);heal=0;flash('VITAL RESTORED');burst(add(eye,mul(fwd,1.5)),[.2,1,.7],48,2);if(!qaPlay('common.heal'))audio(540,.35,'sine',1050,.06);}};
