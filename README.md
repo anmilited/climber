@@ -1,6 +1,6 @@
 # CLIMBER / ASTRA EXPERIMENT
 
-[試遊方法・変更点・比較テスト](ASTRA.md)　｜　[ASTRA](index.html)　｜　[正式版 Phase 3.3.1](classic.html)
+[試遊方法・変更点・比較テスト](ASTRA.md)　｜　[ASTRA](index.html)　｜　[正式版 Phase 3.3.1](classic.html)　｜　[プレイ映像](video.html)
 
 ---
 
