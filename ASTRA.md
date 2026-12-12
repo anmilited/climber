@@ -36,3 +36,15 @@ PC は WASD または矢印で移動、Space で回避。左クリックまた�
 - `astra/interface.js` と `astra/interface.css` がクラス紋章、カウントダウン、HUD を担当します。
 - `astra/sky.js` は数式で描いた星空のパノラマです。開発用の生成手順はリポジトリ直下から `node tools/firmament.mjs` です。再生成時だけ Node.js と ImageMagick の `convert` が必要です。
 - `tools/check_astra.py` は Chromium と Python Playwright を使う開発用の比較テストです。上記サーバーの起動後、クラウド環境では `python3 tools/check_astra.py` で両版の入力結果を比較できます。テスト用ブラウザ内で時刻と乱数を固定し、音声を止め、`stress=0` でステータスを読みます。ゲームの配信ファイルにはテスト用の操作を追加していません。
+
+## 動画付きの比較試遊用ビルド
+
+Python 3.9 以降と FFmpeg がある環境で、別途保管した 18.88 秒の映像から試遊用フォルダーを作成できます。出力先にはリポジトリの外の新しいディレクトリを指定します。
+
+```sh
+python3 tools/prepare_preview.py ../CLIMBER-ASTRA.mp4 ../astra-preview
+```
+
+試遊用ビルドでは、タイトル下の「プレイ映像」から動画を開き、そこから ASTRA と正式版のどちらにも移動できます。正式版からはブラウザの戻る操作で直前の画面に戻れます。映像は H.264 / AAC で、iPhone でのインライン再生に対応しています。
+
+映像とポスターは Git の管理対象外です。配信には独立した Vercel プロジェクトの Preview を使用し、Vercel Authentication で動画の直リンクを含む全体を保護してください。ビルド自体には認証機能はありません。
