@@ -1,3 +1,9 @@
+# CLIMBER / ASTRA RC1
+
+[変更履歴・技術資料・回帰試験・ポータル互換性](ASTRA_RC1.md)
+
+以下は従来版の開発履歴です。
+
 # CLIMBER // Phase 3.2: QUANTUM SOUNDTRACK
 
 Standalone WebGL prototype. No CDN, external assets or Firebase. Local manifest and icons support standalone launch. Open `index.html` in a WebGL-enabled browser, or publish via GitHub Pages (main / root).
