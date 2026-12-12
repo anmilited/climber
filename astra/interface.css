@@ -1,0 +1,292 @@
+/* ASTRA • screen treatments. Keep the canvas as the only game input surface. */
+:root{--ice:#81edff;--accent:var(--ice);--gold:#ffd58a;--ink:#030b1d;--label:'Helvetica Neue',Arial,sans-serif;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--margin:clamp(24px,4.2vw,84px)}
+body{font-family:var(--label);color:#e9faff}
+body:not([data-mode=battle]) #hud{visibility:hidden}
+button,a{transition:background-color .18s,color .18s,border-color .18s,filter .18s}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#overlay[data-page=enter]{
+  background:linear-gradient(90deg,#020717f2,#04102ad9 24%,#030b207d 42%,transparent 64%),
+    linear-gradient(#04091ba6,transparent 22%,transparent 74%,#02091ccc)}
+#enterPage{position:absolute;inset:0;
+  --ll:max(var(--margin),env(safe-area-inset-left));--rr:max(var(--margin),env(safe-area-inset-right))}
+.mast,.entryFoot{position:absolute;left:var(--ll);right:var(--rr);display:flex;justify-content:space-between;align-items:center}
+.mast{top:max(5vh,env(safe-area-inset-top))}
+.signature,.linkState,.entryFoot,.compare,.floorLabel,.motto{display:flex;align-items:center}
+.signature{gap:12px;font-weight:700;font-size:clamp(13px,1.25vw,20px);letter-spacing:.27em}
+.crest{width:clamp(30px,3vw,50px);color:var(--ice);filter:drop-shadow(0 0 12px #31cbee70)}
+.signature span{padding-left:14px;border-left:1px solid #9cecff66;font:normal 11px var(--mono);letter-spacing:.19em;color:var(--ice)}
+.linkState,.entryFoot{font:11px var(--mono);letter-spacing:.18em}
+.linkState{gap:10px;color:#bef3ff;text-shadow:0 1px 6px #000}
+.linkState i{width:6px;height:6px;box-shadow:0 0 10px 1px #62fbff;background:#83fff9;transform:rotate(45deg);animation:pulse 2.5s ease-in-out infinite}
+.titleLockup{position:absolute;width:min(43vw,78vh);left:max(7.3vw,var(--ll));top:51%;transform:translateY(-50%)}
+.wordmark{display:block;width:100%;overflow:visible;filter:drop-shadow(0 5px 14px #317cd550);animation:reveal .75s both}
+.motto{margin:clamp(14px,2.6vh,36px) 0 0 .5vw;gap:1.4vw;font-size:clamp(9px,1.02vw,20px);letter-spacing:.37em;white-space:nowrap;color:#c3ebff;text-shadow:0 1px 6px #081636}
+.motto::before{content:'';width:3.45vw;height:2px;background:var(--ice);box-shadow:0 0 9px #92eeff80}
+#enter,#start{
+  --fill:var(--ice);
+  position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;
+  font-size:clamp(14px,1.25vw,21px);font-weight:700;letter-spacing:.29em;padding:0 1.5em 0 1.9em;
+  background:linear-gradient(110deg,#f0fdff 0%,var(--fill) 98%);color:#03162d;border:0;box-shadow:none;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  min-height:clamp(48px,6.6vh,76px);touch-action:manipulation
+}
+#enter{margin:clamp(30px,7.8vh,100px) 0 0 .5vw;width:clamp(208px,20vw,350px)}
+#start{--fill:var(--class-light);min-height:50px}
+#enter::after,#start::after{content:'';width:23px;height:16px;background:currentColor;
+  clip-path:polygon(0 0,19% 0,52% 50%,19% 100%,0 100%,33% 50%,0 0,48% 0,67% 0,100% 50%,67% 100%,48% 100%,81% 50%,48% 0);
+  transition:transform .2s}
+#enter::before,#start::before{content:'';position:absolute;inset:0;z-index:-1;transform:translateX(-100%);background:linear-gradient(100deg,transparent 28%,#fff9,transparent 70%);animation:sweep 4s infinite}
+#enter:hover,#start:hover{filter:brightness(1.16)}
+#enter:active,#start:active{filter:brightness(.79)}
+#enter:hover::after,#start:hover::after{transform:translateX(5px)}
+.entryFoot{bottom:max(4.2vh,env(safe-area-inset-bottom));color:#c8e1f9}
+.compare{gap:11px;min-height:44px;font:12px var(--label);letter-spacing:.09em;color:#c5dff6;text-decoration:none}
+.compare span{font:10px var(--mono);letter-spacing:.13em;color:#96b2d4}
+.compare svg{width:19px;fill:none;stroke:var(--ice);stroke-width:1.45}
+.compare:hover,.compare:hover span{color:white;text-shadow:0 0 12px var(--ice)}
+.floorLabel{gap:15px}
+.floorLabel b{width:42px;height:1px;background:#76d3e7aa}
+.floorLabel::after{content:'';width:17px;height:12px;background:repeating-linear-gradient(90deg,var(--ice) 0 3px,transparent 3px 6px);transform:skew(-27deg)}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes sweep{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@keyframes pulse{50%{opacity:.48}}
+@media(max-aspect-ratio:24/25){
+  #overlay[data-page=enter]{background:linear-gradient(#01061be6,transparent 38%,transparent 60%,#03091aeb 95%)}
+  .titleLockup{inset:0;width:auto;transform:none;text-align:center}
+  .wordmark{margin:max(15vh,calc(env(safe-area-inset-top) + 72px)) auto 0;width:min(81vw,55vh)}
+  .motto{justify-content:center;letter-spacing:.29em;font-size:clamp(9px,2.45vw,14px);margin:1.7vh 0 0}
+  .motto::before{display:none}
+  .mast{top:max(3vh,env(safe-area-inset-top))}
+  .signature{gap:8px;font-size:12px}.signature span,.linkState{font-size:9px}
+  #enter{position:absolute;bottom:max(13vh,calc(env(safe-area-inset-bottom) + 56px));margin:0;left:50%;transform:translateX(-50%);width:min(66vw,340px)}
+  .floorLabel{display:none}.entryFoot{justify-content:center;bottom:max(3vh,env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.linkState{letter-spacing:.06em}.signature span{padding-left:7px}}
+@media(orientation:landscape) and (max-height:500px){
+  .entryFoot{bottom:max(4px,env(safe-area-inset-bottom));font-size:9px}
+  .signature span,.linkState{font-size:9px}.signature{font-size:12px}
+  .motto{letter-spacing:.22em}#enter{min-height:44px;font-size:13px;width:186px;margin-top:6vh}
+}
+
+/* Deployment */
+#overlay[data-page=gate]{background:linear-gradient(115deg,#010614ba,#04091f8c)}
+#gatePage{
+  background:linear-gradient(115deg,#071329f7 14%,#040c20f5 75%,#091932f7);
+  border:1px solid #87caff4d;box-shadow:0 22px 100px #010514ab;
+  width:min(96%,944px);padding:clamp(18px,3vh,36px) clamp(23px,3.2vw,48px);
+  gap:clamp(12px,1.9vh,21px);animation:deploy .33s ease-out;
+  scrollbar-color:var(--class-light) #122136;scrollbar-width:thin
+}
+#gatePage::before,#gatePage::after{width:57px;height:18px}
+.gateTitle{font-weight:700;font-style:italic;letter-spacing:.055em;font-size:clamp(21px,3.9vh,36px);margin-block:6px}
+.gateGuide{font-size:12px}
+.gateEyebrow,.cardIndex,#briefRole,#gateStatus{font-family:var(--mono);font-size:11px}
+.gateEyebrow{color:var(--class-light)}
+#gateBack{border:1px solid #78a2c55e;min-width:94px;font-size:11px;letter-spacing:.2em;background:#11203a8f}
+#gateBack::before{content:'‹';margin-right:.55em;font-size:16px;vertical-align:-1px}
+#gateBack:hover,.tools button:hover,#styleMenu:hover{background:#2d506a;color:white}
+.gateDetail{gap:clamp(16px,3.3vw,46px);grid-template-columns:1fr 1.23fr}
+.gateWeapon{
+  border:1px solid #5a8cbc4a;color:var(--class-light);
+  background:radial-gradient(ellipse at center,color-mix(in srgb,currentColor 21%,transparent),transparent 72%),
+    linear-gradient(0deg,#9dc3ff0d 1px,transparent 1px) 50% 50% / 26px 26px,
+    linear-gradient(90deg,#9dc3ff0d 1px,transparent 1px) 50% 50% / 26px 26px,#02081ad9
+}
+.gateWeapon::before{font:9px var(--mono);left:12px;top:10px;color:#7e9ebe}
+.gateWeapon::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 43%,#b8ffff14 49.7%,#9bf3ff40 50%,transparent 50.3%);animation:scan 6s linear infinite;pointer-events:none}
+#weaponImage{width:100%;height:clamp(155px,25vh,282px);margin:12px 0}
+#weaponImage .weaponForm{filter:drop-shadow(0 0 6px currentColor);animation:armamentTurn 6s ease-in-out infinite}
+#weaponImage .weaponOrbit{animation-duration:35s}
+.gateActions{gap:0}
+.gateClassHead{display:flex;align-items:baseline;gap:14px;padding-bottom:10px}
+#briefClass{font-size:clamp(23px,3.8vh,38px);font-weight:700;letter-spacing:.07em;font-style:italic;text-shadow:none}
+#briefRole{letter-spacing:.1em;color:#a2bbd8}
+.briefAction{position:relative;border:0;border-top:1px solid #98c6ff26;background:none;padding:8px 0 8px 20px}
+.briefAction::before{content:'';position:absolute;top:13px;left:2px;width:6px;height:6px;transform:rotate(45deg);background:var(--class-light)}
+.briefAction b{font-weight:600;letter-spacing:.14em}
+.briefAction small{font-size:12px;color:#b3c8e4}
+.gateCards{gap:10px}
+.gateCard,.gateCard[aria-pressed=true]{
+  gap:5px;padding:10px 10px 10px 34%;min-height:clamp(65px,9vh,85px);
+  background:linear-gradient(115deg,#10213bb3,#08162982);border:1px solid #6288a860;box-shadow:none;transition:background .25s,border-color .25s
+}
+.gateCard:hover,.gateCard[aria-pressed=true]{border-color:var(--card-light);background:linear-gradient(115deg,color-mix(in srgb,var(--card-light) 25%,#091328),#0b1e39)}
+.gateCard[aria-pressed=true]::after{content:'';position:absolute;right:0;bottom:0;width:11px;height:11px;background:var(--card-light);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.sigil{position:absolute;width:28%;max-height:78%;left:3%;top:50%;transform:translateY(-50%);opacity:.74}
+.gateCard[aria-pressed=true] .sigil{filter:drop-shadow(0 0 6px currentColor);opacity:1}
+.gateCard .cardName{font-size:clamp(15px,1.7vw,20px);font-weight:700;font-style:italic;letter-spacing:.06em}
+.gateCard .cardIndex{font-size:10px;color:#c0d4eb}
+.gateCard .cardStatus{display:none}
+.gateDescription{border:0;padding:0}
+.gateDescription .gateEyebrow{display:none}
+#briefDescription{margin:0;font-size:13px;color:#d3e6ff}
+#briefControls{font-size:12px;margin-top:7px;color:#a3bbda}
+.gateFooter{border-top:1px solid #80adca42;padding-top:14px}
+#gateStatus{letter-spacing:.14em;color:var(--class-light)}
+#gateStatus::before{content:'◆';font-size:.9em;margin-right:1em}
+@keyframes scan{from{transform:translateY(-58%)}to{transform:translateY(58%)}}
+@keyframes deploy{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(max-height:740px){
+  #gatePage{padding:15px 23px;gap:10px}.gateGuide{display:none}
+  #weaponImage{height:170px;margin-block:4px}
+  .gateFooter{padding-top:10px}.briefAction{padding-block:6px}.gateClassHead{padding-bottom:5px}
+}
+@media(max-width:720px) and (min-height:551px), (max-width:720px) and (orientation:portrait){
+  #overlay[data-page=gate]{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+  #gatePage{width:100%;gap:12px;padding:16px}
+  .gateTitle{font-size:clamp(17px,5.2vw,26px);margin-block:4px}
+  .gateGuide{display:none}
+  #gateBack{min-width:70px;font-size:10px}
+  .gateDetail{grid-template-columns: .84fr 1.16fr;gap:12px}
+  .gateClassHead{display:block;padding-bottom:6px}
+  #briefClass{font-size:21px}#briefRole,.gateEyebrow{font-size:9px}
+  .briefAction{padding:6px 0}.briefAction::before,.gateWeapon::before{display:none}
+  .briefAction b{letter-spacing:.04em;font-size:10px}
+  .briefAction small{font-size:10px}
+  .gateCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .gateCard,.gateCard[aria-pressed=true]{min-height:56px;padding-block:6px;gap:3px}
+  .gateCard .cardIndex{font-size:9px}
+  #briefDescription,#briefControls{font-size:11px}#gateStatus{font-size:10px;letter-spacing:.06em}
+  .gateFooter{grid-template-columns:1fr 45%;padding-top:10px}#start{font-size:12px;padding:0 12px}
+}
+@media(orientation:landscape) and (max-height:550px){
+  #overlay[data-page=gate]{padding-block:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-bottom))}
+  #gatePage{width:100%;padding:8px 12px;gap:5px}
+  .gateTitle{font-size:18px;margin:0}.gateHeader .gateEyebrow,.gateWeapon::before,.briefAction::before,#briefRole{display:none}
+  #gateBack{min-width:75px;min-height:34px;font-size:10px}
+  .gateDetail{grid-template-columns:1fr 3fr;gap:12px}
+  #weaponImage{height:88px;margin:0}
+  .gateActions,#gatePage:has(#briefAction3:not([hidden])) .gateActions{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #gatePage:has(#briefAction3:not([hidden])) .gateActions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gateClassHead{grid-column:1/-1;padding:0}
+  #briefClass{font-size:16px}
+  .briefAction{padding:4px 0}
+  .briefAction b,.briefAction small{font-size:9px;letter-spacing:0}
+  .gateCard,.gateCard[aria-pressed=true]{min-height:44px;padding-block:4px;gap:2px}
+  .gateCard .cardIndex{font-size:8px}
+  .gateCard .cardName{font-size:13px}
+  #briefDescription,#briefControls{font-size:10px;margin:0}
+  .gateDescription{min-height:0}
+  .gateFooter{padding-top:5px}#start{font-size:12px;min-height:42px}
+}
+#overlay[data-page=countdown]{background:radial-gradient(ellipse at center,#0309166b,#040b20c9)}
+#countNumber{font-weight:800;letter-spacing:.01em;margin:0;font-style:italic;text-shadow:0 0 28px var(--accent)}
+#countNumber[data-start=true]{letter-spacing:.07em}
+.countRing{inset:50% auto auto 50%;width:min(84vw,71vh);height:min(84vw,71vh);border-radius:50%;border:1px solid var(--accent);clip-path:none;opacity:.62;transform:translate(-50%,-50%)}
+.countRing::before,.countRing::after{content:'';position:absolute;border-radius:50%;inset:4%;background:repeating-conic-gradient(var(--accent) 0 1deg,transparent 1deg 6deg);mask:radial-gradient(closest-side,transparent 95%,black 95%);animation:armamentOrbit 10s linear infinite}
+.countRing::after{inset:-4%;background:conic-gradient(var(--accent) 0 25%, transparent 25% 50%,var(--accent) 50% 75%,transparent 75%);mask:radial-gradient(closest-side,transparent 98.8%,black 99%);animation-duration:3s;animation-direction:reverse}
+.countLabel,#countClass{font:12px var(--mono);letter-spacing:.2em;color:var(--accent)}
+.countProgress{width:42%}.countProgress i{background:var(--accent)}
+
+/* Battle instruments */
+#hud{
+  background:linear-gradient(180deg,#010716eb,transparent 22%,transparent 68%,#020616dc 100%),
+    radial-gradient(ellipse,transparent 44%,#0007155c);
+  text-shadow:0 1px 5px #020818,0 1px 9px #010716;
+  padding:max(18px,env(safe-area-inset-top)) max(2.5vw,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(2.5vw,env(safe-area-inset-left))
+}
+.top,.bottom{display:grid;grid-template-columns:1fr minmax(200px,36%) 1fr}
+.brand{font-size:clamp(16px,1.86vw,30px);color:#fff;font-weight:800;font-style:italic;letter-spacing:.14em;text-shadow:none}
+.micro{color:#a8c6e9;font:10px/1.6 var(--mono);letter-spacing:.15em}
+.brand+.micro,.style .micro{color:var(--accent)}
+.tools,.style{justify-self:end}
+.tools button,#styleMenu{background:#0a182fc4;border:1px solid #9cbad84a;letter-spacing:.1em;font:11px var(--mono);padding:9px 13px}
+#fullscreen{padding:11px}
+#styleMenu{min-width:92px;margin-top:6px;color:var(--accent)}
+#styleMenu::after{content:' ↗'}
+.boss{width:100%;justify-self:center;background:radial-gradient(ellipse closest-side,#081631c2,transparent)}
+.bossname{margin:2px 0 8px;font-size:15px;font-weight:700;letter-spacing:.3em}
+.bossname::before,.bossname::after{content:'◆';color:#ff6e86;font-size:9px;margin-inline:14px;vertical-align:2px}
+.bar{height:6px;background:#223049;transform:skew(-25deg)}
+.boss .bar{mask:repeating-linear-gradient(to right,black 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+#bossbar{background:linear-gradient(90deg,#e82563,#ff7680)}
+#weak{width:fit-content;margin:auto;padding:4px 16px;color:#edfbff;font-size:11px;background:linear-gradient(90deg,transparent,#020b22b3 16% 84%,transparent)}
+.vital strong{font-size:clamp(18px,2vw,32px);font-weight:700;letter-spacing:.035em;font-style:italic;line-height:1.45}
+#hpbar{background:linear-gradient(to right,#30dcb7,#a5fff1)}
+.vital .bar{mask:repeating-linear-gradient(to right,black 0 calc(20% - 2px),transparent calc(20% - 2px) 20%)}
+.style{font-weight:bold;font-size:20px;letter-spacing:.12em}
+#combatStyle{font-style:italic}
+.heal{justify-self:center;opacity:.86!important;background:#071a2bdb;border:1px solid #50e7c777}
+.heal.ready{color:#94ffcf;border-color:#83fff3;background:#165047}
+.heal.ready:not(:disabled){animation:med 1s ease-in-out infinite alternate}
+@keyframes med{to{box-shadow:0 0 35px #43fabbab}}
+.status,#guardianHud{bottom:max(15.5%,111px);font:600 12px var(--mono);letter-spacing:.105em;
+  padding:8px 32px 5px;background:linear-gradient(90deg,transparent,#021024db 15% 85%,transparent);
+  text-shadow:0 1px 6px #02051b}
+.chargebar,#guardianMeter{height:3px;width:145px;margin:6px auto;background:#244057}
+#guardianHud{width:230px;bottom:max(calc(15.5% + 42px),153px);font-size:10px}
+.hint{bottom:max(10.6%,82px);font-size:11px;color:#e0ebff;text-shadow:0 2px 5px black,0 0 8px black;background:linear-gradient(90deg,transparent,#020d22c9 14% 86%,transparent);padding:4px 30px}
+.notice{top:22%;width:fit-content;max-width:96vw;white-space:nowrap;font-weight:600;font-style:italic;font-size:clamp(16px,2.05vw,34px);letter-spacing:.19em;color:#fff;text-shadow:0 0 15px var(--accent),0 2px 5px #000}
+.notice::before,.notice::after{content:'';display:inline-block;vertical-align:middle;width:min(5vw,62px);height:1px;margin:0 12px;background:linear-gradient(90deg,transparent,var(--accent))}
+.notice::after{transform:scaleX(-1)}
+.damageNumber{font-weight:700;font-style:italic;letter-spacing:.02em;text-shadow:0 1px 3px #030917,0 0 9px currentColor}
+#bladeChoice:not([hidden]),#magiChoice:not([hidden]),#chooseGeyser:not([hidden]){animation:deploy .22s ease-out}
+#bladeChoice button,#magiChoice button,#chooseGeyser{background:#070e21ed;border:1px solid currentColor;border-left:4px solid;padding:10px 12px}
+#bladeChoice button:hover,#magiChoice button:hover,#chooseGeyser:hover{background:#254065}
+#clearPresentation{background:linear-gradient(90deg,transparent,#061732de 26% 74%,transparent);animation:deploy .75s ease-out}
+#clearPresentation .clearMain{font-weight:700;font-style:italic;letter-spacing:.08em}
+#hud.lost{background:linear-gradient(#04091b8c,#10081da3,#04091be8)}
+#hud.lost .notice{top:50%;opacity:1!important;color:#ffb8c5;text-shadow:0 0 24px #ff2760,0 2px 4px black}
+#hud.lost .status,#hud.lost .hint{display:none}
+#hud.lost #reset{background:#ffd2d8;color:#320d1b}
+@media(max-width:800px){
+  .tools{gap:3px}.tools button:not(#fullscreen){font-size:10px;padding:5px 7px}
+  .micro{font-size:9px}.top,.bottom{gap:5px}
+  #weak{font-size:10px}.bossname{font-size:12px}
+}
+@media(max-width:600px) and (orientation:portrait){
+  #hud{padding:max(10px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom))}
+  .top{grid-template-columns:1fr auto}.bottom{grid-template-columns:1fr auto 1fr}
+  .top>.boss{width:min(78vw,325px)}
+  .top>.boss .bossname{margin-bottom:6px}
+  .bossname::before,.bossname::after{margin-inline:8px}
+  #weak{font-size:9px}#floorHud{font-size:9px}
+  .style{font-size:15px}#styleMenu{padding:7px 10px;min-width:78px}
+  .style .micro{display:none}
+  .status{bottom:max(18%,150px);font-size:11px}
+  #guardianHud{bottom:max(calc(18% + 38px),188px)}
+  .hint{bottom:max(12%,95px);font-size:10px;line-height:1.6;padding:3px 10px}
+  .notice{top:max(25%,150px);font-size:clamp(13px,3.6vw,20px);letter-spacing:.09em}
+  .notice::before,.notice::after{margin:0 5px}
+  #bladeChoice button,#magiChoice button,#chooseGeyser{padding:6px 8px}
+}
+@media(orientation:landscape) and (max-height:550px){
+  #hud{padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  .bar{height:4px}.micro{font-size:8px}.top,.bottom{gap:4px;grid-template-columns:1fr minmax(155px,32%) 1fr}
+  .bossname{margin:0 0 4px}.bossname::before,.bossname::after{display:none}
+  .tools button:not(#fullscreen){font-size:9px;padding:4px}.style{font-size:14px}
+  #weak{font-size:9px;padding-block:2px}
+  .style .micro{display:none}#styleMenu{padding:6px;margin-top:3px}
+  .hint{display:none}.status,#guardianHud{padding:4px 16px;font-size:10px;bottom:57px}
+  #guardianHud{bottom:86px}#guardianMeter,.chargebar{margin:3px auto}
+  .notice{top:24%;font-size:15px}
+  #bladeChoice button,#magiChoice button,#chooseGeyser{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media(orientation:landscape) and (min-height:551px) and (max-height:740px){
+  #hud{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .hint{bottom:max(11.8%,78px)}
+}
+@media(max-width:360px){
+  .tools button:not(#fullscreen){font-size:9px;padding:4px}
+  .brand{font-size:14px}.brand+.micro{font-size:8px}
+  .signature{font-size:11px}.signature span{font-size:8px}
+  .motto{font-size:8px}
+}
+@media(max-height:650px) and (orientation:portrait){
+  #gatePage{padding:9px;gap:6px}
+  #gatePage .gateEyebrow{display:none}
+  #gateBack{min-height:40px}
+  .gateDetail{gap:8px}
+  #weaponImage{height:122px}
+  .briefAction{padding:3px 0}.briefAction small{margin:0}
+  .gateCard,.gateCard[aria-pressed=true]{min-height:46px}
+  .gateFooter{padding-top:5px}#start{min-height:44px}
+  #briefControls{margin-top:3px}
+  #briefDescription{font-size:10px}
+  .hint{bottom:87px;padding:0;font-size:9px}
+  .status{bottom:121px}#guardianHud{bottom:159px}
+}

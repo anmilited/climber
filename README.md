@@ -1,3 +1,9 @@
+# CLIMBER / ASTRA EXPERIMENT
+
+[試遊方法・変更点・比較テスト](ASTRA.md)　｜　[ASTRA](index.html)　｜　[正式版 Phase 3.3.1](classic.html)
+
+---
+
 # CLIMBER // Phase 3.2: QUANTUM SOUNDTRACK
 
 Standalone WebGL prototype. No CDN, external assets or Firebase. Local manifest and icons support standalone launch. Open `index.html` in a WebGL-enabled browser, or publish via GitHub Pages (main / root).
