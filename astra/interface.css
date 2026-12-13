@@ -287,3 +287,11 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
   .status{bottom:121px}#guardianHud{bottom:159px}
 }
 @media(max-width:900px){.floorLabel{display:none}}
+
+/* Temporary guard-contact cue. The open centre preserves the view of the core. */
+#reflectReady{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:clamp(128px,43vmin,364px);aspect-ratio:1;pointer-events:none;
+  color:#83ffcf;background:radial-gradient(circle,transparent 39%,#52ffc92e 50%,transparent 61%);
+}
+#reflectReady svg{display:block;width:100%;filter:drop-shadow(0 0 3px #09efa0) drop-shadow(0 0 7px #34fabe99)}

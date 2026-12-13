@@ -81,7 +81,22 @@ html.gate-scroll,html.gate-scroll body,#overlay[data-page="gate"],#gatePage{touc
 #guardianHud{bottom:calc(24% + 38px)}#chooseGeyser:disabled{opacity:.42;box-shadow:none}#chooseGeyser:not(:disabled){box-shadow:0 0 18px #60ffc088}
 #chooseGeyser svg{float:left;width:22px;height:28px;margin-right:7px;stroke:currentColor;fill:none;stroke-width:1.4}
 @media(orientation:landscape) and (max-height:550px){#gatePage:has(#briefAction3:not([hidden])) .gateActions{grid-template-columns:repeat(4,minmax(0,1fr))}#guardianHud{bottom:calc(15% + 34px)}}
-</style><link rel="stylesheet" href="astra/interface.css"></head><body data-mode="enter"><div id="safeInsets" aria-hidden="true"></div><canvas id="view"></canvas><div id="hud"><div class="top"><div><div class="brand">CLIMBER</div><div class="micro">ASTRA</div></div><div class="boss"><div class="micro" id="floorHud">FLOOR 001 // CORE</div><div class="bossname" id="bossname">CUBE CORE</div><div class="bar"><i id="bossbar"></i></div><div class="micro" id="weak">WEAK POINT 00 / 04</div></div><div class="tools"><button id="sound">SOUND ON</button><button id="reset">RESET</button><button id="fullscreen" type="button" aria-label="全画面表示" title="全画面表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreenIcon" d="M9 3H3V9 M15 3H21V9 M3 15V21H9 M21 15V21H15"/></svg></button></div></div><div id="viewHelp" hidden role="status"><button id="viewHelpClose" type="button" aria-label="閉じる">×</button><span id="viewHelpText"></span></div><div id="damageLayer" aria-hidden="true"></div><div id="clearPresentation" role="status" aria-live="polite" hidden><i class="clearBracket" aria-hidden="true"></i><i class="clearBracket" aria-hidden="true"></i><div class="clearMain">ENEMY ELIMINATED</div><div class="clearSub" id="clearFloor">FLOOR 001 / CLEARED</div></div><div class="notice" id="notice"></div><div id="bladeChoice" hidden role="group" aria-label="最大斬撃"><button id="chooseStorm" type="button"><b>BLADE STORM</b><small>高速8連斬撃</small></button><button id="chooseBreak" type="button"><b>QUANTUM BREAK</b><small>最大単発斬撃</small></button></div><div id="guardianHud" hidden>GUARD CHARGE / <span id="guardianPercent">0%</span><div id="guardianMeter"><i id="guardianFill"></i></div></div><button id="chooseGeyser" type="button" hidden><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 28 C-3 18 11 17 7 6 C17 9 12 14 18 1 C22 15 28 19 12 28 Z M12 25 Q5 18 13 14 Q11 21 17 22 Z"/></svg><b>HOWLING GEYSER</b><small>QUANTUM GUARDIAN</small></button><div id="magiChoice" hidden role="group" aria-label="最大魔法を発動"><button id="chooseRay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v13m-3-4 3 4 3-4M12 1v19m-3-4 3 4 3-4M19 3v13m-3-4 3 4 3-4"/></svg><span>SHINING RAY</span></button><button id="chooseBurn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 1 1-14 0c0-4 3-7 4-9 0 4 2 5 3 6 2-3 2-6 0-10Z"/><path d="M12 14c-3 3-3 6 0 7 3-1 3-4 0-7Z"/></svg><span>BURNING<br>EXPLOSION</span></button><button id="chooseGravity" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-45 12 12)"/></svg><span>GRAVITY</span></button></div><div class="status"><span id="chargeText">SNIPE / READY</span><div class="chargebar"><i id="chargebar"></i></div></div><div class="hint" id="hint">WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避</div><div class="bottom"><div class="vital"><div class="micro">VITAL INTEGRITY</div><strong id="hptext">100 / 100</strong><div class="bar"><i id="hpbar"></i></div></div><button id="heal" class="heal" disabled aria-label="回復"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#1c5255" stroke-width="2"/><circle id="healring" cx="32" cy="32" r="28" fill="none" stroke="#64f8d0" stroke-width="3" stroke-dasharray="0 176" transform="rotate(-90 32 32)"/></svg><b>+</b><small id="healtext">0%</small></button><div class="style"><span id="combatStyle">SNIPE</span><div class="micro" id="styleIndex">COMBAT STYLE / 01</div><button id="styleMenu" type="button">STYLE</button></div></div></div><div id="overlay" data-page="enter"><section id="enterPage" aria-label="エンターページ">
+</style><link rel="stylesheet" href="astra/interface.css"></head><body data-mode="enter"><div id="safeInsets" aria-hidden="true"></div><canvas id="view"></canvas><div id="hud">
+<div id="reflectReady" aria-hidden="true" hidden>
+ <svg viewBox="-100 -100 200 200" fill="none">
+  <circle r="73" stroke="#031c26" stroke-width="8" opacity=".65"/>
+  <circle r="73" stroke="currentColor" stroke-width="1.5"/>
+  <circle id="reflectArc" transform="rotate(-90)" r="73" pathLength="100" stroke-dasharray="100 100" stroke="#ecfffa" stroke-width="4"/>
+  <g fill="currentColor" stroke="#eafffa" stroke-width="1">
+   <path id="reflectFin" d="M-11 -79L0 -92L11 -79L0 -84Z"/>
+   <use href="#reflectFin" transform="rotate(45)"/><use href="#reflectFin" transform="rotate(90)"/>
+   <use href="#reflectFin" transform="rotate(135)"/><use href="#reflectFin" transform="rotate(180)"/>
+   <use href="#reflectFin" transform="rotate(225)"/><use href="#reflectFin" transform="rotate(270)"/>
+   <use href="#reflectFin" transform="rotate(315)"/>
+  </g>
+ </svg>
+</div>
+<div class="top"><div><div class="brand">CLIMBER</div><div class="micro">ASTRA</div></div><div class="boss"><div class="micro" id="floorHud">FLOOR 001 // CORE</div><div class="bossname" id="bossname">CUBE CORE</div><div class="bar"><i id="bossbar"></i></div><div class="micro" id="weak">WEAK POINT 00 / 04</div></div><div class="tools"><button id="sound">SOUND ON</button><button id="reset">RESET</button><button id="fullscreen" type="button" aria-label="全画面表示" title="全画面表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreenIcon" d="M9 3H3V9 M15 3H21V9 M3 15V21H9 M21 15V21H15"/></svg></button></div></div><div id="viewHelp" hidden role="status"><button id="viewHelpClose" type="button" aria-label="閉じる">×</button><span id="viewHelpText"></span></div><div id="damageLayer" aria-hidden="true"></div><div id="clearPresentation" role="status" aria-live="polite" hidden><i class="clearBracket" aria-hidden="true"></i><i class="clearBracket" aria-hidden="true"></i><div class="clearMain">ENEMY ELIMINATED</div><div class="clearSub" id="clearFloor">FLOOR 001 / CLEARED</div></div><div class="notice" id="notice"></div><div id="bladeChoice" hidden role="group" aria-label="最大斬撃"><button id="chooseStorm" type="button"><b>BLADE STORM</b><small>高速8連斬撃</small></button><button id="chooseBreak" type="button"><b>QUANTUM BREAK</b><small>最大単発斬撃</small></button></div><div id="guardianHud" hidden>GUARD CHARGE / <span id="guardianPercent">0%</span><div id="guardianMeter"><i id="guardianFill"></i></div></div><button id="chooseGeyser" type="button" hidden><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 28 C-3 18 11 17 7 6 C17 9 12 14 18 1 C22 15 28 19 12 28 Z M12 25 Q5 18 13 14 Q11 21 17 22 Z"/></svg><b>HOWLING GEYSER</b><small>QUANTUM GUARDIAN</small></button><div id="magiChoice" hidden role="group" aria-label="最大魔法を発動"><button id="chooseRay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v13m-3-4 3 4 3-4M12 1v19m-3-4 3 4 3-4M19 3v13m-3-4 3 4 3-4"/></svg><span>SHINING RAY</span></button><button id="chooseBurn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 1 1-14 0c0-4 3-7 4-9 0 4 2 5 3 6 2-3 2-6 0-10Z"/><path d="M12 14c-3 3-3 6 0 7 3-1 3-4 0-7Z"/></svg><span>BURNING<br>EXPLOSION</span></button><button id="chooseGravity" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-45 12 12)"/></svg><span>GRAVITY</span></button></div><div class="status"><span id="chargeText">SNIPE / READY</span><div class="chargebar"><i id="chargebar"></i></div></div><div class="hint" id="hint">WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避</div><div class="bottom"><div class="vital"><div class="micro">VITAL INTEGRITY</div><strong id="hptext">100 / 100</strong><div class="bar"><i id="hpbar"></i></div></div><button id="heal" class="heal" disabled aria-label="回復"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#1c5255" stroke-width="2"/><circle id="healring" cx="32" cy="32" r="28" fill="none" stroke="#64f8d0" stroke-width="3" stroke-dasharray="0 176" transform="rotate(-90 32 32)"/></svg><b>+</b><small id="healtext">0%</small></button><div class="style"><span id="combatStyle">SNIPE</span><div class="micro" id="styleIndex">COMBAT STYLE / 01</div><button id="styleMenu" type="button">STYLE</button></div></div></div><div id="overlay" data-page="enter"><section id="enterPage" aria-label="エンターページ">
   <header class="mast">
     <div class="signature">
       <svg class="crest" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
@@ -1358,7 +1373,7 @@ const MAGI_IMPACT=Object.freeze({
 const MAGI_COLORS={orbs:[.2,.8,1],explosion:[.66,.36,1],ray:[.74,.97,1],burn:[1,.29,.09],gravity:[.72,.49,1],gravityTick:[.72,.49,1]};
 let combatStyle='SNIPE',magiInput=null,magiPending=null,magiEvents=[],magiFx=[],magiBurn=null,magiGravityDot=null,magiGravityUntil=0,magiImpacts=[],magiVoices=[];
 // Data-driven class briefing; locked classes cannot enter combat.
-const CLASS_INFO=Object.freeze({"SNIPE":{"card":"Snipe","index":"01","color":"#8deaff","ready":true,"role":"PRECISION / RANGED","actions":[["NORMAL SHOT","チャージ後に離して射撃"],["CHARGE SHOT","長押しで量子エイム"],["FULL CHARGE","FREEZE後に長押し → 発射"]],"description":"高精度の遠距離職。長押しで量子エイムを構え、弱点を撃ち抜く。全マーカー破壊でFREEZEが発動し、高威力の追撃チャンスが生まれる。回避・位置取り・正確なエイムが重要。","hint":"WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避","art":"<path d=\"M90 17 Q138 41 106 80 Q138 119 90 143 M90 17 L66 80 L90 143 M106 80 L45 80 M45 80 L60 73 M45 80 L60 87\"/><path d=\"M90 17 L99 33 M90 143 L99 127 M106 72 L118 80 L106 88 L94 80 Z\" stroke-width=\"3\"/><path d=\"M88 26 Q121 48 99 75 M99 85 Q121 112 88 134\" opacity=\".45\"/><circle cx=\"66\" cy=\"80\" r=\"9\" stroke-dasharray=\"2 3\"/>"},"MAGI":{"card":"Magi","index":"02","color":"#c1a4ff","ready":true,"role":"RESONANCE / CASTER","actions":[["LV.1 CAST","0.6秒の短め長押し"],["LV.2 CAST","2秒の中チャージ"],["MAXIMUM CAST","4秒 → 離して設置 → 3秒以内に選択"]],"description":"高火力の遠距離魔法職。長押しで量子魔法陣を展開し、段階に応じた魔法を放つ。最大魔法は設置位置と発動タイミングが重要。自由な移動と圧倒的な爆発力が特徴。","hint":"長押し → 魔法陣を移動 → リリース / MAX：離して設置 → 魔法をタップ","art":"<ellipse cx=\"90\" cy=\"108\" rx=\"53\" ry=\"20\"/><ellipse cx=\"90\" cy=\"108\" rx=\"40\" ry=\"13\" stroke-dasharray=\"5 3\"/><path d=\"M43 108 L90 93 L137 108 L90 123 Z M90 27 L111 62 L90 89 L69 62 Z\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(-35 90 61)\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(35 90 61)\"/><circle cx=\"90\" cy=\"61\" r=\"11\" fill=\"currentColor\" fill-opacity=\".13\"/><path d=\"M90 89 V108\" stroke-dasharray=\"2 3\"/>"},"SLASH":{"card":"Slash","index":"03","color":"#ff6b89","ready":true,"role":"RHYTHM / MELEE","actions":[["NORMAL COMBO","タイミングよくタップで3連撃"],["JUST COUNTER","敵の攻撃に斬撃を合わせて相殺"],["CHARGE BLADE","長押し → 離して2種の大技を選択"]],"description":"近接連撃職。踏み込み斬撃をリズムよくつなぎ、敵の攻撃をジャストカウンターで相殺。チャージ中は移動速度が低下し、被ダメージを少し軽減する。","hint":"タップで3連撃 / 長押し → 離して最大技選択 / 敵の攻撃に斬撃を合わせる","art":"<path d=\"M132 19 L106 96 L87 113 L72 98 L89 79 Z M132 19 L92 94 M66 94 L91 119 M79 107 L50 136 L43 129 L72 100\"/><path d=\"M124 34 L101 87 M37 141 L49 144\" opacity=\".6\"/>"},"SHIELD":{"card":"Shield","index":"04","color":"#83e5d0","ready":true,"role":"GUARD / DEFENSE","actions":[["NORMAL ATTACK","タップで近接攻撃"],["FULL GUARD","長押しで完全防御 / 2.5秒上限"],["JUST REFLECT","遠距離攻撃のガード直後に右フリック"],["HOWLING GEYSER","専用ゲージMAX → 中距離でアイコンをタップ"]],"description":"防御・反射職。時間制限付きの完全防御で攻撃を防ぎ、専用ゲージを蓄積する。遠距離攻撃はジャストフリックで反射。ゲージ満タンで強力な量子噴流を放つ。ガード中は移動速度が下がる。","hint":"タップ攻撃 / 長押しガード / 防御直後に右フリックで反射","art":"<path d=\"M90 22 L132 40 L125 92 Q118 122 90 139 Q62 122 55 92 L48 40 Z\"/><path d=\"M90 36 L119 49 L113 88 Q108 110 90 123 Q72 110 67 88 L61 49 Z\"/><path d=\"M90 52 L110 80 L90 108 L70 80 Z M90 40 V120 M59 80 H121\"/>"}});
+const CLASS_INFO=Object.freeze({"SNIPE":{"card":"Snipe","index":"01","color":"#8deaff","ready":true,"role":"PRECISION / RANGED","actions":[["NORMAL SHOT","チャージ後に離して射撃"],["CHARGE SHOT","長押しで量子エイム"],["FULL CHARGE","FREEZE後に長押し → 発射"]],"description":"高精度の遠距離職。長押しで量子エイムを構え、弱点を撃ち抜く。全マーカー破壊でFREEZEが発動し、高威力の追撃チャンスが生まれる。回避・位置取り・正確なエイムが重要。","hint":"WASD / 矢印 移動　・　長押し照準 → 離す 射撃　・　SPACE 回避","art":"<path d=\"M90 17 Q138 41 106 80 Q138 119 90 143 M90 17 L66 80 L90 143 M106 80 L45 80 M45 80 L60 73 M45 80 L60 87\"/><path d=\"M90 17 L99 33 M90 143 L99 127 M106 72 L118 80 L106 88 L94 80 Z\" stroke-width=\"3\"/><path d=\"M88 26 Q121 48 99 75 M99 85 Q121 112 88 134\" opacity=\".45\"/><circle cx=\"66\" cy=\"80\" r=\"9\" stroke-dasharray=\"2 3\"/>"},"MAGI":{"card":"Magi","index":"02","color":"#c1a4ff","ready":true,"role":"RESONANCE / CASTER","actions":[["LV.1 CAST","0.6秒の短め長押し"],["LV.2 CAST","2秒の中チャージ"],["MAXIMUM CAST","4秒 → 離して設置 → 3秒以内に選択"]],"description":"高火力の遠距離魔法職。長押しで量子魔法陣を展開し、段階に応じた魔法を放つ。最大魔法は設置位置と発動タイミングが重要。自由な移動と圧倒的な爆発力が特徴。","hint":"長押し → 魔法陣を移動 → リリース / MAX：離して設置 → 魔法をタップ","art":"<ellipse cx=\"90\" cy=\"108\" rx=\"53\" ry=\"20\"/><ellipse cx=\"90\" cy=\"108\" rx=\"40\" ry=\"13\" stroke-dasharray=\"5 3\"/><path d=\"M43 108 L90 93 L137 108 L90 123 Z M90 27 L111 62 L90 89 L69 62 Z\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(-35 90 61)\"/><ellipse cx=\"90\" cy=\"61\" rx=\"31\" ry=\"13\" transform=\"rotate(35 90 61)\"/><circle cx=\"90\" cy=\"61\" r=\"11\" fill=\"currentColor\" fill-opacity=\".13\"/><path d=\"M90 89 V108\" stroke-dasharray=\"2 3\"/>"},"SLASH":{"card":"Slash","index":"03","color":"#ff6b89","ready":true,"role":"RHYTHM / MELEE","actions":[["NORMAL COMBO","タイミングよくタップで3連撃"],["JUST COUNTER","敵の攻撃に斬撃を合わせて相殺"],["CHARGE BLADE","長押し → 離して2種の大技を選択"]],"description":"近接連撃職。踏み込み斬撃をリズムよくつなぎ、敵の攻撃をジャストカウンターで相殺。チャージ中は移動速度が低下し、被ダメージを少し軽減する。","hint":"タップで3連撃 / 長押し → 離して最大技選択 / 敵の攻撃に斬撃を合わせる","art":"<path d=\"M132 19 L106 96 L87 113 L72 98 L89 79 Z M132 19 L92 94 M66 94 L91 119 M79 107 L50 136 L43 129 L72 100\"/><path d=\"M124 34 L101 87 M37 141 L49 144\" opacity=\".6\"/>"},"SHIELD":{"card":"Shield","index":"04","color":"#83e5d0","ready":true,"role":"GUARD / DEFENSE","actions":[["NORMAL ATTACK","タップで近接攻撃"],["FULL GUARD","長押しで完全防御 / 2.5秒上限"],["JUST REFLECT","遠距離攻撃のガード直後に任意の方向へフリック"],["HOWLING GEYSER","専用ゲージMAX → 中距離でアイコンをタップ"]],"description":"防御・反射職。時間制限付きの完全防御で攻撃を防ぎ、専用ゲージを蓄積する。遠距離攻撃はジャストフリックで反射。ゲージ満タンで強力な量子噴流を放つ。ガード中は移動速度が下がる。","hint":"タップ攻撃 / 長押しガード / 防御直後に全方向フリックで反射","art":"<path d=\"M90 22 L132 40 L125 92 Q118 122 90 139 Q62 122 55 92 L48 40 Z\"/><path d=\"M90 36 L119 49 L113 88 Q108 110 90 123 Q72 110 67 88 L61 49 Z\"/><path d=\"M90 52 L110 80 L90 108 L70 80 Z M90 40 V120 M59 80 H121\"/>"}});
 const GATE_SETTINGS=Object.freeze({countStep:.70,startHold:.35});
 let gatePage='enter',gateSelection='SNIPE',gateCountdown=null;
 function gateShow(page){
@@ -1374,7 +1389,7 @@ function gateSelect(style){
  for(const [key,c] of Object.entries(CLASS_INFO)){const card=$('select'+c.card);card.setAttribute('aria-pressed',String(key===style));card.setAttribute('data-locked',String(!c.ready));$('status'+c.card).textContent=c.ready?'AVAILABLE':'COMING SOON';}
  $('gatePage').style.setProperty('--class-light',info.ready?info.color:'#a1afc1');$('briefClass').textContent=style;$('briefRole').textContent=info.role;
  for(let j=0;j<4;j++){const el=$('briefAction'+j),action=info.actions[j];el.hidden=!action;if(action){const [label,detail]=action;el.innerHTML='<b>'+label+'</b><small>'+detail+'</small>';}}
- $('briefDescription').textContent=info.description;$('briefControls').textContent=info.ready?'PC：WASD移動 / SPACE回避　｜　スマホ：左下ホールド移動 / フリック回避・右下長押し攻撃':'';
+ $('briefDescription').textContent=info.description;$('briefControls').textContent=style==='SHIELD'?info.hint:info.ready?'PC：WASD移動 / SPACE回避　｜　スマホ：左下ホールド移動 / フリック回避・右下長押し攻撃':'';
  $('weaponImage').innerHTML=AstraUI.armament(style);
  $('start').disabled=!info.ready;$('start').textContent=info.ready?'START':'COMING SOON';$('gateStatus').textContent=info.ready?'READY / '+style:'LOCKED / CLASS IN DEVELOPMENT';
 }
@@ -1413,7 +1428,7 @@ const BLADE_SPECTACLE=Object.freeze({
  mobileParticles:420,desktopParticles:680,segments:24,trailLayers:3,
  pose:{bash:{shift:.65,tilt:.20,time:.26,shake:22},rise:{shift:.70,tilt:.25,time:.30,shake:27},storm:{shift:.61,tilt:.20,time:.20,shake:21},stormFinal:{shift:.88,tilt:.29,time:.31,shake:30},break:{shift:.95,tilt:.35,time:.42,shake:38}}
 });
-const GUARDIAN=Object.freeze({damage:3,range:3.45,recovery:.30,tapHold:.17,tapTravel:18,guardTime:2.5,chargeMovementLimited:true,gaugePerSecond:8,reflectWindow:.20,flickDistance:22,flickSpeed:.65,flickWindow:85,reflectMultiplier:.39, // 60% of the former .65 reflection multiplier
+const GUARDIAN=Object.freeze({damage:3,range:3.45,recovery:.30,tapHold:.17,tapTravel:18,guardTime:2.5,chargeMovementLimited:true,gaugePerSecond:8,reflectWindow:.23,flickDistance:22,flickSpeed:.65,flickWindow:85,reflectMultiplier:.39, // 60% of the former .65 reflection multiplier
  geyserRange:8.5,geyserDamage:30,geyserTime:2.2,healNormal:8,healReflect:12,healGeyser:22,threat:{normal:10,reflect:15,geyser:80},threatLimit:64});
 const GUARD_COLOR=[.12,1,.65];
 let guardianGauge=0,guardianLast=-Infinity,guardianContacts=[],guardianContactIds=new WeakSet(),guardianThreatEvents=[],guardianContactSerial=0;
@@ -1428,7 +1443,7 @@ function meleeClipMove(oldTheta,oldRadius){
  const steps=Math.max(1,Math.ceil(distance/.15));for(let j=1;j<=steps;j++){const p=mix(a,b,j/steps);if(meleeSurface(p)<.38){theta=oldTheta;radius=oldRadius;return;}}
 }
 function meleeFxAdd(kind,pos,duration,extra={}){meleeFx.push({kind,pos:pos.slice(),at:now,duration,...extra});if(meleeFx.length>24)meleeFx.shift();}
-function meleeCancel(){guardianContacts=[];if(meleeInput||bladePending)qaStopGroup('charge');meleeInput=null;bladePending=null;bladeCounter=null;bladeLunge=null;bladeCombo=0;bladeLast=-Infinity;bladeLastHit=false;meleeEvents=[];meleeFx=[];meleeBusyUntil=0;$('bladeChoice').hidden=true;}
+function meleeCancel(){guardianContacts=[];$('reflectReady').hidden=true;if(meleeInput||bladePending)qaStopGroup('charge');meleeInput=null;bladePending=null;bladeCounter=null;bladeLunge=null;bladeCombo=0;bladeLast=-Infinity;bladeLastHit=false;meleeEvents=[];meleeFx=[];meleeBusyUntil=0;$('bladeChoice').hidden=true;}
 function meleeReset(){meleeCancel();guardianGauge=0;guardianLast=-Infinity;guardianThreatEvents=[];guardianContactIds=new WeakSet();guardianContactSerial=0;}
 function meleeCanInput(){if(combatStyle==='SHIELD')return true;if(bladePending&&performance.now()>=bladePending.deadline)bladePending=null;return !bladePending&&now>=meleeBusyUntil;}
 function meleeBegin(e){meleeInput={at:performance.now(),phase:'tap',x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,travel:0,samples:[]};}
@@ -1631,7 +1646,7 @@ function guardianDrag(e){
 }
 function guardianRelease(e){
  guardianDrag(e);const m=meleeInput;if(!m)return;
- const tap=m.phase==='tap'&&m.travel<=GUARDIAN.tapTravel;meleeInput=null;guardianContacts=[];
+ const tap=m.phase==='tap'&&m.travel<=GUARDIAN.tapTravel;meleeInput=null;guardianContacts=[];$('reflectReady').hidden=true;
  if(tap)guardianTap();
 }
 function guardianThreat(kind,amount){
@@ -1663,10 +1678,13 @@ function guardianIncoming(amount,dir,source,kind,at){
  }
  return 0;
 }
+// The cue and the flick share the same inclusive window.
+function reflectEligible(c,t){return t>=c.at&&t-c.at<=GUARDIAN.reflectWindow*1000;}
 function guardianReflect(t){
  if(!guardianActive(t))return false;
- guardianContacts=guardianContacts.filter(c=>t>=c.at&&t-c.at<=GUARDIAN.reflectWindow*1000);
+ guardianContacts=guardianContacts.filter(c=>reflectEligible(c,t));
  const c=guardianContacts.pop();if(!c)return false;
+ reflectCue(t);
  flash('JUST REFLECT',.8);meleeFxAdd('reflect',c.pos,.48,{end:bossPos.slice()});
  guardianAttack('reflect',c.amount*GUARDIAN.reflectMultiplier,GUARDIAN.healReflect,'weak','guard.reflect');return true;
 }
@@ -1703,7 +1721,23 @@ function guardianDraw(){
   }else{const r=.18+t*(e.kind==='guardBlock'?2.0:2.5);guardianBand(p,fwd,r,.14,c,.82*a);guardianBand(p,fwd,r*.78,.07,white,.76*a);magiPoint(p,col(c,.80*a),12);for(let j=0;j<50;j++){const angle=j*2.39996,q=add(p,add(mul(right,Math.cos(angle)*r),mul(up,Math.sin(angle)*r)));magiPoint(q,col(c,.65*a),2+j%3);}}
  }
 }
+function reflectCue(t){
+ const cue=$('reflectReady');
+ // Match guardianReflect's pop order without consuming or sorting contacts.
+ if(playing&&guardianActive(t)){
+  for(let i=guardianContacts.length-1;i>=0;i--){
+   const c=guardianContacts[i];
+   if(!reflectEligible(c,t))continue;
+   const elapsed=(t-c.at)/(GUARDIAN.reflectWindow*1000);
+   $('reflectArc').setAttribute('stroke-dashoffset',100*elapsed);
+   cue.hidden=false;
+   return;
+  }
+ }
+ if(!cue.hidden)cue.hidden=true;
+}
 function guardianHud(){
+ reflectCue(performance.now());
  const active=playing&&combatStyle==='SHIELD',m=meleeInput,guard=active&&guardianActive();
  $('bladeChoice').hidden=true;$('guardianHud').hidden=!active;$('chooseGeyser').hidden=!active||guardianGauge<100;
  if(!active)return;
