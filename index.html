@@ -142,7 +142,7 @@ html.gate-scroll #overlay[data-page=tower],#labTower,#labFloors{touch-action:pan
   </footer>
 </section>
 <section id="gatePage" aria-labelledby="gateTitle" hidden><header class="gateHeader"><div><div class="gateEyebrow">ASTRA &nbsp; / &nbsp; CLASS GATE</div><h1 id="gateTitle" class="gateTitle">CLASS BRIEFING</h1><p class="gateGuide">戦闘スタイルを選択し、出撃を準備してください。</p></div><button id="gateBack" type="button">BACK</button></header><div class="gateDetail"><div class="gateWeapon"><svg id="weaponImage" viewBox="0 0 180 160" aria-hidden="true"></svg></div><div class="gateActions"><div class="gateClassHead"><div id="briefClass">SNIPE</div><div id="briefRole">PRECISION / RANGED</div></div><div id="briefAction0" class="briefAction"></div><div id="briefAction1" class="briefAction"></div><div id="briefAction2" class="briefAction"></div><div id="briefAction3" class="briefAction" hidden></div></div></div><div class="gateCards" id="styleSelect" role="group" aria-label="職業選択"><button class="gateCard" id="selectSnipe" type="button" aria-pressed="true" data-locked="false" style="--card-light:#8deaff"><span class="cardIndex">01 / RANGED</span><span class="cardName">SNIPE</span><span class="cardStatus" id="statusSnipe">AVAILABLE</span></button><button class="gateCard" id="selectMagi" type="button" aria-pressed="false" data-locked="false" style="--card-light:#c1a4ff"><span class="cardIndex">02 / CASTER</span><span class="cardName">MAGI</span><span class="cardStatus" id="statusMagi">AVAILABLE</span></button><button class="gateCard" id="selectSlash" type="button" aria-pressed="false" data-locked="false" style="--card-light:#ff6b89"><span class="cardIndex">03 / MELEE</span><span class="cardName">SLASH</span><span class="cardStatus" id="statusSlash">AVAILABLE</span></button><button class="gateCard" id="selectShield" type="button" aria-pressed="false" data-locked="false" style="--card-light:#83e5d0"><span class="cardIndex">04 / DEFENSE</span><span class="cardName">SHIELD</span><span class="cardStatus" id="statusShield">AVAILABLE</span></button></div><div class="labNav"><button id="labPrev" aria-label="前の職業">‹</button><span id="labClassIndex">01 / 04</span><span>SWIPE / CLASS</span><button id="labNext" aria-label="次の職業">›</button></div><div class="gateDescription"><div class="gateEyebrow">OPERATION / FIELD NOTES</div><p id="briefDescription" aria-live="polite"></p><p id="briefControls"></p></div><footer class="gateFooter"><div id="gateStatus" role="status">READY FOR DEPLOYMENT</div><button id="labTrain" type="button">PROXY / 練習</button><button id="start" type="button">START</button></footer></section>
-<section id="labTower" class="labScreen" hidden><header><div><small>ASTRA / ASCENSION</small><h1>TOWER SELECT</h1><div id="labTowerClass"></div></div><button id="labTowerBack">CLASS</button></header><p>攻略済み階層は何度でも挑戦可能。未実装の階層は選択できません。</p><div id="labFloors"></div></section><section id="labResult" class="labScreen labResult" hidden><small>ASTRA / COMBAT REPORT</small><h1 id="labResultTitle"></h1><p id="labResultDetail"></p><button id="labRestart">RESTART</button><button id="labResultTower">TOWER SELECT</button></section><section id="countdownPage" hidden role="status" aria-live="polite"><div class="countRing"></div><div class="countLabel">QUANTUM LINK / SYNCHRONIZING</div><div id="countNumber">3</div><div id="countClass" class="countLabel">SNIPE / DEPLOYMENT</div><div class="countProgress"><i id="countProgress"></i></div></section></div>
+<section id="labTower" class="labScreen" hidden><header><div><small>ASTRA / ASCENSION</small><h1>TOWER SELECT</h1><div id="labTowerClass"></div></div><button id="labTowerBack">CLASS</button></header><p id="labTowerNote">攻略済み階層は何度でも挑戦可能。未実装の階層は選択できません。</p><div id="labFloors"></div></section><section id="labResult" class="labScreen labResult" hidden><small>ASTRA / COMBAT REPORT</small><h1 id="labResultTitle"></h1><p id="labResultDetail"></p><button id="labRestart">RESTART</button><button id="labResultTower">TOWER SELECT</button></section><section id="countdownPage" hidden role="status" aria-live="polite"><div class="countRing"></div><div class="countLabel">QUANTUM LINK / SYNCHRONIZING</div><div id="countNumber">3</div><div id="countClass" class="countLabel">SNIPE / DEPLOYMENT</div><div class="countProgress"><i id="countProgress"></i></div></section></div>
 <script src="astra/sky.js"></script>
 <script src="astra/render.js"></script>
 <script src="astra/scene.js"></script>
@@ -560,7 +560,7 @@ function collapseHUD(){
 }
 function completeBoss(){
  if(won||bhp>0||!playing)return;
- const center=bossPos.slice(),spec={floor:floorNumber,center,parts:[{center,half:V(1.3,1.3,1.3),angle:yaw}]};labElapsed=now-labStart;if(labCustom()){const g=labGeometry();spec.sampleSurface=(i,h)=>{const m=g[i%g.length],f=m.f[Math.floor(h(11)*m.f.length)],a=m.v[f[0]],b=m.v[f[1]],c=m.v[f[2]],u=Math.sqrt(h(12)),v=h(13);return add(mul(a,1-u),add(mul(b,u*(1-v)),mul(c,u*v)));};spec.drawShell=fade=>{for(const m of g)for(const f of m.f)for(let j=0;j<f.length;j++)beam(m.v[f[j]],m.v[f[(j+1)%f.length]],.07,col(labCfg.tint,fade));};}
+ const center=bossPos.slice(),spec={floor:floorNumber,center,parts:[{center,half:V(1.3,1.3,1.3),angle:yaw}]};labElapsed=now-labStart;if(Evolution.clear(labProgress,combatStyle,floorNumber,labElapsed,labQA,labTraining))labSave();if(labCustom()){const g=labGeometry();spec.sampleSurface=(i,h)=>{const m=g[i%g.length],f=m.f[Math.floor(h(11)*m.f.length)],a=m.v[f[0]],b=m.v[f[1]],c=m.v[f[2]],u=Math.sqrt(h(12)),v=h(13);return add(mul(a,1-u),add(mul(b,u*(1-v)),mul(c,u*v)));};spec.drawShell=fade=>{for(const m of g)for(const f of m.f)for(let j=0;j<f.length;j++)beam(m.v[f[j]],m.v[f[(j+1)%f.length]],.07,col(labCfg.tint,fade));};}
  // Capture geometry before clearing the battle. Keep the lethal damage label.
  won=true;playing=false;walls=[];finishStress();cancelViewInputs();resetMagi();resetResponse();shots=[];sparks=[];
  dashInput=null;dashMotion=null;mobileReadyAt=null;dipRelease=null;dash=0;dashCD=0;dashMobile=false;stun=0;hurt=0;
@@ -615,17 +615,17 @@ function labImpact(id,amount){
  const g=labCustom()?labGeometry().find(q=>q.id===id):null,p=g?.center||bossPos;
  if(id==='CORE'){
   if(labCoreLocked()){flash('CORE SEALED / BREAK PARTS',.6);return {actual:0,p};}
-  const old=bhp;bhp=labTraining?Math.max(1,bhp-amount):Math.max(0,bhp-amount);
+  const old=bhp;bhp=labTraining?Math.max(1,bhp-amount):Math.max(0,meleeClass()?Math.round((bhp-amount)*10)/10:bhp-amount);
   if(labTraining&&bhp<=1)bhp=BOSS_MAX_HP;
   return {actual:labTraining?Math.min(old,amount):old-bhp,p};
  }
  const part=labPart(id);if(!part)return {actual:0,p};
- const old=part.hp;part.hp=Math.max(0,part.hp-amount);
+ const old=part.hp;part.hp=Math.max(0,meleeClass()?Math.round((part.hp-amount)*10)/10:part.hp-amount);
  if(part.hp<=0){burst(p,labCfg.tint,70,5);audio(185,.28,'triangle',42,.055);if(labSelected===id)labSelected=null;flash(labCoreLocked()?'PART FRACTURED':labCfg.lock?'CORE EXPOSED':'PART FRACTURED',.9);}
  return {actual:old-part.hp,p};
 }
 function labDraw(){
- const c=labCfg.tint;
+ responseBossPose();const cue=chargeCue(),c=labCfg.tint;if(pressure?.charge?.phase==='windup'){responseRing(bossPos,V(0,1,0),1.8+cue.wave,col([1,.22,.13],.8),64);point(bossPos,col([1,.35,.15],.9),20+cue.energy*12);}
  for(const g of labGeometry()){
   const locked=g.id==='CORE'&&labCoreLocked(),active=g.id===labSelected,color=locked?[.33,.40,.55]:g.id==='CORE'?c:[Math.min(1,c[0]+.2),Math.min(1,c[1]+.2),Math.min(1,c[2]+.2)];
   for(const f of g.f){const n=norm(cross(sub(g.v[f[1]],g.v[f[0]]),sub(g.v[f[2]],g.v[f[0]]))),light=.18+.28*Math.abs(dot(n,norm(V(.4,.8,.3))));for(let j=1;j<f.length-1;j++)tri(O,g.v[f[0]],g.v[f[j]],g.v[f[j+1]],col(mul(color,light),1));for(let j=0;j<f.length;j++){const a=g.v[f[j]],b=g.v[f[(j+1)%f.length]];beam(a,b,active?.065:.028,col(color,active?.94:.55));line(a,b,col(active?white:color,.95));}}
@@ -656,7 +656,7 @@ function labStartSpecial(kind){
 }
 function labSpecialTick(path,start,end){
  if(stun>0){labClearSpecial();return;}if(magiHeld())return;
- const a=labSpecial;if(!a){labNext-=dt;if(labNext>0||pressure?.charge||pressure?.queue.length||walls.some(w=>!w.checked&&w.p<5)||(!labCfg.nova&&!labCfg.homing))return;
+ const a=labSpecial;if(!a){labNext-=dt;if(labNext>0||pressure?.charge||pressure?.queue.length||pressure?.drones.length||pressure?.drops.length||walls.some(w=>!w.checked&&w.p<5)||(!labCfg.nova&&!labCfg.homing))return;
   const choices=[...(labCfg.nova?['nova']:[]),...(labCfg.homing?['homing']:[])];labStartSpecial(choices[labTurn++%choices.length]);return;}
  a.age+=dt;
  if(a.kind==='nova'){
@@ -689,20 +689,20 @@ function labHud(){
  if(!$('labPartHud').hidden){const p=labPart(labSelected);$('labPartHud').textContent=(p?p.id+' '+Math.ceil(p.hp)+' / '+p.max:labCoreLocked()?'CORE SEALED':'CORE ACTIVE')+'  |  PARTS '+labActive().length+'/'+labParts.length;}
  if(labTraining){$('hptext').textContent='TRAINING / ∞';}
  if(playing){labElapsed=now-labStart;return;}
- if(won&&destruction?.complete){labShowResult(true);}
+ if(won&&destruction?.complete){labOpenTower(true);}
  else if(!won&&hp<=0)labShowResult(false);
 }
 function labShowResult(clear){
  if(gatePage!=='battle')return;
- if(clear){if(Evolution.clear(labProgress,combatStyle,floorNumber,labElapsed,labQA,labTraining))labSave();}
+ 
  $('labResultTitle').textContent=clear?'FLOOR CLEARED':'SIGNAL LOST';$('labResultDetail').textContent=combatStyle+' / '+floorLabel(floorNumber)+' / '+labElapsed.toFixed(1)+' s'+(labQA?' / QA NO SAVE':'')+(labSaveError?' / SAVE UNAVAILABLE':'');
  $('labRestart').hidden=clear;gateShow('result');
 }
 function labExit(){playing=false;resetDestruction();finishStress();cancelInputs();clearDamageNumbers();labClearSpecial();won=false;bgmLobby();}
-function labOpenTower(){
- labExit();labTraining=false;gateSelection=combatStyle;gateShow('tower');$('labTowerClass').textContent=combatStyle+' / '+labProgress[combatStyle].cleared.length+' / 50F'+(labQA?' / QA NO SAVE':'')+(labSaveError?' / SAVE UNAVAILABLE':'');
+function labOpenTower(clearedNow=false){
+ const result=clearedNow?floorLabel(floorNumber)+' CLEARED / '+labElapsed.toFixed(1)+' s':null;labExit();labTraining=false;gateSelection=combatStyle;gateShow('tower');$('labTowerClass').textContent=combatStyle+' / '+labProgress[combatStyle].cleared.length+' / 50F'+(labQA?' / QA NO SAVE':'')+(labSaveError?' / SAVE UNAVAILABLE':'');
  const list=$('labFloors');list.replaceChildren();for(let n=1;n<=50;n++){const b=document.createElement('button'),cleared=labProgress[combatStyle].cleared.includes(n),enabled=Evolution.available(labProgress,combatStyle,n,labQA);b.className='labFloor';b.disabled=!enabled;b.dataset.clear=String(cleared);b.innerHTML='<strong>'+String(n).padStart(2,'0')+'F</strong><span>'+(n>Evolution.floors.length?'UNBUILT':cleared?'CLEARED':enabled?'CHALLENGE':'LOCKED')+'</span>';b.onclick=()=>{if(gatePage!=='tower'||!Evolution.available(labProgress,combatStyle,n,labQA))return;floorNumber=n;labTraining=false;beginDeployment(combatStyle);};list.append(b);}
- list.scrollTop=0;
+ $('labTowerNote').textContent=result||'攻略済み階層は何度でも挑戦可能。未実装の階層は選択できません。';list.scrollTop=0;
 }
 function labStartTraining(){if(gatePage!=='gate')return;labTraining=true;floorNumber=1;beginDeployment(gateSelection);}
 function labClassPage(){labExit();labTraining=false;gateSelection=combatStyle;openClassGate();}
@@ -842,7 +842,7 @@ function stressWall(angle,wide){
  walls.push({origin:V(bossPos[0],0,bossPos[2]),dir,side,p:1.45,old:1.45,w:(wide?11.5:2.7)*size,h:(wide?4.8:3.65)*size,speed:(wide?9.4:5.2)*STRESS.wallSpeed,wide,checked:false});stressSound('wall');
 }
 function planWalls(){
- const a=Math.atan2(eye[0]-bossPos[0],eye[2]-bossPos[2]),r=Math.random(),n=r<.64?1:r<.94?2:3,sign=Math.random()<.5?-1:1;
+ const a=Math.atan2(eye[0]-bossPos[0],eye[2]-bossPos[2]),r=Math.random(),n=Math.min(!labTraining&&floorNumber<=3?2:3,r<.64?1:r<.94?2:3),sign=Math.random()<.5?-1:1;
  let delay=0;const simultaneous=n>1&&Math.random()<.24;
  for(let j=0;j<n;j++){const wide=wallIndex++%3===2;pressure.queue.push({at:now+delay,angle:a+(j?sign*(j%2?1:-1)*(.40+.18*j):0),wide});delay+=simultaneous&&j===0?0:randomRange(STRESS.wallGap);}
 }
@@ -877,7 +877,7 @@ function shotContact(d,path,frameStart,frameEnd,from,to,activeEnd){
 }
 function updateDrones(path,frameStart,frameEnd){
  const p=pressure,c=STRESS;
- if(c.drone){p.droneIn-=dt;if(p.droneIn<=0&&!p.drones.length){launchDrones();p.droneIn=randomRange(c.droneInterval);}}
+ if(c.drone&&!labSpecial){p.droneIn-=dt;if(p.droneIn<=0&&!p.drones.length){launchDrones();p.droneIn=randomRange(c.droneInterval);}}
  for(const d of p.drones){
   d.age+=dt;d.angle+=dt*d.sign*c.droneSpeed*(.7+.3*Math.sin(d.age+d.phase));d.radius=c.droneRadius[0]+(c.droneRadius[1]-c.droneRadius[0])*(.5+.5*Math.sin(d.age*c.droneRadialHz+d.phase));
   d.pos=mix(d.origin,droneOrbit(d),smoothUnit(d.age/c.droneDeploy));
