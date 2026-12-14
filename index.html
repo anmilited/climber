@@ -764,7 +764,7 @@ if(activeMotion){
   applyHeldMovement(mover,dt);
 }
 if(dash<=0)dashInput=null;
-if(meleeClass())meleeStep(dt,!!motionPath||dash>0);camera();if(meleeClass())meleeTick();if(combatStyle==='MAGI')magiTick();if(!playing)return;const stressPath=motionPath||[{a:beforeMove,b:eye.slice(),t0:frameStart,t1:frameEnd,protectUntil:dash>0&&!dashMobile?frameEnd+1:null}];hurt=Math.max(0,hurt-dt);if(charging&&combatStyle==='SNIPE'){let before=charge;charge=Math.min(1,charge+dt/.85);if(before<1&&charge===1){responseEvent(stun>0?'boundCharged':'charged',aimStart());}}if(stun>0){stun-=dt;if(stun<=0){stun=0;marks.forEach(m=>m.hit=false);attackIn=1.8;flash('CORE RECONSTRUCTED');responseEvent('unlock',bossPos);}}else if(magiHeld()){if(STRESS.enabled){for(const q of pressure.queue)q.at+=dt;updateDrones(stressPath,frameStart,frameEnd);}}else if(STRESS.enabled){updateStress(stressPath,frameStart,frameEnd);}else{attackIn-=dt;if(attackIn>1.05){let delta=Math.atan2(Math.sin(theta-yaw),Math.cos(theta-yaw));yaw+=clamp(delta,-dt*.39,dt*.39);}if(attackIn<=0){spawnWall();attackIn=2.65;}}for(let w of walls){if(!playing)break;w.old=w.p;w.p+=w.speed*dt;let along=dot(eye,w.dir),side=dot(eye,w.side);const collisionPath=STRESS.enabled?stressPath:motionPath,motionContact=collisionPath?motionWallContact(w,collisionPath,frameStart,frameEnd):null;if(!w.checked&&(collisionPath?motionContact!==null:((w.old-.4<=along&&w.p+.4>=along&&Math.abs(side)<w.w/2+.25)||(sweepHeld&&sweptWall(w,beforeMove,eye))))){w.checked=true;if(meleeClass()){stressDamage(w.wide?28:15,w.dir,collisionPath?motionContact.protected:dash>0&&!dashMobile,w,'wall',motionContact?.at??frameEnd);}else if(collisionPath?motionContact.protected:dash>0&&!dashMobile){flash('JUST EVADE');responseEvent('just',add(eye,mul(fwd,1)));}else{const beforeHP=hp;hp=Math.max(0,hp-(w.wide?28:15));hurt=.32;flash('IMPACT');if(hp<beforeHP){showDamageNumber(beforeHP-hp,'damage');responseEvent('damage',add(eye,mul(fwd,1.15)),null,[dot(w.dir,right),dot(w.dir,fwd)]);}if(hp<=0){playing=false;flash('SIGNAL LOST / RESET',30);finishStress();}}}}walls=walls.filter(w=>!w.meleeBroken&&w.p<FIELD.maxRadius+FIELD.wallMargin);}
+if(meleeClass())meleeStep(dt,!!motionPath||dash>0);camera();if(meleeClass())meleeTick();if(combatStyle==='MAGI')magiTick();if(!playing)return;const stressPath=motionPath||[{a:beforeMove,b:eye.slice(),t0:frameStart,t1:frameEnd,protectUntil:dash>0&&!dashMobile?frameEnd+1:null}];hurt=Math.max(0,hurt-dt);if(charging&&combatStyle==='SNIPE'){let before=charge;charge=Math.min(1,charge+dt/.85);if(before<1&&charge===1){responseEvent(stun>0?'boundCharged':'charged',aimStart());}}if(stun>0){stun-=dt;if(stun<=0){stun=0;marks.forEach(m=>m.hit=false);attackIn=1.8;flash('CORE RECONSTRUCTED');responseEvent('unlock',bossPos);}}else if(magiHeld()){if(STRESS.enabled){for(const q of pressure.queue)q.at+=dt;updateDrones(stressPath,frameStart,frameEnd);}}else if(STRESS.enabled){updateStress(stressPath,frameStart,frameEnd);}else{attackIn-=dt;if(attackIn>1.05){let delta=Math.atan2(Math.sin(theta-yaw),Math.cos(theta-yaw));yaw+=clamp(delta,-dt*.39,dt*.39);}if(attackIn<=0){spawnWall();attackIn=2.65;}}for(let w of walls){if(!playing)break;w.old=w.p;w.p+=w.speed*dt;let along=dot(eye,w.dir),side=dot(eye,w.side);const collisionPath=STRESS.enabled?stressPath:motionPath,motionContact=collisionPath?motionWallContact(w,collisionPath,frameStart,frameEnd):null;if(!w.checked&&(collisionPath?motionContact!==null:((w.old-.4<=along&&w.p+.4>=along&&Math.abs(side)<w.w/2+.25)||(sweepHeld&&sweptWall(w,beforeMove,eye))))){w.checked=true;if(meleeClass()){stressDamage(w.wide?28:15,w.dir,collisionPath?motionContact.protected:dash>0&&!dashMobile,w,'wall',motionContact?.at??frameEnd);}else if(collisionPath?motionContact.protected:dash>0&&!dashMobile){flash('JUST EVADE');responseEvent('just',add(eye,mul(fwd,1)));}else{const beforeHP=hp;hp=Math.max(0,hp-(w.wide?28:15));hurt=.32;flash('IMPACT');if(hp<beforeHP){showDamageNumber(beforeHP-hp,'damage');responseEvent('damage',add(eye,mul(fwd,1.15)),null,[dot(w.dir,right),dot(w.dir,fwd)]);}if(hp<=0){playing=false;flash('SIGNAL LOST / RESET',30);finishStress();}}}}walls=walls.filter(w=>!w.meleeBroken&&w.p<FIELD.maxRadius+FIELD.wallMargin);if(bladeInvulnerable&&!meleeEvents.some(e=>e.kind==='storm'||e.kind==='break'))bladeInvulnerable=false;}
 function environment(){for(let a of ambient){let p=V(a.p[0]+Math.sin(now*.17+a.phase)*.35,(a.p[1]+now*a.v)%9,a.p[2]+Math.cos(now*.12+a.phase)*.3);point(p,[.25,.72,1,.28+.22*Math.sin(now+a.phase)],a.s);}}
 function bossDraw(){if(!STRESS.enabled&&!magiHeld())bossPos[1]=2.05+Math.sin(now*1.3)*.095;if(won)return;const cue=chargeCue(),display=add(responseBossPose(),cue.offset);const h=response.hitPose,t=h?.overdrive?clamp((now-h.at)/h.time,0,1):1,tilt=h?.overdrive?h.tilt*(1-t)**2*Math.cos(t*TAU*1.4)*(charging?OVERDRIVE.aimPoseScale:1):0;scenery.setCore(display,cue,yaw,tilt,tilt?norm(cross(V(0,1,0),h.dir)):null);
  if(view.lobby)return;
@@ -1415,7 +1415,7 @@ function gateTick(){
  return true;
 }
 // Phase 3.3A: melee input and contact adapter. Timing uses monotonic milliseconds.
-const BLADE=Object.freeze({damage:3,combo:[1,1.3,1.8],comboMin:.26,comboMax:.62,recovery:.22,hitRequiresCombo:false,tapHold:.17,tapTravel:18,lunge:.9,lungeTime:.10,range:3.45,counterWindow:.12,chargeTime:2.5,chargeMovementLimited:true,reduction:.20,selectWindow:3,storm:[1,1.1,1.2,1.3,1.4,1.5,1.6,1.8],stormTime:1.2,breakMultiplier:9.5,breakDelay:.24,healNormal:8,healSkill:22});
+const BLADE=Object.freeze({damage:3,combo:[1,1.3,1.8],comboMin:.26,comboMax:.62,recovery:.22,hitRequiresCombo:false,tapHold:.17,tapTravel:18,lunge:.9,lungeTime:.10,comboLunge:[.9,1.8,2.7],range:3.45,counterWindow:.12,chargeTime:2.5,chargeMovementLimited:true,reduction:.20,selectWindow:3,storm:[1,1.1,1.2,1.3,1.4,1.5,1.6,1.8],stormTime:1.2,breakMultiplier:9.5,breakDelay:.24,healNormal:8,healSkill:22});
 const BLADE_COLOR=[1,.16,.34];
 // Render-only settings. Combat windows, schedules, collision and damage stay in BLADE.
 const BLADE_SPECTACLE=Object.freeze({
@@ -1432,7 +1432,7 @@ const GUARDIAN=Object.freeze({damage:3,range:3.45,recovery:.30,tapHold:.17,tapTr
  geyserRange:8.5,geyserDamage:30,geyserTime:2.2,healNormal:8,healReflect:12,healGeyser:22,threat:{normal:10,reflect:15,geyser:80},threatLimit:64});
 const GUARD_COLOR=[.12,1,.65];
 let guardianGauge=0,guardianLast=-Infinity,guardianContacts=[],guardianContactIds=new WeakSet(),guardianThreatEvents=[],guardianContactSerial=0;
-let meleeInput=null,bladePending=null,bladeCombo=0,bladeLast=-Infinity,bladeLastHit=false,bladeCounter=null,bladeLunge=null,meleeEvents=[],meleeFx=[],meleeBusyUntil=0;
+let meleeInput=null,bladePending=null,bladeCombo=0,bladeLast=-Infinity,bladeLastHit=false,bladeCounter=null,bladeLunge=null,meleeEvents=[],meleeFx=[],meleeBusyUntil=0,bladeInvulnerable=false;
 function meleeClass(){return combatStyle==='SLASH'||combatStyle==='SHIELD';}
 function meleeSlow(){return combatStyle==='SHIELD'?GUARDIAN.chargeMovementLimited&&guardianActive():combatStyle==='SLASH'&&BLADE.chargeMovementLimited&&meleeInput?.phase==='charge';}
 function meleeSound(event){if(!qaPlay(event))audio(event.includes('charge')?260:event.includes('max')?760:150,.12,'triangle',75,.035);}
@@ -1443,7 +1443,7 @@ function meleeClipMove(oldTheta,oldRadius){
  const steps=Math.max(1,Math.ceil(distance/.15));for(let j=1;j<=steps;j++){const p=mix(a,b,j/steps);if(meleeSurface(p)<.38){theta=oldTheta;radius=oldRadius;return;}}
 }
 function meleeFxAdd(kind,pos,duration,extra={}){meleeFx.push({kind,pos:pos.slice(),at:now,duration,...extra});if(meleeFx.length>24)meleeFx.shift();}
-function meleeCancel(){guardianContacts=[];$('reflectReady').hidden=true;if(meleeInput||bladePending)qaStopGroup('charge');meleeInput=null;bladePending=null;bladeCounter=null;bladeLunge=null;bladeCombo=0;bladeLast=-Infinity;bladeLastHit=false;meleeEvents=[];meleeFx=[];meleeBusyUntil=0;$('bladeChoice').hidden=true;}
+function meleeCancel(){guardianContacts=[];$('reflectReady').hidden=true;if(meleeInput||bladePending)qaStopGroup('charge');meleeInput=null;bladePending=null;bladeCounter=null;bladeLunge=null;bladeCombo=0;bladeLast=-Infinity;bladeLastHit=false;meleeEvents=[];meleeFx=[];meleeBusyUntil=0;bladeInvulnerable=false;$('bladeChoice').hidden=true;}
 function meleeReset(){meleeCancel();guardianGauge=0;guardianLast=-Infinity;guardianThreatEvents=[];guardianContactIds=new WeakSet();guardianContactSerial=0;}
 function meleeCanInput(){if(combatStyle==='SHIELD')return true;if(bladePending&&performance.now()>=bladePending.deadline)bladePending=null;return !bladePending&&now>=meleeBusyUntil;}
 function meleeBegin(e){meleeInput={at:performance.now(),phase:'tap',x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,travel:0,samples:[]};}
@@ -1466,7 +1466,7 @@ function bladeTap(){
  if(elapsed<BLADE.recovery){bladeCombo=0;return;}
  const stage=bladeCombo>0&&bladeCombo<3&&elapsed>=BLADE.comboMin&&elapsed<=BLADE.comboMax&&(!BLADE.hitRequiresCombo||bladeLastHit)?bladeCombo+1:1;
  bladeCombo=stage===3?0:stage;bladeLast=t;bladeLastHit=false;bladeCounter={start:t,end:t+BLADE.counterWindow*1000,used:false};
- camera();const distance=meleeSurface();if(distance<=BLADE.range+BLADE.lunge&&dash<=0)bladeLunge={left:BLADE.lunge,time:BLADE.lungeTime};
+ camera();const distance=meleeSurface(),travel=BLADE.comboLunge[stage-1];if((stage>1||distance<=BLADE.range+BLADE.lunge)&&dash<=0&&!dashMotion)bladeLunge={left:travel,time:BLADE.lungeTime};
  meleeEvents.push({kind:'normal',at:now+BLADE.lungeTime,stage,amount:BLADE.damage*BLADE.combo[stage-1],cast:{credited:false}});
  bladeVisual(stage===1?'normal':stage===2?'bash':'rise',add(eye,mul(fwd,Math.min(radius-1,3.0))),{stage,contact:false});meleeSound('blade.swing');
 }
@@ -1487,8 +1487,8 @@ function meleeDamage(amount,cast,healGain,profile,event,color){
 function bladeSelect(kind){
  if(!playing||combatStyle!=='SLASH'||!bladePending||performance.now()>=bladePending.deadline)return;
  bladePending=null;$('bladeChoice').hidden=true;const cast={credited:false};if(meleeSurface()>BLADE.range){bladeVisual(kind==='break'?'break':'storm',add(eye,mul(fwd,2.7)),{stage:1,contact:false});meleeSound('blade.swing');return;}
- if(kind==='storm'){meleeBusyUntil=now+BLADE.stormTime;BLADE.storm.forEach((v,j)=>meleeEvents.push({kind,at:now+BLADE.stormTime*(j+1)/BLADE.storm.length,amount:BLADE.damage*v,stage:j+1,cast}));}
- else if(kind==='break'){meleeBusyUntil=now+BLADE.breakDelay;meleeEvents.push({kind,at:meleeBusyUntil,amount:BLADE.damage*BLADE.breakMultiplier,stage:3,cast});bladeVisual('windup',bossPos,{stage:3,contact:false});}
+ if(kind==='storm'){bladeInvulnerable=true;meleeBusyUntil=now+BLADE.stormTime;BLADE.storm.forEach((v,j)=>meleeEvents.push({kind,at:now+BLADE.stormTime*(j+1)/BLADE.storm.length,amount:BLADE.damage*v,stage:j+1,cast}));}
+ else if(kind==='break'){bladeInvulnerable=true;meleeBusyUntil=now+BLADE.breakDelay;meleeEvents.push({kind,at:meleeBusyUntil,amount:BLADE.damage*BLADE.breakMultiplier,stage:3,cast});bladeVisual('windup',bossPos,{stage:3,contact:false});}
 }
 function meleeTick(){
  if(bladePending&&performance.now()>=bladePending.deadline){bladePending=null;$('bladeChoice').hidden=true;}
@@ -1504,6 +1504,7 @@ function meleeTick(){
 function meleeIncoming(amount,dir,source,kind,at){
  if(!playing)return 0;
  if(combatStyle==='SHIELD')return guardianIncoming(amount,dir,source,kind,at);
+ if(combatStyle==='SLASH'&&bladeInvulnerable)return 0;
  const c=bladeCounter;if(c&&!c.used&&at>=c.start&&at<=c.end){c.used=true;if(source&&kind!=='rush')source.meleeBroken=true;flash('JUST COUNTER',.65);camera();const p=add(eye,mul(norm(dir),-.8));meleeFxAdd('counter',p,.42);responseBurst('counter',p,BLADE_COLOR,72,5);meleeSound('blade.counter');return 0;}
  return combatStyle==='SLASH'&&meleeInput?.phase==='charge'?Math.round(amount*(1-BLADE.reduction)):amount;
 }
