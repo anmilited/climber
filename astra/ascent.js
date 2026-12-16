@@ -6,7 +6,7 @@ const Ascent = (() => {
     const paths=Array.from({length:sides},(_,i)=>'<path transform="rotate('+360*i/sides+')" d="M0 -34 L11 -13 0 -7 -5 -17 Z M0 -28 V-14"/>').join('');
     return '<svg viewBox="-46 -46 92 92" aria-hidden="true"><circle r="41" stroke-dasharray="1 5"/><circle r="36" stroke-dasharray="38 18"/><g>'+paths+'</g><path d="M0 -6 6 0 0 6 -6 0Z" fill="currentColor"/></svg>';
   }
-  function show(floors,style,progress,qa,failed,cleared,time,enabled,launch){
+  function show(floors,style,progress,qa,failed,cleared,time,focus,enabled,launch){
     const total=floors.length,done=progress.cleared.length;
     const root=$('labTower'),list=$('labFloors');
     const final=cleared===total;
@@ -14,7 +14,7 @@ const Ascent = (() => {
     root.querySelector('h1').textContent=final?'ZENITH':'TOWER SELECT';
     $('labTowerClass').textContent=style+'   /   '+pad(done)+' · '+total+'F'+(qa?' / QA NO SAVE':'')+(failed?' / 保存不可':'');
     const note=$('labTowerNote');
-    note.textContent=cleared?(final?'✦  30階到達  /  ':pad(cleared)+'F  CLEARED   /   ')+time.toFixed(1)+' s':'階層を選択   /   クリア済みの階には再挑戦できます';
+    note.textContent=cleared?(final?'✦  '+total+'階突破  /  ':pad(cleared)+'F  CLEARED   /   ')+time.toFixed(1)+' s':'階層を選択   /   クリア済みの階には再挑戦できます';
     note.classList.toggle('success',!!cleared);
     list.replaceChildren();
     const nav=document.createElement('nav'),banner=document.createElement('div'),rows=document.createElement('div');
@@ -37,7 +37,7 @@ const Ascent = (() => {
       const b=document.createElement('button');
       b.textContent=pad(i*5+1)+'–'+pad(Math.min(total,i*5+5));b.onclick=()=>select(i);nav.append(b);
     }
-    select(Math.floor((Math.min(total,(cleared||done)+1)-1)/5));
+    select(Math.floor((Math.min(total,focus||(cleared||done)+1)-1)/5));
     root.scrollTop=0;
   }
   return {show};

@@ -27,7 +27,7 @@ const Tower = (() => {
   }
   const upper = [
     floor('JETSTREAM','赤い直線から横へ抜ける',100,'arc',1,'rail nova',pack('fin',2,16,.32,'wing','rail')),
-    floor('NEEDLE FALL','照準が止まったら移動',96,'zig',-1,'mark homing',pack('spire',3,11,-.42,'tide','mark')),
+    floor('NEEDLE FALL','足元の赤い照準から離れる',96,'zig',-1,'mark homing',pack('spire',3,11,-.42,'tide','mark')),
     floor('MANTA RAY','翼を割り、突進をかわす',85,'sweep',1,'rail mark',pack('fin',2,18,.28,'wing'),'R'),
     floor('ION LANCE','三連照準を歩いて外す',106,'star',-1,'trail rail homing',pack('claw',2,18,-.55,'pincer','trail'),'H'),
     floor('TEMPEST ROOK','半壊で翼が開く。二度目の封印に注意',108,'arc',1,'trail nova',pack('spire',2,13,.36,'tide'),'R',[
@@ -54,7 +54,7 @@ const Tower = (() => {
     floor('UMBRA REGENT','封印解除後も反転に備える',121,'sweep',1,'belt echo return',pack('claw',3,13,.4,'tide'),'R',[
       phase(.5,pack('spire',3,11,-.47,'helix'),'arc','dial hunt flare',-1)
     ]),
-    floor('GOLDEN RATIO','十字の後、安全な環が収縮',120,'star',1,'eclipse prism',pack('spire',4,14,-.4,'tide','eclipse'),'D'),
+    floor('GOLDEN RATIO','十字を避けたら青い環の内へ',120,'star',1,'eclipse prism',pack('spire',4,14,-.4,'tide','eclipse'),'D'),
     floor('PERIHELION','近距離の爆発と環状の爆風を回避',115,'cross',-1,'belt flare hunt',pack('claw',3,17,.44,'helix'),'R'),
     floor('AETHER WING','追尾と往復波。翼で追尾を封じる',125,'zig',1,'homing return dial',pack('fin',4,15,-.42,'wing','homing'),'DH'),
     floor('LAST MERIDIAN','封印が再生。追撃に備え移動を続ける',120,'arc',-1,'hunt eclipse return',pack('spire',3,13,.43,'tide'),'RH',[
