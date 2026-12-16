@@ -9,7 +9,7 @@ from check_astra import ROOT, CLOCK, PROBE
 HOOK = """
 const verify=(ok,label)=>{if(!ok)throw Error([combatStyle,floorNumber,gatePage,label].join(' '))};
 const click=id=>$(id).click();
-function startFloor(n){
+window.startFloor=function(n){
  document.querySelectorAll('#labFloors nav button')[Math.floor((n-1)/5)].click();
  const b=document.querySelector('[data-floor="'+n+'"]');
  verify(!b.disabled,'locked');b.click();advance(50);
