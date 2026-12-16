@@ -15,6 +15,9 @@ with ZipFile(sys.argv[0]) as package:
     files = {'/'+name: package.read(name) for name in package.namelist()
              if name.startswith('climber/') and not name.endswith('/')}
     revision = package.read('revision').decode().strip()
+mimetypes.add_type('text/javascript','.js')
+mimetypes.add_type('audio/mpeg','.mp3')
+mimetypes.add_type('application/manifest+json','.webmanifest')
 token = secrets.token_urlsafe(16)
 cookie = secrets.token_urlsafe(24)
 
@@ -74,10 +77,12 @@ class Preview(BaseHTTPRequestHandler):
                 pass
 
 
-with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
-    # OS route lookup only. No packet is sent.
-    probe.connect(('192.0.2.1', 80))
-    host = probe.getsockname()[0]
+host = '127.0.0.1'
+if '--localhost' not in sys.argv:
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+        # OS route lookup only. No packet is sent.
+        probe.connect(('192.0.2.1', 80))
+        host = probe.getsockname()[0]
 if not ip_address(host).is_private:
     sys.exit('Connect to private Wi-Fi first.')
 with ThreadingHTTPServer((host, 3081), Preview) as server:
