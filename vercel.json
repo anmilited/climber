@@ -1,0 +1,25 @@
+{
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-CLIMBER-Revision",
+          "value": "af5c1daa8eb3339a0f69d73598d3405da7793a45"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/climber/",
+      "permanent": false
+    }
+  ]
+}
