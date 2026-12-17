@@ -235,7 +235,7 @@ def run(browser, base, qa):
     page.close()
 
 
-def inputs(browser,base,mobile):
+def inputs(browser,base,mobile,floor=30):
     size={'width':390,'height':844} if mobile else {'width':900,'height':540}
     page=browser.new_page(viewport=size,has_touch=mobile,is_mobile=mobile)
     errors=[]
@@ -263,8 +263,8 @@ def inputs(browser,base,mobile):
     for i,style in enumerate(['SNIPE','MAGI','SLASH','SHIELD']):
         if i: click('#labNext')
         click('#start')
-        click('#labFloors nav button:nth-child(6)')
-        click('[data-floor="30"]')
+        click(f'#labFloors nav button:nth-child({(floor-1)//5+1})')
+        click(f'[data-floor="{floor}"]')
         state=js('advance(50);window.painting=true;advance(1)')
         assert state['combatStyle']==style and state['playing'],state
         js('window.painting=false')

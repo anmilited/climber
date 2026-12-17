@@ -1,7 +1,7 @@
 // A volley may announce multiple strikes together. Offsets reserve time
 // for a fresh evade between contacts (the PC cooldown is .70 seconds).
 const Hunt=(()=>{
-  const {sin,cos,PI,hypot,atan2,abs}=Math;
+  const {sin,cos,PI,hypot,atan2}=Math;
   const moves={
     lance:['収束光 / 横へ','ray',1.32,'shot'],fork:['三叉光 / 射線の間へ','fork',1.47,'shot'],
     charge:['突進 / 横へ','run',1.54,'rush'],stamp:['震脚 / 離れる','disk',1.44],
@@ -9,7 +9,7 @@ const Hunt=(()=>{
     fang:['牙 / 側面へ','cone',1.24,'rush'],flank:['回り込み / 後ろへ','pounce',1.48,'rush'],
     quake:['断層 / 十字を離れる','cross',1.57],roar:['咆哮 / 円外へ','disk',1.67],
     sun:['放射光 / 隙間へ','star',1.49,'shot'],corona:['日輪 / 帯の内か外へ','band',1.48],
-    venom:['毒尾 / 三点を離れる','mines',1.39],sweep:['尾撃 / 距離を取る','arc',1.51,'rush'],
+    venom:['毒霧 / 三点を離れる','mines',1.39],sweep:['尾撃 / 距離を取る','arc',1.51,'rush'],
     dive:['急降下 / 着地点を外す','dive',1.52,'rush'],slash:['斬撃波 / 横へ','slash',1.34,'shot'],
     feathers:['弾羽 / 扇の間へ','fan',1.57,'shot'],spiral:['渦巻 / 停止後に回避','spiral',1.84,'shot'],
     gale:['翼風 / 斜線を離れる','split',1.4,'shot'],track:['追尾光 / 引きつけて横へ','track',1.71,'shot'],
@@ -25,17 +25,20 @@ const Hunt=(()=>{
     stomp:['神獣震 / 斜めへ','cross',1.36],eclipse:['日蝕 / 青い円を追う','eclipse',1.87]
   };
   const motion=new Set(['run','jump','pounce','snake','dive']);
+  function canFly(cfg,live){
+    return cfg.flying&&(!cfg.wings||!cfg.parts.some(p=>p.id==='LEFT')||!!(live('LEFT')&&live('RIGHT')));
+  }
   function choose(cfg,live,turn,choice){
-    const valid=cfg.volleys.map(v=>v.filter(q=>q.source==='CORE'||live(q.source))).filter(v=>v.length);
+    const valid=cfg.volleys.map(v=>v.filter(q=>(q.source==='CORE'||live(q.source))&&(q.kind!=='dive'||canFly(cfg,live)))).filter(v=>v.length);
     const index=turn>0&&choice<.24?turn+1:turn;
-    const notes=valid.length?valid[index%valid.length]:[{kind:'stamp',source:'CORE'},{kind:'lance',source:'CORE'}];
+    const notes=valid.length?valid[index%valid.length]:[{kind:'stamp',source:'CORE'},{kind:'ripple',source:'CORE'}];
     let last=0;
     const events=notes.map(({kind,source},i)=>{
       const [hint,shape,base,damageType='nova']=moves[kind];
-      const airborne=cfg.flying&&(!cfg.wings||!cfg.parts.some(p=>p.id==='LEFT')||(live('LEFT')&&live('RIGHT')));
       const weak=cfg.parts.some(p=>p.id==='LEGS')&&!live('LEGS');
-      const duration=base*cfg.tempo+(motion.has(shape)&&(weak||(!airborne&&shape==='dive'))?.36:0);
-      const at=Math.max(last+(.92-.04*cfg.tier),duration);
+      const duration=base*cfg.tempo+(motion.has(shape)&&weak?.36:0);
+      const follow=i>0&&motion.has(shape)&&motion.has(moves[notes[i-1].kind][1]);
+      const at=Math.max(last+(follow?duration:.92-.04*cfg.tier),duration);
       last=at;
       return {kind,shape,hint,source,damageType,at,duration,start:at-duration,
         power:cfg.power-(motion.has(shape)&&weak?6:0),sign:(turn+i)%2?1:-1};
@@ -72,7 +75,7 @@ const Hunt=(()=>{
       case 'run':case 'snake':
         for(let j=0;j<10;j++)line(route(e,j/10),route(e,(j+1)/10),1.45);
         break;
-      case 'jump':case 'pounce':case 'dive':ring(e.goal,0,shape==='dive'?3.1:2.48);break;
+      case 'jump':case 'pounce':case 'dive':ring(e.goal,0,shape==='dive'?3.1:shape==='pounce'?3.25:2.48);break;
       case 'ray':case 'track':ray(a,kind==='bolt'?.83:1.2);break;
       case 'slash':ray(a,.84);ray(a+sign*.48,.84);break;
       case 'fork':case 'fan':{
@@ -123,5 +126,5 @@ const Hunt=(()=>{
       return r>=z.lo&&r<=z.hi&&(z.angle===PI||cos(atan2(y,x)-z.dir)>=cos(z.angle));
     });
   }
-  return {choose,init,route,volumes,inside,motion,moves};
+  return {canFly,choose,init,route,volumes,inside,motion,moves};
 })();

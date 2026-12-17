@@ -54,7 +54,8 @@ const BeastRig=(()=>{
       const m=shapes[shape],k=fold*.92;
       let tr=b;
       if(k){
-        const p=b.p.map((x,j)=>x+(pos[j]-x)*k);
+        const start=pose.fragments?.[out.length%pose.fragments.length];
+        const p=b.p.map((x,j)=>x+(pos[j]-x)*k+(start?start[j]*k*k:0));
         tr=joint({...b,p},[0,0,0],k*PI,2*k*PI);
       }
       const v=m.v.map(a=>point(tr,a[0]*scale[0],a[1]*scale[1],a[2]*scale[2]));
@@ -67,7 +68,7 @@ const BeastRig=(()=>{
       rings.push({p:b.p,axis:b.y,r:r*s*(1-fold*.72),id});
       for(let j=0;j<6;j++){
         const a=t*1.45+j*tau/6;
-        node(b,id,'diamond',[sin(a)*r,0,cos(a)*r],[.13,.22,.28],0,a+PI/2,0,2,.42);
+        node(b,id,'diamond',[sin(a)*r,0,cos(a)*r],[.23,.27,.35],0,a+PI/2,0,2,.42);
       }
     }
     const bird=['hawk','owl','phoenix','raven'].includes(type);
@@ -86,7 +87,7 @@ const BeastRig=(()=>{
     }
     function head(id,x,y,z,i){
       if(id!=='CORE'&&!alive(id))return;
-      const scale=cfg.heads>3?.72:cfg.heads>1?.83:1,ear=type==='wolf'||type==='cerberus',owl=type==='owl';
+      const scale=type==='chimera'&&i>0?.69:cfg.heads>3?.72:cfg.heads>1?.83:1,ear=type==='wolf'||type==='cerberus',owl=type==='owl';
       const snap=pose.source===id?wind:.17*wind;
       let neck=joint(body,[0,.28,.64]);
       const count=dragon||snake?4:2;
@@ -107,6 +108,10 @@ const BeastRig=(()=>{
       if(type==='hawk')node(face,id,'blade',[0,.52,-.27],[.18,.87,.36],-1.08,0,0,2,.42);
       for(const sign of [-1,1]){
         node(face,owl?'EYE':id,'diamond',[sign*(owl?.39:.42),.125,owl?.7:.62],[owl?.31:.28,owl?.29:.079,.17],0,sign*.42,sign*.24,4,1);
+        if(owl){
+          const disc=joint(face,[sign*.41,.1,.76]);
+          if(alive('EYE'))rings.push({id:'EYE',p:disc.p,axis:disc.z,r:.38*s});
+        }
         if(ear||mane||type==='unicorn'||dragon||type==='chimera')
           node(face,id,'spike',[sign*.41,.63,-.15],[.21,ear?.52:.38,.22],dragon?-.85:-.42,0,-sign*.33,2,.16);
         if(type==='bull'||type==='emperor'||type==='sovereign')
@@ -119,12 +124,20 @@ const BeastRig=(()=>{
         node(face,id,'box',[0,-.11,1.18],[.29,.13,.23],.13,0,0,0,.12);
         node(face,id,'prism',[0,-.34-.16*roar,.68],[.39,.54,.14],1.66+.52*roar,0,0,0,.18);
       }
-      if(type==='unicorn'||type==='chimera')
+      if(type==='unicorn'||type==='chimera'&&i===0)
         node(face,'HORN','spike',[0,1,.48],[.21,.99,.22],.63,t,0,2,.96);
       if(mane)for(let j=0;j<14;j++){
         const a=j*tau/14;
         node(face,'MANE','blade',[sin(a)*.86,cos(a)*.86,-.24],[.32,.65+.13*sin(j*8+t)+.28*roar,.32],-.48,0,-a,2,.36);
       }
+    }
+    if(type==='chimera'){
+      head('CORE',-1.24,.52,1.25,1);
+      head('CORE',1.24,.52,1.25,2);
+    }
+    if(type==='owl'){
+      // Twin facial discs turn with the head. Both belong to the optical unit.
+      for(const sign of [-1,1])node(body,'CORE','blade',[sign*.66,1.65,.9],[.28,.54,.28],-.28,0,-sign*.53,1,.32);
     }
     if(type==='emperor'||type==='primordial'||type==='drake'){
       for(let j=0;j<5;j++)node(body,gear,'blade',[0,1.03,.69-j*.52],[.26,.64-j*.055,.33],-.65,0,0,2,.54);
@@ -154,17 +167,38 @@ const BeastRig=(()=>{
       }
     }
     if(!biped&&type!=='genesis'){
-      const count=snake?11:dragon?6:bird?3:5,plume=role('PLUME');
+      const count=snake?13:dragon?6:bird?3:5,plume=role('PLUME');
       let tail=joint(body,[0,0,-1.22]);
       for(let i=0;i<count;i++){
-        const r=1-i/count,thick=snake?.32+.46*r:dragon?.18+.34*r:.12+.18*r;
-        const id=snake&&i<6?'COIL':plume!=='CORE'?plume:role('TAIL');
-        tail=joint(tail,[0,0,snake?-.63:-.43],.14*sin(2*t-i*.57),.29*sin(3*t-i*.72)+pose.whip*.39);
-        node(tail,id,'gem',[0,0,0],[thick,thick,.65],0,0,0,i%2,.14);
+        const r=1-i/count,thick=snake?.41+.42*r:dragon?.18+.34*r:.12+.18*r;
+        const id=snake&&i<7?'COIL':plume!=='CORE'?plume:role('TAIL');
+        if(snake){
+          // The spine curls around the chest, oscillating in both height and
+          // depth. Distances follow the local tangent rather than a rigid rod.
+          const u=(i+1)/count,levi=type==='leviathan';
+          const angle=u*PI*1.28+.18*sin(2*t-i*.49);
+          const width=(levi?3.0:2.78)*(.63+.37*u);
+          tail=joint(body,[(levi?1:-1)*sin(angle)*width,
+            .61*sin(3*t-i*.53)+(levi?1.48:1.22)*u, -1.13-width*cos(angle)+.86],
+            .26*cos(3*t-i*.53),-angle*(levi?1:-1)-PI/2);
+        }else tail=joint(tail,[0,0,-.43],.14*sin(2*t-i*.57),.29*sin(3*t-i*.72)+pose.whip*.39);
+        node(tail,id,'gem',[0,0,0],[thick,thick,snake?1.08:.65],0,0,0,i%2,.14);
+        if(type==='chimera'&&i===count-1)node(tail,id,'spike',[0,.72,-.19],[.28,.85,.28],.25,0,0,2,.86);
+        if(type==='leviathan'&&i%3===0)for(const sign of [-1,1])
+          node(tail,id,'blade',[sign*.92,0,-.4],[.24,1.09,.32],-.34,.35*sign,-1.96*sign,2,.36);
         if(snake||dragon)node(tail,id,'spike',[0,thick,0],[.17,.36,.23],-.56,0,0,2,.24);
         if(bird)for(const v of [-1,1])node(tail,id,'blade',[v*.38,0,-.74],[.28,1.27,.12],-1.51,v*.32,0,2,.4);
         if(i===count-1&&!bird)node(tail,id,'blade',[0,.11,-.35],[.34,.54,.32],-.95,0,0,2,.66);
       }
+    }
+    if(type==='phoenix')for(let i=-2;i<=2;i++){
+      const id=role('PLUME');
+      node(body,id,'blade',[i*.54,-.61,-1.77],[.23,1.62-.23*Math.abs(i),.2],-2.12+.23*sin(t*4+i),-.24*i,i*.34,2,.76);
+      node(body,'CORE','spike',[i*.17,1.89,1.04],[.12,.65-Math.abs(i)*.15,.15],-.54,0,-i*.28,2,.68);
+    }
+    if(type==='wolf')for(const sign of [-1,1]){
+      node(body,'CORE','blade',[sign*.66,.62,.32],[.27,.89,.33],-1.24,0,-sign*.49,1,.27);
+      node(body,'CORE','blade',[sign*.43,.87,-1.72],[.34,1.07,.32],-.93,0,-sign*.12,2,.38);
     }
     if(biped){
       node(body,'CORE','gem',[0,1.29,0],[.59,.78,.54],0,0,0,1);
@@ -187,13 +221,16 @@ const BeastRig=(()=>{
       const id=role(sign<0?'LEFT':'RIGHT');
       const wing=joint(body,[sign*.69,.48-j*.23,-.27-j*.27],-.07,-sign*.24,
         sign*(.48+.47*sin(t*4.5+j*.53)+.25*wind-j*.55-.45*(1-flight)));
-      const span=type==='leviathan'?1.9:1.52;
+      const span=type==='leviathan'?1.9:type==='hawk'?1.76:1.52;
+      if(type==='raven')for(let i=0;i<4;i++)
+        node(wing,id,'blade',[sign*(.67+i*.56),.59+.28*sin(t*4+i),-.61],[.18,.58,.18],-.14,0,-sign*(.45+i*.18),2,.55);
+      if(type==='wyvern'||type==='primordial')node(wing,id,'prism',[sign*1.12,-.23,-.42],[.84,1.42,.17],-.65,0,sign*1.38,1,.13);
       node(wing,id,'prism',[sign*span*.5,0,0],[.23,span*.6,.24],0,0,sign*PI/2,1,.4);
       const wrist=joint(wing,[sign*span,0,0],0,sign*.31,-sign*(.36+.34*sin(t*4.5-.6)));
       for(let i=0;i<6;i++){
-        const f=i/5;
+        const f=i/5,spanFactor=type==='owl'?.7:type==='hawk'?1.26:1;
         node(wrist,id,'blade',[sign*(1.39-f*2.26),-.25-f*.47,-.15-f*.69],
-          [.29,1.45-.57*f,.18],-.46,-sign*.22,sign*(-1.92-f*.9),i%2?2:1,.2+f*.25);
+          [type==='owl'?.42:.29,(1.45-.57*f)*spanFactor,.18],-.46,-sign*.22,sign*(-1.92-f*.9),i%2?2:1,.2+f*.25);
       }
     }
     if(type==='phoenix'&&alive('HEART'))node(body,'HEART','diamond',[0,.32,1.38],[.59,.78,.53],0,t,0,2,.96);

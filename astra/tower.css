@@ -55,3 +55,4 @@
  #labFloors nav{grid-template-columns:repeat(10,1fr)}
 }
 @media(max-height:730px){#labFloors nav button{min-height:31px}}
+#labFloors nav button{transition:none}

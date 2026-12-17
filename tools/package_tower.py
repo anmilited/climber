@@ -18,10 +18,14 @@ sha = git('rev-parse', 'HEAD').decode().strip()
 paths = git('ls-tree', '-r', '--name-only', sha, '--',
             'index.html', 'astra', 'assets/audio', 'bgm', 'bgm_manifest.json',
             'manifest.webmanifest', 'icon-192.png', 'icon-512.png').decode().splitlines()
-config = {'trailingSlash': True, 'redirects': [
+config = {'trailingSlash': True,
+          'headers': [{'source':'/(.*)', 'headers':[
+              {'key':'X-Robots-Tag','value':'noindex, nofollow'},
+              {'key':'X-CLIMBER-Revision','value':sha}]}],
+          'redirects': [
     {'source':'/', 'destination':'/climber/', 'permanent':False}]}
-with ZipFile(out/'CLIMBER-TOWER-30F.zip','w',ZIP_DEFLATED) as vercel, \
-     ZipFile(out/'CLIMBER-TOWER-30F.pyz','w',ZIP_DEFLATED) as lan:
+with ZipFile(out/'CLIMBER-BEASTS-50F.zip','w',ZIP_DEFLATED) as vercel, \
+     ZipFile(out/'CLIMBER-BEASTS-50F.pyz','w',ZIP_DEFLATED) as lan:
     for name in paths:
         data = git('show', sha+':'+name)
         for package in (vercel,lan):
