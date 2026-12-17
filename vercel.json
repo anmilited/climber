@@ -21,5 +21,8 @@
       "destination": "/climber/",
       "permanent": false
     }
-  ]
+  ],
+  "buildCommand": "mkdir -p public && cp -R climber public/",
+  "outputDirectory": "public",
+  "installCommand": ""
 }
