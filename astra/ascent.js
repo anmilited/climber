@@ -11,7 +11,7 @@ const Ascent = (() => {
     const root=$('labTower'),list=$('labFloors');
     const final=cleared===total;
     root.classList.toggle('summit',final);
-    root.querySelector('h1').textContent=final?'ZENITH':'TOWER SELECT';
+    root.querySelector('h1').textContent=final?'GENESIS':'TOWER SELECT';
     $('labTowerClass').textContent=style+'   /   '+pad(done)+' · '+total+'F'+(qa?' / QA NO SAVE':'')+(failed?' / 保存不可':'');
     const note=$('labTowerNote');
     note.textContent=cleared?(final?'✦  '+total+'階突破  /  ':pad(cleared)+'F  CLEARED   /   ')+time.toFixed(1)+' s':'階層を選択   /   クリア済みの階には再挑戦できます';
@@ -21,7 +21,7 @@ const Ascent = (() => {
     nav.setAttribute('aria-label','区画選択');banner.className='sector';rows.className='floorRows';
     list.append(nav,banner,rows);
     function select(index){
-      const [label,color,ja]=Tower.sectors[index];
+      const [label,color,ja]=(index<6?Tower.sectors[index]:Bestiary.sectors[index-6]);
       root.style.setProperty('--sector',color);
       for(const [j,button] of Array.from(nav.children).entries())button.setAttribute('aria-pressed',j===index);
       banner.innerHTML=emblem(index)+'<div><small>SECTOR '+pad(index+1)+'　/　'+ja+'</small><b>'+label+'</b></div><strong>'+pad(index*5+1)+'–'+pad(Math.min(total,index*5+5))+'F</strong>';

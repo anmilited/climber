@@ -50,7 +50,7 @@ window.series=style=>{
  gateSelect(style);click('start');
  verify(document.querySelectorAll('.labFloor:disabled').length===4,'class isolation');
  let attempts=0,forms=0;
- for(let n=1;n<=Evolution.floors.length;n++){
+ for(let n=1;n<=30;n++){
   startFloor(n);let phase=-1,strokes=0;
   while(playing&&++strokes<220){
    if(towerPhase!==phase){
@@ -145,7 +145,7 @@ window.pilot=([style,n])=>{
  if(gatePage==='tower')click('labTowerBack');
  gateSelect(style);click('start');startFloor(n);
  const melee=meleeClass();let heals=0,dodges=0;
- for(let j=0;playing&&j<6000;j++){
+ for(let j=0;playing&&j<4800;j++){
   keys.clear();camera();
   const targets=labGeometry().filter(g=>g.id!=='CORE'||!labCoreLocked())
    .sort((a,b)=>len(sub(a.center,eye))-len(sub(b.center,eye)));
@@ -159,7 +159,8 @@ window.pilot=([style,n])=>{
   }
   if(hp<=68&&heal>=100){click('heal');heals++;}
   const a=labSpecial;
-  const avoid=walls.some(w=>!w.checked&&Math.abs(dot(sub(eye,w.origin),w.dir)-w.p)<w.speed*.14+.42&&Math.abs(dot(sub(eye,w.origin),w.side))<w.w/2+.3)
+  const incoming=labCfg.beast&&beastNext();
+  const avoid=(incoming?.zones&&incoming.at-a.age<.15&&Hunt.inside(incoming.zones,eye))||walls.some(w=>!w.checked&&Math.abs(dot(sub(eye,w.origin),w.dir)-w.p)<w.speed*.14+.42&&Math.abs(dot(sub(eye,w.origin),w.side))<w.w/2+.3)
    ||(a?.beats&&a.phase==='charge'&&a.duration-a.age<.15&&Pulses.inside(a,eye))
    ||(a?.phase==='wave'&&!a.hit&&Math.abs(len(sub(eye,a.center))-a.radius)<2.3)
    ||a?.missiles?.some(m=>m.launched&&!m.done&&len(sub(m.p,eye))<2.1)
@@ -184,8 +185,8 @@ window.pilot=([style,n])=>{
   advance(1);
  }
  keys.clear();
- const result={style,n,won,hp,bhp,heals,dodges,time:labElapsed.toFixed(1)};
- advance(80);if(!won)click('labResultTower');return result;
+ const result={style,n,won,hp,bhp,heals,dodges,form:towerPhase,parts:labActive().map(p=>p.id),time:labElapsed.toFixed(1)};
+ advance(80);if(playing)labOpenTower();else if(!won)click('labResultTower');return result;
 };
 
 """

@@ -48,3 +48,10 @@
  #labFloors .labFloor b{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.sector svg g{animation:none}}
+#labFloors nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#labFloors nav button{min-height:36px;font-size:12px}
+#labFloors nav button:nth-child(n+6){border-bottom-color:var(--sector)}
+@media(min-width:760px) and (orientation:landscape){
+ #labFloors nav{grid-template-columns:repeat(10,1fr)}
+}
+@media(max-height:730px){#labFloors nav button{min-height:31px}}
