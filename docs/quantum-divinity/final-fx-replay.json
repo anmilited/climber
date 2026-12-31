@@ -1,0 +1,61 @@
+{
+  "runtime": "e1689ef5527931a32b0e15378f3a610c7cc8012b",
+  "retrieval": "Fixed-SHA reread of final test and all three modules followed by separate V8 replay",
+  "scenarios": 48,
+  "checks": 5848,
+  "max": 980,
+  "types": {
+    "dark": [
+      56,
+      56,
+      0,
+      56
+    ],
+    "physical": [
+      100,
+      0,
+      100,
+      100
+    ],
+    "light": [
+      112,
+      0,
+      0,
+      56
+    ],
+    "lightning": [
+      112,
+      0,
+      0,
+      28
+    ],
+    "ice": [
+      0,
+      84,
+      168,
+      84
+    ],
+    "poison": [
+      30,
+      0,
+      0,
+      168
+    ],
+    "quantum": [
+      0,
+      672,
+      84,
+      84
+    ],
+    "fire": [
+      56,
+      0,
+      0,
+      28
+    ]
+  },
+  "footprint": 872957,
+  "low": 288,
+  "maxLow": 120,
+  "coverage": 381
+}

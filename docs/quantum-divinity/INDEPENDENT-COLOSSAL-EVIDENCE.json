@@ -1,0 +1,5185 @@
+{
+  "schema": "climber-colossal-qa/1",
+  "baseline": "99af6aa282956fc6759a9e912c263f8cc8f23a91",
+  "scaleCandidate": "2be69e2c7731cc06812d18f17c8471152ecab567",
+  "initialFx": "26df183ba6ea4ec3a6174d2345e35c484b1c3ab9",
+  "collisionCandidate": "f611f5ad14f254528194d93272f0b89340b646d9",
+  "sockets": "0c568f3bb776066f1264af10633fdb8ee0c22e44",
+  "hud": "c04e73f031a1a41ecb622e454847f306a3c83e56",
+  "method": "V8 in-memory source from fixed GitHub refs, extracted actual index/script with test-only hook, mocked DOM/GL/audio and deterministic 50ms clock. CPU only, not native GL.",
+  "scripts": {
+    "runner": "const html=files['index.html'].content; const console={log:(...x)=>emit(x),error:(...x)=>emit(x)};\nlet frameCallback,clock=1000,seed=941,source='';\nconst mockGL=new Proxy({}, {get(o,k){if(k==='getError')return ()=>0;if(k==='isContextLost')return ()=>false;if(k==='getShaderParameter'||k==='getProgramParameter')return ()=>true;if(k==='checkFramebufferStatus')return ()=>1;if(k==='FRAMEBUFFER_COMPLETE')return 1;if(k==='getParameter')return ()=>16;if(k==='getAttribLocation')return ()=>0;if(k==='getExtension')return ()=>null;if(k==='getShaderInfoLog'||k==='getProgramInfoLog')return ()=>'';return ()=>({});}});\nconst nodes={};function node(k){const n={id:k,style:{setProperty(){}},dataset:{},hidden:false,disabled:false,children:[],value:'',textContent:'',innerHTML:'',classList:{add(){},remove(){},toggle(){},contains(){return false;}},addEventListener(){},removeEventListener(){},setAttribute(){},removeAttribute(){},getAttribute(){return '0';},getContext(){return mockGL;},getBoundingClientRect(){return {width:390,height:844,left:0,top:0};},getClientRects(){return this.hidden?[]:[{}];},querySelector(){return node('child');},querySelectorAll(){return [];},appendChild(x){this.children.push(x);return x;},append(...x){this.children.push(...x);},replaceChildren(...x){this.children=x;},remove(){},click(){this.onclick?.({target:this})},setPointerCapture(){},hasPointerCapture(){return false;},releasePointerCapture(){},load(){},play(){return Promise.resolve()},pause(){},canPlayType(){return ''}};return n;}\nconst getElementById=k=>nodes[k]??=(node(k)),ls=new Map(),doc={getElementById,documentElement:node('root'),body:node('body'),addEventListener(){},querySelectorAll(){return []},querySelector(k){return getElementById(k)},createElement:k=>node(k),createElementNS:(ns,k)=>node(k),createDocumentFragment(){return node('fragment')},hidden:false};\nconst math=Object.create(Math);math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};\nconst ctx={console,Math:math,document:doc,performance:{now:()=>clock},location:{search:query||'?qa=1&audio=0&bgm=0'},navigator:{},URLSearchParams,URL,localStorage:{getItem:k=>ls.get(k)??null,setItem:(k,v)=>ls.set(k,v),removeItem:k=>ls.delete(k)},matchMedia:()=>({matches:true,addEventListener(){}}),addEventListener(){},removeEventListener(){},requestAnimationFrame:f=>{if(f.name==='frame')frameCallback=f;return 1},cancelAnimationFrame(){},setTimeout(){return 0},clearTimeout(){},setInterval(){return 0},clearInterval(){},Image:class{},Audio:class {addEventListener(){} load(){} play(){return Promise.resolve()} pause(){}},innerWidth:390,innerHeight:844,devicePixelRatio:1,getComputedStyle:()=>({paddingTop:'0',paddingRight:'0',paddingBottom:'0',paddingLeft:'0'}),fetch:()=>Promise.resolve({ok:false}),setClock:n=>{clock=n},getClock:()=>clock,advanceClock:n=>{clock+=n;return clock},nextFrame:(step=50)=>frameCallback(clock+=step),storageEntries:()=>Array.from(ls.entries())};ctx.FLOORSET=floors;ctx.CASES=cases;ctx.window=ctx;ctx.globalThis=ctx;\nfor(const m of html.matchAll(/<script(?: src=\"([^\"]+)\")?>([\\s\\S]*?)<\\/script>/g)){if(m[1])source+=files[m[1]].content+'\\n';else source+=m[2].replace(/\\nqaPreload\\(\\);\\s*\\}\\)\\(\\);?\\s*$/, '\\n'+hook+'\\n})();')+'\\n';} new Function('ctx','const {'+Object.keys(ctx).join(',')+'}=ctx;'+source)(ctx);",
+    "scaleHook": "for(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';camera();for(let f=0;f<= (labCfg.phases?.length||0);f++){if(f>0){labSpecial=null;for(const p of labActive())labImpact(p.id,999);labImpact('CORE',999);camera()}let mesh=beastGeometry();let box=Array.from({length:3},(_,i)=>[Math.min(...mesh.flatMap(g=>g.v.map(v=>v[i]))),Math.max(...mesh.flatMap(g=>g.v.map(v=>v[i])))]);let dims=box.map(([x,y])=>+(y-x).toFixed(2));let points=mesh.flatMap(g=>g.v);let proj=points.map(p=>{let d=sub(p,eye),z=dot(d,fwd);return [z,(1+dot(d,right)*sx/z)/2,(1-dot(d,up)*sy/z)/2]});console.log({n,f,dims,minY:box[1][0],radius,sy,eye,bossPos,visible:proj.filter(p=>p[0]>0&&p[1]>=0&&p[1]<=1&&p[2]>=0&&p[2]<=1).length/points.length,meshCount:mesh.length})}}",
+    "visHook": "for(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';for(let r of [7.8,15]){radius=r;camera();let geo=beastGeometry();let shapes=geo.map(g=>({m:g.material,v:g.v.map(p=>{let d=sub(p,eye),z=dot(d,fwd);return [z,(1+dot(d,right)*sx/z)/2,(1-dot(d,up)*sy/z)/2]}),f:g.f}));console.log({n,r,shapes})}}",
+    "attackVisualHook": "function shot(n,state,e){let proj=p=>{let d=sub(p,eye),z=dot(d,fwd);return [z,(1+dot(d,right)*sx/z)/2,(1-dot(d,up)*sy/z)/2]};let geo=beastGeometry();let shapes=geo.map(g=>({m:g.material,v:g.v.map(proj),f:g.f}));let fx=[];if(e){let brush={};for(let k of ['beam','line','tri','point'])brush[k]=(...args)=>fx.push({k,points:args.filter(x=>Array.isArray(x)&&x.length===3).map(proj),color:args.find(x=>Array.isArray(x)&&x.length===4)});let residue=beast.afterglow?.at(-1);ColossalFX.draw(e,e.fired?labAge-residue.t:labSpecial.age-e.at,brush,e.fired?residue.source:beastSource(e.source,e.kind),n,towerPhase)}console.log({n,state,kind:e?.kind,shapes,fx})}\nfor(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';camera();shot(n,'idle');let caught=false;for(let i=0;i<400;i++){hp=100;const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();let e=beastNext();if(e?.zones&&e.u>.8&&!caught){shot(n,'windup',e);caught=true;}let r=beast.afterglow?.at(-1);if(caught&&r&&labAge-r.t<.1){shot(n,'impact',r.e);break;}}}",
+    "reachHook": "for(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';camera();let initial=radius;for(let i=0;i<130;i++){keys.clear();keys.add('w');hp=100;const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();if(radius<=FIELD.minRadius+.0001)break;}keys.clear();let near=radius;let rows=[];for(let pass=0;pass<2;pass++){if(pass){for(let i=0;i<130;i++){keys.clear();keys.add('s');hp=100;const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();if(radius>=FIELD.maxRadius-.001)break;}keys.clear();}let geo=beastGeometry(),proj=p=>{let d=sub(p,eye),z=dot(d,fwd);return [z,(1+dot(d,right)*sx/z)/2,(1-dot(d,up)*sy/z)/2]},shapes=geo.map(g=>({m:g.material,v:g.v.map(proj),f:g.f}));console.log({n,pass,initial,radius,dist:Math.hypot(eye[0]-bossPos[0],eye[2]-bossPos[2]),foot:colossalFootprint(eye),shapes})}}",
+    "collisionHook": "for(let n=46;n<=50;n++)for(let s of ['SNIPE','MAGI','SLASH','SHIELD']){labTraining=false;floorNumber=n;selectCombatStyle(s);reset();playing=true;gatePage='battle';let found=null;for(let k=0;k<72&&!found;k++){let a=k*Math.PI/36;for(let r=4.3;r<20;r+=.2){let p=V(Math.sin(a)*r,2.05,Math.cos(a)*r);if(colossalFootprint(p)>.1)continue;let far=r+2;while(far<30&&colossalFootprint(V(Math.sin(a)*far,2.05,Math.cos(a)*far))<.6)far+=.2;if(far<30){found={a,r,far};break}}}if(!found){console.log({n,s,noGroundIntersection:true});continue}theta=found.a;radius=found.far;camera();let start=colossalFootprint(eye);moveBy(0,found.r-found.far);camera();console.log({n,s,start,targetR:found.r,radius,end:colossalFootprint(eye),blocked:Math.abs(radius-found.far)<.001})}",
+    "feetHook": "for(let n of [46,49,50]){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';camera();let prevFeet={},samples=0,supported=0,slide=0,maxDrift=0,groundMin=1e9,groundMax=-1e9,air=0,realMove=0;for(let i=0;i<240;i++){hp=100;let prior=bossPos.slice();const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();let fs=beast.contacts||{};if(!Object.keys(fs).length)continue;let walking=beast.flight<.1&&(beast.airborne||0)<.05;let stationary=Object.values(fs).filter(a=>!a.path&&a.h===0).length;if(walking){samples++;if(stationary>0)supported++;if(Math.hypot(prior[0]-bossPos[0],prior[2]-bossPos[2])>.001)realMove++;for(let [k,a] of Object.entries(fs)){let p=prevFeet[k];if(p&&!a.path&&!p.path&&a.h===0&&p.h===0){let drift=Math.hypot(a.x-p.x,a.z-p.z);maxDrift=Math.max(maxDrift,drift);if(drift>.001)slide++;}}let y=Infinity;for(let g of beastGeometry())for(let v of g.v)y=Math.min(y,v[1]);groundMin=Math.min(groundMin,y);groundMax=Math.max(groundMax,y);}else air++;prevFeet=Object.fromEntries(Object.entries(fs).map(([k,a])=>[k,{...a}]));}console.log({n,samples,supported,slide,maxDrift,groundMin,groundMax,air,realMove})}",
+    "bossCollisionHook": "for(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';camera();for(let i=0;i<130;i++){keys.clear();keys.add('w');hp=100;const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();if(radius<=FIELD.minRadius+.001)break}keys.clear();let min=1e9,inside=0,total=0;for(let j=0;j<400;j++){hp=100;const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();let d=colossalFootprint(eye);min=Math.min(min,d);if(d<-.01)inside++;total++}console.log({n,radius,min,inside,total})}",
+    "hudHook": "for(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';camera();let samples=0,hot=0,bad=0;let cue=$('pulseCue');for(let j=0;j<400;j++){hp=100;const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();if(!beastNext()?.zones)continue;beastHud(cue);const truth=labSpecial.events.some(v=>beastLive(v)&&v.zones&&Hunt.inside(v.zones,eye));samples++;hot+=truth?1:0;if(cue.hidden||((cue.dataset.danger==='yes')!==truth)||(truth&&!cue.textContent.includes('危険域')))bad++}console.log({n,samples,hot,bad})}",
+    "fxHook": "let rows=[],attr={};for(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();let cfg=labCfg;for(let [phase,form] of [cfg,...cfg.phases].entries()){let c={...cfg,...form};for(let j=0;j<c.volleys.length;j++){let a=Hunt.choose(c,()=>true,j,1);for(let e of a.events){Hunt.init(e,[0,7,0],[4,12,1],[16,2,12]);e.reach=70;e.zones=Hunt.volumes(e,1,[16,2,12]);e.fired=true;let bad=0,total=0,types={};let brush={};for(let k of ['beam','tri','line','point'])brush[k]=(...args)=>{types[k]=(types[k]||0)+1;for(let p of args.filter(x=>Array.isArray(x)&&x.length===3)){total++;if(!Hunt.inside(e.zones,p))bad++}};let o=ColossalFX.draw(e,0,brush,[5,10,-2],n,phase);let r=attr[o.attribute]??={events:0,primitives:{},max:0,off:0,points:0};r.events++;r.max=Math.max(r.max,o.total);r.off+=bad;r.points+=total;for(let [k,v] of Object.entries(types))r.primitives[k]=(r.primitives[k]||0)+v;rows.push({n,phase,kind:e.kind,attr:o.attribute,total:o.total,bad})}}}}console.log({attr,rows})",
+    "pilot.js": "const assert=(ok,label)=>{if(!ok)throw Error(label)};\nfunction start(n,style){\n labTraining=false;floorNumber=n;selectCombatStyle(style);reset();playing=true;gatePage='battle';labStart=now;camera();\n}\nfunction step(n=1){\n for(let i=0;i<n;i++){const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();}\n}\nconst project=p=>{const d=sub(p,eye),z=dot(d,fwd);return [(1+dot(d,right)*sx/z)/2,(1-dot(d,up)*sy/z)/2];};\nfunction aimed(p,id){\n aim=project(p);return aim.every(a=>a>.01&&a<.99)&&(intersect(ray(...aim))?.id||null)===id;\n}\nfunction pilot(style,n){\n start(n,style);\n let heals=0,dodges=0,shotsFired=0,marked=0,formSeen=new Set(),deadParts=new Set(),lastForm=-1;\n const melee=meleeClass();\n for(let j=0;playing&&j<7200;j++){\n  keys.clear();camera();if(!playing)break;formSeen.add(towerPhase);if(lastForm!==towerPhase){marked+=marks.filter(m=>m.hit).length;lastForm=towerPhase;}\n  for(const p of labParts)if(!p.hp)deadParts.add(towerPhase+':'+p.id);\n  if(hp<=68&&heal>=100){$('heal').click();heals++;}\n  const locked=labCoreLocked(),targets=labGeometry().filter(g=>g.id!=='CORE'||!locked).sort((a,b)=>len(sub(a.center,eye))-len(sub(b.center,eye)));\n  if(!targets.length)throw Error('no candidate target');\n  const tgt=targets[0],dir=sub(tgt.center,eye);\n  if(melee){\n   const delta=Math.atan2(dir[0]*eye[2]-dir[2]*eye[0],dot(tgt.center,eye)-eye[1]*tgt.center[1]);\n   if(Math.abs(delta)>.12)keys.add(delta<0?'d':'a');\n   keys.add(Math.hypot(tgt.center[0],tgt.center[2])>radius+1?'s':'w');\n  }else{\n   keys.add('d');if(radius<9)keys.add('s');if(radius>10)keys.add('w');\n  }\n  const a=labSpecial,incoming=labCfg.beast&&beastNext();\n  const avoid=(incoming?.zones&&incoming.at-a.age<.18&&Hunt.inside(incoming.zones,eye))||walls.some(w=>!w.checked&&Math.abs(dot(sub(eye,w.origin),w.dir)-w.p)<w.speed*.18+.5&&Math.abs(dot(sub(eye,w.origin),w.side))<w.w/2+.4)||a?.phase==='wave'&&!a.hit&&Math.abs(len(sub(eye,a.center))-a.radius)<2.3||a?.missiles?.some(m=>m.launched&&!m.done&&len(sub(m.p,eye))<2.1)||pressure.charge?.phase==='rush';\n  if(avoid&&evade(melee?0:1,melee?-1:0))dodges++;\n  if(style==='SNIPE'){\n   if(!charging){charging=true;charge=0;}\n   if(charge>=.97){\n    if(!locked&&stun<=0){\n      for(const m of marks){if(m.hit)continue;const p=world(m.p);aim=project(p);if(aim.every(a=>a>.01&&a<.99)&&target()?.selected===m){release();shotsFired++;break;}}\n    }\n    if(charging)for(const g of targets){if(aimed(g.center,g.id)){release();shotsFired++;break;}}\n   }\n  }else if(style==='MAGI'){\n   if(!magiInput)magiBegin({clientX:260,clientY:540});\n   if(magiInput.level>=1){\n    magiDrag((dot(dir,right)-magiInput.local[0])/MAGI.dragGain,(magiInput.local[1]-dot(dir,fwd))/MAGI.dragGain);magiRelease();\n   }\n  }else if(j%7===0){if(style==='SHIELD')guardianTap();else bladeTap();}\n  step();\n }\n keys.clear();marked+=marks.filter(m=>m.hit).length;\n return {style,n,name:labCfg.name,won,hp,bhp,heals,dodges,shotsFired,marked,forms:[...formSeen],broken:[...deadParts],time:labElapsed||Math.round((now-labStart)*10)/10};\n}\nfor(const arg of (typeof CASES==='undefined'?['SNIPE:46']:CASES)){\n const [style,n]=arg.split(':');const t=Date.now();try{console.log(JSON.stringify({...pilot(style,+n),cpuMs:Date.now()-t}));}catch(e){console.error(arg,e.stack);throw e;}\n}\n",
+    "guard.js": "{\nconst ok=(v,k)=>{if(!v)throw Error(k);console.log('PASS',k);};\nconst p={clientX:300,clientY:540};\nfunction start(n=46){labTraining=false;floorNumber=n;selectCombatStyle('SHIELD');reset();playing=true;gatePage='battle';labStart=now;camera();}\nconst tick=(ms)=>{const t=advanceClock(ms);now+=ms/1000;guardianInputTick(t);return t;};\nconst down=()=>meleeBegin(p),up=()=>meleeRelease(p),hit=(kind='shot',source={})=>stressDamage(10,V(0,0,1),false,source,kind,performance.now());\nfunction fresh(){start();const h=hp;down();tick(100);hit();ok(qguard.mode==='ready'&&hp===h,'new press primes on contact');tick(20);up();}\nfunction beat(wait){tick(wait);down();tick(20);up();}\nstart();\ndown();tick(800);const h=hp;hit();ok(hp===h&&qguard.mode==='idle','held defense remains ordinary guard, no combo');\nlet bh=bhp;guardianDrag({clientX:375,clientY:540});ok(bhp===bh&&!guardianReflect(performance.now())&&!guardianContacts.length,'reflect disabled despite flick');up();\nfresh();beat(20);ok(qguard.mode==='idle','early first beat rejects');\nfresh();tick(1000);ok(qguard.mode==='idle','first beat timeout');\nfresh();beat(150);ok(qguard.mode==='combo'&&qguard.n===1,'first timed tap accepted');\nhit('nova');ok(hp===100,'combo invulnerable even against dodge-only nova');hit('poison');ok(hp===100,'combo invulnerable against poison tick');\nbeat(70);ok(qguard.mode==='idle','too-fast second beat fails safely');hit();ok(hp===90,'damage restored after failed beat');\nfresh();beat(150);beat(300);ok(qguard.n===2,'second rhythmic tap accepted');beat(300);ok(qguard.mode==='finish'&&qguard.n===3,'third rhythmic tap accepted');\nlet d=hp;hit();ok(hp===d,'final animation immune');beat(100);ok(qguard.n===3&&qguard.mode==='finish','no fourth beat / retrigger in finishing animation');tick(500);ok(qguard.mode==='idle','finite invulnerability expires');hit();ok(hp===d-10,'post-combo normal damage');\nfresh();beat(150);tick(700);ok(qguard.mode==='idle','second tap timeout');\nfresh();tick(150);down();guardianDrag({clientX:380,clientY:540});up();ok(qguard.mode==='idle','drag instead of tap aborts');\nfresh();beat(150);meleeCancel();ok(qguard.mode==='idle','pointer cancellation exits combo');\nstart();down();tick(60);hit('nova');ok(hp===90&&qguard.mode==='idle','dodge-only nova not newly guardable');up();\nstart();down();tick(181);hit();ok(qguard.mode==='idle','late contact cannot prime just guard');up();\nstart();theta=.25;radius=FIELD.minRadius;camera();guardianGauge=100;ok(guardianGeyser(),'existing HOWLING GEYSER works at melee range');\nstart();radius=FIELD.maxRadius;camera();guardianGauge=100;ok(!guardianGeyser(),'geyser out of range rejection');\nstart();radius=FIELD.maxRadius;camera();fresh();radius=FIELD.maxRadius;camera();const total=bhp+labActive().reduce((s,p)=>s+p.hp,0);beat(150);beat(300);beat(300);ok(bhp+labActive().reduce((s,p)=>s+p.hp,0)===total,'out-of-range combo cannot damage');\nconsole.log('key',Evolution.key,Quantum.comparison,storageEntries());\nstart(47);\nfor(const p of labActive())labImpact(p.id,999);\nradius=FIELD.minRadius;theta=.25;camera();\ndown();tick(100);const source={};const hpBefore=hp;hit('shot',source);hit('shot',source);\nok(hp===hpBefore&&qguard.mode==='ready'&&qguard.n===0,'duplicate source contact remains guarded without re-prime');\ntick(20);up();\nconst bossHP=bhp;beat(150);ok(bhp===bossHP-5,'actual near beat1 damages 5');\nbeat(300);ok(bhp===bossHP-12,'actual near beat2 damages 7');\nbeat(300);ok(bhp===bossHP-22,'actual near beat3 damages 10');\nok(['shieldBeat1','shieldBeat2','shieldBeat3'].every(k=>meleeFx.some(x=>x.kind===k)),'all three distinct shield FX are emitted');\n}\n",
+    "abilities.js": "{\nconst assert=(ok,label)=>{if(!ok)throw Error(label);console.log('PASS',label)};\nfunction start(n,style='SNIPE'){labTraining=false;floorNumber=n;selectCombatStyle(style);reset();playing=true;gatePage='battle';labStart=now;camera();}\nfunction step(n=1){for(let i=0;i<n;i++){const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();}}\nfunction eventFor(kind){\n for(let j=0;j<20;j++){const a=Hunt.choose(labCfg,labPart,j,1);const e=a.events.find(q=>q.kind===kind);if(!e)continue;Hunt.init(e,bossPos,beastSource(e.source,e.kind),eye);return e;}\n throw Error('event not found '+kind);\n}\nfor(const [n,kind,status] of [[46,'curse','slow'],[47,'icebind','freeze'],[48,'miasma','poison'],[49,'echo','none']]){\n start(n);let e=eventFor(kind);const src=e.source,unsafe=[],safe=[];\n for(let i=0;i<96;i++)for(let r=4.3;r<=21;r+=.5){const p=V(r*Math.sin(i*TAU/96),2.05,r*Math.cos(i*TAU/96));if(Hunt.inside(Hunt.volumes(e,1,eye),p))unsafe.push(p);else safe.push(p);}\n assert(unsafe.length>0&&safe.length>0,n+' safe and unsafe reachable samples '+unsafe.length+'/'+safe.length);\n function trigger(where,protections){const event=eventFor(kind);event.at=event.duration;event.start=0;labSpecial={kind:'beast',events:[event],age:event.at-dt*.75};const t=performance.now(),ep=t+50;beastTick([{a:where,b:where,t0:t,t1:ep,protectUntil:protections?ep+1:null}],t,ep);return event;}\n let before=hp;trigger(safe[0],false);assert(hp===before,n+' safe zone no damage');\n trigger(unsafe[0],true);assert(hp===before,n+' dodge no damage');\n let fired=trigger(unsafe[0],false);assert(fired.fired&&hp<before,n+' bad zone does damage');\n if(status!=='none'){\n  assert(qStatus[status]>now,n+' status live');\n  if(status==='slow'||status==='freeze'){const d=theta;moveBy(.2,0);assert(Math.abs(theta-d-(status==='slow'?-.1:0))<1e-6,n+' speed restriction');}\n  if(status==='freeze')assert(!evade(1,0),n+' frozen evade blocked');\n  if(status==='poison'){const prior=hp;labSpecial=null;tickPoison:for(let j=0;j<22;j++)step();assert(hp<prior,n+' poison damages over time');}\n }\n // Use a pending real event, then remove its source via actual part impact.\n let pending=eventFor(kind);labSpecial={kind:'beast',events:[pending],age:0};let alive=labPart(src);assert(!!alive,n+' source live');\n labImpact(src,999);assert(!labPart(src)&&pending.cancelled,n+' part break cancels source');\n assert(!labGeometry().some(g=>g.id===src),n+' removed part geometry disappears');\n assert(Array.from({length:20},(_,j)=>Hunt.choose(labCfg,labPart,j,1)).every(a=>a.events.every(q=>q.source!==src)),n+' source not recast');\n reset();assert(Object.values(qStatus).every(x=>x===0),n+' status reset');\n}\nstart(50);for(let phase=0;phase<4;phase++){\n assert(towerPhase===phase,'50 form '+phase);\n let nodes=labGeometry(),shape=nodes.reduce((a,g)=>a+g.f.length,0);assert(nodes.length>0&&shape>100,'50 real mesh '+phase+' '+nodes.length+' nodes');\n assert(nodes.every(g=>g.v.every(v=>v.every(Number.isFinite))&&g.f.every(f=>f.every(i=>Number.isInteger(i)&&i>=0&&i<g.v.length))), '50 finite mesh form '+phase);\n const lock=labCoreLocked();if(lock)assert(!labImpact('CORE',1).actual,'50 sealed core form '+phase);\n for(const p of labActive()) {labImpact(p.id,999);assert(!labGeometry().some(g=>g.id===p.id),'50 removed '+phase+':'+p.id);}\n assert(!labCoreLocked(),'50 opened core form '+phase);labSpecial=null;labImpact('CORE',999);if(phase<3)step(20);else completeBoss();\n}\nassert(won&&towerPhase===3,'50 actual four-form defeat');\nassert(Evolution.key!=='climber.boss-evolution-001.progress.v1','save key isolated');\n}\n",
+    "save.js": "{\nconst c=(ok,label)=>{if(!ok)throw Error(label);console.log('PASS',label)};\nconst old='climber.boss-evolution-001.progress.v1',other='climber.quantum-divinity.phase1.'+(Quantum.comparison?'pilot':'comparison')+'.v1';\nlocalStorage.setItem(old,'old-store-sentinel');localStorage.setItem(other,'other-store-sentinel');\nc(Evolution.key!==old&&Evolution.key!==other,'isolated save key');\nc(Evolution.floors.length===50,'legacy roster remains all fifty definitions');\nconst initial=Evolution.fresh();c(Evolution.classes.every(s=>[46,47,48,49,50].every(n=>Evolution.available(initial,s,n))&&!Evolution.available(initial,s,45)&&!Evolution.available(initial,s,51)),'five floors all four classes selectable directly');\nlabQA=false;labTraining=false;floorNumber=47;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';now+=10;labStart=now-10;bhp=0;completeBoss();\nconst data=JSON.parse(localStorage.getItem(Evolution.key));c(data.SNIPE.cleared.length===1&&data.SNIPE.cleared[0]===47,'normal clear persists independently');\nc(data.MAGI.cleared.length===0&&data.SLASH.cleared.length===0&&data.SHIELD.cleared.length===0,'class saves isolated');\nc(localStorage.getItem(old)==='old-store-sentinel'&&localStorage.getItem(other)==='other-store-sentinel','existing/compare store unchanged');\nconst restored=Evolution.sanitize(data);c(restored.SNIPE.best[47]===10,'save read restore');\nconst malformed=Evolution.sanitize({SNIPE:{cleared:[50,45,49,49,46,51,'47'],best:{46:3,49:NaN,50:-1}}});c(JSON.stringify(malformed.SNIPE.cleared)==='[46,49,50]'&&malformed.SNIPE.best[46]===3&&malformed.SNIPE.best[49]===undefined&&malformed.SNIPE.best[50]===undefined,'malformed save sanitization');\nconst original=localStorage.getItem(Evolution.key);labQA=true;floorNumber=50;reset();playing=true;bhp=0;completeBoss();c(localStorage.getItem(Evolution.key)===original,'QA clear no write');\nconsole.log('roster',Quantum.comparison, Evolution.floors.slice(45).map(f=>f.name),Evolution.key);\n}\n",
+    "los.js": "function start(n,style){\n labTraining=false;floorNumber=n;selectCombatStyle(style);reset();playing=true;gatePage='battle';labStart=now;camera();\n}\nfunction step(n=1){\n for(let i=0;i<n;i++){const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();}\n}\nfunction assert(ok,label){if(!ok)throw Error(label);}\nconst project=p=>{const d=sub(p,eye),z=dot(d,fwd);return [(1+dot(d,right)*sx/z)/2,(1-dot(d,up)*sy/z)/2];};\nfunction independentRay(mesh,d){let best=Infinity,id=null;\n // independent triangle intersection via plane + edge sign (not game labTriangle/barycentric).\n for(const g of mesh)for(const face of g.f)for(let j=2;j<face.length;j++){\n  const a=g.v[face[0]],b=g.v[face[j-1]],c=g.v[face[j]],raw=cross(sub(b,a),sub(c,a)),n=norm(raw),den=dot(d,n);if(len(raw)<1e-10)continue;\n  if(Math.abs(den)<1e-9)continue;const t=dot(sub(a,eye),n)/den;if(t<=.01||t>=best)continue;\n  const p=add(eye,mul(d,t));if([[a,b],[b,c],[c,a]].some(([v,w])=>dot(cross(sub(w,v),sub(p,v)),n)<-1e-9))continue;\n  best=t;id=g.id;\n }\n return {id,t:best};\n}\nfor(const n of (typeof FLOORSET===\"undefined\"?[46,47,48,49,50]:FLOORSET)){\n start(n,'SNIPE');const phases=1+(labCfg.phases?.length||0);\n for(let form=0;form<phases;form++){\n  const parts=labActive().slice();let count=0;\n  for(const p of parts){const prev=labSpecial;for(let z=0;z<100&&!labImpact(p.id,999).actual;z++)step();assert(!labPart(p.id),'not broken '+p.id);count++;}\n  assert(!labCoreLocked(),'lock '+n);\n  const best=[0,0,0,0],frames=[0,0,0,0],current=[0,0,0,0],angles=[0,0,0,0],mismatches=[0,0,0,0],meshSamples=[];\n  theta=.55;radius=11;camera();\n  for(let i=0;i<700;i++){\n   // Geometry/LOS fixture only: unlimited HP to observe a stationary player across 60 seconds.\n   hp=100;step();const mesh=labGeometry();if(i%20===0)meshSamples.push(mesh.reduce((s,g)=>s+g.f.reduce((h,f)=>h+f.length-2,0),0));\n   for(let j=0;j<4;j++){\n    const m=marks[j],p=world(m.p);aim=project(p);\n    let good=false;\n    if(aim.every(x=>x>.02&&x<.98)){\n      const t=target();if(t.selected===m&&t.hit?.id==='CORE'&&dot(labNormal(m.n),sub(eye,p))>0){\n        // Recompute using actual mesh triangles and actual projected ray.\n        const q=independentRay(mesh,ray(...aim));if(q.id!=='CORE'||Math.abs(q.t-t.hit.t)>1e-4)mismatches[j]++;\n        else{good=true;frames[j]++;angles[j]=yaw;}\n      }\n    }\n    current[j]=good?current[j]+1:0;best[j]=Math.max(best[j],current[j]);\n   }\n  }\n  console.log(JSON.stringify({n,form,partsBroken:count,frames,bestMs:best.map(x=>x*50),mismatches,meshTrianglesMin:Math.min(...meshSamples),meshTrianglesMax:Math.max(...meshSamples)}));\n  if(form+1<phases){labSpecial=null;for(let z=0;z<100&&towerPhase===form;z++){labImpact('CORE',999);if(towerPhase===form)step();}assert(towerPhase===form+1,'transition');step(18);}\n }\n}\n",
+    "marks.js": "{\nfunction start(n){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';labStart=now;camera();}\nfunction step(n=1){for(let i=0;i<n;i++){const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();}}\nconst project=p=>{const d=sub(p,eye),z=dot(d,fwd);return [(1+dot(d,right)*sx/z)/2,(1-dot(d,up)*sy/z)/2];};\nfor(const n of FLOORSET||[46,47,48,49,50]){\n start(n);const forms=1+(labCfg.phases?.length||0);\n for(let f=0;f<forms;f++){\n  for(const p of labActive())labImpact(p.id,999);theta=.55;radius=11;camera();marks.forEach(m=>m.hit=false);\n  let hits=[],fire=0;for(let i=0;i<1800&&hits.length<4;i++){\n   hp=100;step();labGeometry();\n   if(!charging){charging=true;charge=0;}\n   if(charge>=.97){for(let j=0;j<4;j++){\n      const m=marks[j];if(m.hit)continue;aim=project(world(m.p));if(aim.every(a=>a>.01&&a<.99)&&target().selected===m){\n          release();fire++;if(m.hit)hits.push(j);break;\n      }\n    }}\n   if(towerPhase!==f)throw Error('unexpected transition while marker testing');\n  }\n  console.log(JSON.stringify({floor:n,phase:f,shotCount:fire,marksHit:hits,coreBound:stun>0,bhp}));\n  if(hits.length!==4||stun<=0)throw Error('marker shot failure');\n  if(f+1<forms){labSpecial=null;labImpact('CORE',999);stun=0;step(18);}\n }\n}\n}\n",
+    "render.js": "{\nfunction assert(ok,label){if(!ok)throw Error(label);}\nfunction start(n,style='SNIPE'){labTraining=false;floorNumber=n;selectCombatStyle(style);reset();playing=true;gatePage='battle';labStart=now;camera();}\nfunction step(n=1){for(let i=0;i<n;i++){const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();}}\nfor(const n of [1,5,20,30,31,45,46,47,48,49,50]){\n start(n);const forms=1+(labCfg.phases?.length||0);for(let f=0;f<forms;f++){\n  let max=0,ms=0,counts=[],total=0,maxDraw=0;\n  for(let i=0;i<80;i++){hp=100;step();const t=Date.now();render();const d=Date.now()-t;ms+=d;max=Math.max(max,d);\n   const buffers=[O,T,A,L,P];assert(buffers.every(a=>a.every(Number.isFinite)),'nonfinite render buffer '+n+'/'+f);\n   maxDraw=Math.max(maxDraw,buffers.reduce((s,a)=>s+a.length,0)/8);if(labCfg.beast){const g=labGeometry();total=Math.max(total,g.reduce((s,x)=>s+x.f.reduce((t,f)=>t+f.length-2,0),0));}\n  }\n  console.log(JSON.stringify({floor:n,form:f,meshTrianglesMax:total,peakCpuDrawVertices:maxDraw,renderMeanMs:ms/80,maxCpuFrameMs:max}));\n  if(f+1<forms){labSpecial=null;for(const p of labActive())labImpact(p.id,999);labImpact('CORE',999);assert(towerPhase===f+1,'phase');step(18);}\n }\n}\n}\n",
+    "soak.js": "{\nfunction start(n){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';labStart=now;camera();}\nfor(const n of [48,50,48]){\n start(n);let casts=0,prior=null,maxNodes=0,maxZones=0,maxBuffers=0,maxFx=0;\n for(let j=0;j<1800;j++){\n  // Sustained encounter fixture, not balance proof. Refresh HP only to keep fight active.\n  hp=100;const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();damageHud();labHud();\n  if(labSpecial!==prior&&labSpecial){casts++;prior=labSpecial;}\n  if(j%45===0){\n   const mesh=labGeometry();maxNodes=Math.max(maxNodes,mesh.length);maxZones=Math.max(maxZones,labSpecial?.events.reduce((s,e)=>s+(e.zones?.length||0),0)||0);render();\n   const buffers=[O,T,A,L,P];if(!buffers.every(a=>a.every(Number.isFinite)))throw Error('bad buffer');\n   maxBuffers=Math.max(maxBuffers,buffers.reduce((s,a)=>s+a.length,0)/8);\n   maxFx=Math.max(maxFx,sparks.length+shots.length+damageNumbers.length);\n  }\n }\n if(!playing||casts<10)throw Error('soak did not sustain');\n console.log(JSON.stringify({floor:n,seconds:90,casts,maxNodes,maxZones,maxBuffers,maxFx,stable:playing}));\n labExit();if(beast?.cache)throw Error('retained boss mesh');\n}\n}\n",
+    "fxSegmentHook": "let rows=[],attr={};for(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();let cfg=labCfg;for(let [phase,form] of [cfg,...cfg.phases].entries()){let c={...cfg,...form};for(let j=0;j<c.volleys.length;j++){let a=Hunt.choose(c,()=>true,j,1);for(let e of a.events){Hunt.init(e,[0,7,0],[4,12,1],[16,2,12]);e.reach=70;e.zones=Hunt.volumes(e,1,[16,2,12]);e.fired=true;let bad=0,total=0,types={};let brush={};for(let k of ['beam','tri','line','point'])brush[k]=(...args)=>{types[k]=(types[k]||0)+1;let ps=args.filter(x=>Array.isArray(x)&&x.length===3),points=[...ps];for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++)for(let a=1;a<10;a++){points.push(ps[i].map((v,d)=>v+(ps[j][d]-v)*a/10))}if(ps.length===3)for(let i=1;i<6;i++)for(let j=1;j<6-i;j++){points.push(ps[0].map((v,d)=>v*(1-(i+j)/6)+ps[1][d]*i/6+ps[2][d]*j/6))}for(let p of points){total++;if(!e.zones.some(z=>{let x=p[0]-z.p[0],y=p[2]-z.p[2];if(z.q){let dx=z.q[0]-z.p[0],dy=z.q[2]-z.p[2],u=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy||1)));return (x-u*dx)**2+(y-u*dy)**2<=z.w*z.w+1e-7}let r=Math.hypot(x,y);return r>=z.lo-1e-7&&r<=z.hi+1e-7&&((z.angle??Math.PI)===Math.PI||Math.cos(Math.atan2(y,x)-z.dir)>=Math.cos(z.angle)-1e-7)}))bad++}};let o=ColossalFX.draw(e,0,brush,[5,10,-2],n,phase);let r=attr[o.attribute]??={events:0,primitives:{},max:0,off:0,points:0};r.events++;r.max=Math.max(r.max,o.total);r.off+=bad;r.points+=total;for(let [k,v] of Object.entries(types))r.primitives[k]=(r.primitives[k]||0)+v;rows.push({n,phase,kind:e.kind,attr:o.attribute,total:o.total,bad})}}}}console.log({attr,rows})",
+    "originHook": "for(let n=46;n<=50;n++){labTraining=false;floorNumber=n;selectCombatStyle('SNIPE');reset();playing=true;gatePage='battle';camera();let seen=new Set,rows=[];for(let i=0;i<600;i++){hp=100;const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();collapseTick();camera();for(let r of beast.afterglow||[]){if(seen.has(r))continue;seen.add(r);let e=r.e;rows.push({kind:e.kind,shape:e.shape,originShift:len(sub(r.source,e.sourcePos)),phaseDiff:labAge-r.t,inside:Hunt.inside(e.zones,eye)})}}console.log({n,rows})}"
+  },
+  "results": {
+    "baselineScale": [
+      [
+        {
+          "n": 46,
+          "f": 0,
+          "dims": [
+            3.6,
+            5,
+            5.24
+          ],
+          "minY": -0.1341018384032167,
+          "radius": 7.8,
+          "sy": 1.404739336492891,
+          "eye": [
+            5.14320044137749,
+            2.05,
+            5.864084687298981
+          ],
+          "bossPos": [
+            0,
+            2.05,
+            0
+          ],
+          "visible": 0.9970896391152503,
+          "meshCount": 89
+        }
+      ],
+      [
+        {
+          "n": 47,
+          "f": 0,
+          "dims": [
+            4.73,
+            5.48,
+            2.32
+          ],
+          "minY": -0.10915366420858286,
+          "radius": 7.8,
+          "sy": 1.404739336492891,
+          "eye": [
+            5.14320044137749,
+            2.05,
+            5.864084687298981
+          ],
+          "bossPos": [
+            0,
+            2.05,
+            0
+          ],
+          "visible": 1,
+          "meshCount": 83
+        }
+      ],
+      [
+        {
+          "n": 48,
+          "f": 0,
+          "dims": [
+            6.28,
+            4.74,
+            5.39
+          ],
+          "minY": -0.1781414558136047,
+          "radius": 7.8,
+          "sy": 1.0995434865442737,
+          "eye": [
+            5.14320044137749,
+            2.05,
+            5.864084687298981
+          ],
+          "bossPos": [
+            0,
+            2.05,
+            0
+          ],
+          "visible": 0.9523154516276937,
+          "meshCount": 257
+        }
+      ],
+      [
+        {
+          "n": 49,
+          "f": 0,
+          "dims": [
+            2.27,
+            3.91,
+            8.76
+          ],
+          "minY": -0.2388860074701921,
+          "radius": 7.8,
+          "sy": 1.404739336492891,
+          "eye": [
+            5.14320044137749,
+            2.05,
+            5.864084687298981
+          ],
+          "bossPos": [
+            0,
+            2.05,
+            0
+          ],
+          "visible": 0.979329352319706,
+          "meshCount": 109
+        }
+      ],
+      [
+        {
+          "n": 50,
+          "f": 0,
+          "dims": [
+            13.18,
+            6.28,
+            10.23
+          ],
+          "minY": -0.38067540616303586,
+          "radius": 7.8,
+          "sy": 1.2380045181831822,
+          "eye": [
+            5.14320044137749,
+            2.05,
+            5.864084687298981
+          ],
+          "bossPos": [
+            0,
+            2.05,
+            0
+          ],
+          "visible": 0.8762467676394533,
+          "meshCount": 156
+        }
+      ],
+      [
+        {
+          "n": 50,
+          "f": 1,
+          "dims": [
+            4.98,
+            3.83,
+            3.35
+          ],
+          "minY": 0.30797355977766716,
+          "radius": 7.8,
+          "sy": 1.0995434865442737,
+          "eye": [
+            5.14320044137749,
+            2.05,
+            5.864084687298981
+          ],
+          "bossPos": [
+            0,
+            2.05,
+            0
+          ],
+          "visible": 1,
+          "meshCount": 154
+        }
+      ],
+      [
+        {
+          "n": 50,
+          "f": 2,
+          "dims": [
+            4.98,
+            3.83,
+            3.35
+          ],
+          "minY": 0.30797355977766716,
+          "radius": 7.8,
+          "sy": 1.0995434865442737,
+          "eye": [
+            5.14320044137749,
+            2.05,
+            5.864084687298981
+          ],
+          "bossPos": [
+            0,
+            2.05,
+            0
+          ],
+          "visible": 1,
+          "meshCount": 154
+        }
+      ],
+      [
+        {
+          "n": 50,
+          "f": 3,
+          "dims": [
+            4.98,
+            3.83,
+            3.35
+          ],
+          "minY": 0.30797355977766716,
+          "radius": 7.8,
+          "sy": 1.0995434865442737,
+          "eye": [
+            5.14320044137749,
+            2.05,
+            5.864084687298981
+          ],
+          "bossPos": [
+            0,
+            2.05,
+            0
+          ],
+          "visible": 1,
+          "meshCount": 154
+        }
+      ]
+    ],
+    "baselineRegress": [
+      [
+        "abilities.js",
+        [
+          [
+            "PASS",
+            "46 safe and unsafe reachable samples 1142/2122"
+          ],
+          [
+            "PASS",
+            "46 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "46 dodge no damage"
+          ],
+          [
+            "PASS",
+            "46 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "46 status live"
+          ],
+          [
+            "PASS",
+            "46 speed restriction"
+          ],
+          [
+            "PASS",
+            "46 source live"
+          ],
+          [
+            "PASS",
+            "46 part break cancels source"
+          ],
+          [
+            "PASS",
+            "46 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "46 source not recast"
+          ],
+          [
+            "PASS",
+            "46 status reset"
+          ],
+          [
+            "PASS",
+            "47 safe and unsafe reachable samples 153/3111"
+          ],
+          [
+            "PASS",
+            "47 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "47 dodge no damage"
+          ],
+          [
+            "PASS",
+            "47 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "47 status live"
+          ],
+          [
+            "PASS",
+            "47 speed restriction"
+          ],
+          [
+            "PASS",
+            "47 frozen evade blocked"
+          ],
+          [
+            "PASS",
+            "47 source live"
+          ],
+          [
+            "PASS",
+            "47 part break cancels source"
+          ],
+          [
+            "PASS",
+            "47 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "47 source not recast"
+          ],
+          [
+            "PASS",
+            "47 status reset"
+          ],
+          [
+            "PASS",
+            "48 safe and unsafe reachable samples 111/3153"
+          ],
+          [
+            "PASS",
+            "48 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "48 dodge no damage"
+          ],
+          [
+            "PASS",
+            "48 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "48 status live"
+          ],
+          [
+            "PASS",
+            "48 poison damages over time"
+          ],
+          [
+            "PASS",
+            "48 source live"
+          ],
+          [
+            "PASS",
+            "48 part break cancels source"
+          ],
+          [
+            "PASS",
+            "48 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "48 source not recast"
+          ],
+          [
+            "PASS",
+            "48 status reset"
+          ],
+          [
+            "PASS",
+            "49 safe and unsafe reachable samples 145/3119"
+          ],
+          [
+            "PASS",
+            "49 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "49 dodge no damage"
+          ],
+          [
+            "PASS",
+            "49 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "49 source live"
+          ],
+          [
+            "PASS",
+            "49 part break cancels source"
+          ],
+          [
+            "PASS",
+            "49 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "49 source not recast"
+          ],
+          [
+            "PASS",
+            "49 status reset"
+          ],
+          [
+            "PASS",
+            "50 form 0"
+          ],
+          [
+            "PASS",
+            "50 real mesh 0 156 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 0"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 0"
+          ],
+          [
+            "PASS",
+            "50 removed 0:HORN"
+          ],
+          [
+            "PASS",
+            "50 removed 0:LEGS"
+          ],
+          [
+            "PASS",
+            "50 removed 0:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 0"
+          ],
+          [
+            "PASS",
+            "50 form 1"
+          ],
+          [
+            "PASS",
+            "50 real mesh 1 154 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 1"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 1"
+          ],
+          [
+            "PASS",
+            "50 removed 1:LEFT"
+          ],
+          [
+            "PASS",
+            "50 removed 1:RIGHT"
+          ],
+          [
+            "PASS",
+            "50 removed 1:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 1"
+          ],
+          [
+            "PASS",
+            "50 form 2"
+          ],
+          [
+            "PASS",
+            "50 real mesh 2 192 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 2"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 2"
+          ],
+          [
+            "PASS",
+            "50 removed 2:FIRE"
+          ],
+          [
+            "PASS",
+            "50 removed 2:ICE"
+          ],
+          [
+            "PASS",
+            "50 removed 2:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 2"
+          ],
+          [
+            "PASS",
+            "50 form 3"
+          ],
+          [
+            "PASS",
+            "50 real mesh 3 168 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 3"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 3"
+          ],
+          [
+            "PASS",
+            "50 removed 3:ORB1"
+          ],
+          [
+            "PASS",
+            "50 removed 3:ORB2"
+          ],
+          [
+            "PASS",
+            "50 removed 3:HALO"
+          ],
+          [
+            "PASS",
+            "50 opened core form 3"
+          ],
+          [
+            "PASS",
+            "50 actual four-form defeat"
+          ],
+          [
+            "PASS",
+            "save key isolated"
+          ]
+        ]
+      ],
+      [
+        "save.js",
+        [
+          [
+            "PASS",
+            "isolated save key"
+          ],
+          [
+            "PASS",
+            "legacy roster remains all fifty definitions"
+          ],
+          [
+            "PASS",
+            "five floors all four classes selectable directly"
+          ],
+          [
+            "PASS",
+            "normal clear persists independently"
+          ],
+          [
+            "PASS",
+            "class saves isolated"
+          ],
+          [
+            "PASS",
+            "existing/compare store unchanged"
+          ],
+          [
+            "PASS",
+            "save read restore"
+          ],
+          [
+            "PASS",
+            "malformed save sanitization"
+          ],
+          [
+            "PASS",
+            "QA clear no write"
+          ],
+          [
+            "roster",
+            false,
+            [
+              "ANUBIS / 夜衡",
+              "SHIVA / 氷輪",
+              "YAMATA / 八岐",
+              "FENRIR / 残響",
+              "ASTRA GENESIS"
+            ],
+            "climber.quantum-divinity.phase1.pilot.v1"
+          ]
+        ]
+      ],
+      [
+        "los.js",
+        [
+          [
+            "{\"n\":46,\"form\":0,\"partsBroken\":3,\"frames\":[410,96,163,281],\"bestMs\":[5300,2000,2050,2300],\"mismatches\":[0,0,0,2],\"meshTrianglesMin\":1236,\"meshTrianglesMax\":1236}"
+          ],
+          [
+            "{\"n\":47,\"form\":0,\"partsBroken\":3,\"frames\":[422,238,172,128],\"bestMs\":[6150,2950,2450,2850],\"mismatches\":[0,0,0,1],\"meshTrianglesMin\":1334,\"meshTrianglesMax\":1334}"
+          ],
+          [
+            "{\"n\":48,\"form\":0,\"partsBroken\":8,\"frames\":[407,119,109,210],\"bestMs\":[5850,2950,2450,2950],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":672,\"meshTrianglesMax\":672}"
+          ],
+          [
+            "{\"n\":49,\"form\":0,\"partsBroken\":3,\"frames\":[405,183,97,100],\"bestMs\":[5800,2650,2350,2600],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":1952,\"meshTrianglesMax\":1952}"
+          ],
+          [
+            "{\"n\":50,\"form\":0,\"partsBroken\":3,\"frames\":[417,98,80,208],\"bestMs\":[5250,2400,1850,2500],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":3146,\"meshTrianglesMax\":3146}"
+          ],
+          [
+            "{\"n\":50,\"form\":1,\"partsBroken\":3,\"frames\":[385,179,96,97],\"bestMs\":[5700,2400,2300,2450],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":3158,\"meshTrianglesMax\":3158}"
+          ],
+          [
+            "{\"n\":50,\"form\":2,\"partsBroken\":3,\"frames\":[383,101,98,178],\"bestMs\":[5850,2350,2350,2500],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":3846,\"meshTrianglesMax\":3846}"
+          ],
+          [
+            "{\"n\":50,\"form\":3,\"partsBroken\":3,\"frames\":[410,159,69,89],\"bestMs\":[6100,2050,1650,2050],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":4678,\"meshTrianglesMax\":4678}"
+          ]
+        ]
+      ],
+      [
+        "marks.js",
+        [
+          [
+            "{\"floor\":46,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":176}"
+          ],
+          [
+            "{\"floor\":47,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":180}"
+          ],
+          [
+            "{\"floor\":48,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":182}"
+          ],
+          [
+            "{\"floor\":49,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":186}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":220}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":1,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":162}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":2,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":104}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":3,\"shotCount\":7,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":46}"
+          ]
+        ]
+      ],
+      [
+        "pilot.js",
+        [
+          [
+            "{\"style\":\"SNIPE\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":1,\"shotsFired\":50,\"marked\":3,\"forms\":[0],\"broken\":[\"0:MASK\",\"0:ANKH\",\"0:TAIL\"],\"time\":44.949999999999584,\"cpuMs\":3778}"
+          ],
+          [
+            "{\"style\":\"MAGI\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:RIGHT\",\"0:LEFT\",\"0:HALO\"],\"time\":55.04999999999688,\"cpuMs\":4831}"
+          ],
+          [
+            "{\"style\":\"SHIELD\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":10,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD5\",\"0:HEAD1\",\"0:HEAD2\",\"0:HEAD3\",\"0:HEAD8\",\"0:HEAD7\"],\"time\":35.70000000000016,\"cpuMs\":11130}"
+          ],
+          [
+            "{\"style\":\"SLASH\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":9,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\"],\"time\":33.70000000000766,\"cpuMs\":7168}"
+          ],
+          [
+            "{\"style\":\"SNIPE\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":20,\"shotsFired\":142,\"marked\":15,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:HORN\",\"0:TAIL\",\"1:LEFT\",\"1:RIGHT\",\"1:TAIL\",\"2:ICE\",\"2:FIRE\",\"2:TAIL\",\"3:HALO\",\"3:ORB2\"],\"time\":132.85000000003018,\"cpuMs\":60289}"
+          ]
+        ]
+      ]
+    ],
+    "firstCombat": [
+      [
+        "{\"style\":\"SHIELD\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":3,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\",\"0:MASK\"],\"time\":31.150000000000308,\"cpuMs\":4440}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HALO\",\"0:LEFT\",\"0:RIGHT\"],\"time\":31.149999999998286,\"cpuMs\":4218}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":10,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD2\",\"0:HEAD1\",\"0:HEAD4\"],\"time\":32.89999999999814,\"cpuMs\":9875}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\"],\"time\":29.74999999999831,\"cpuMs\":5879}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":77,\"bhp\":0,\"heals\":0,\"dodges\":12,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:HORN\",\"1:RIGHT\",\"2:FIRE\",\"2:TAIL\",\"3:HALO\"],\"time\":60.200000000012864,\"cpuMs\":18664}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":5,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:MASK\",\"0:ANKH\"],\"time\":29.150000000006628,\"cpuMs\":3990}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HALO\",\"0:LEFT\",\"0:RIGHT\"],\"time\":24.950000000005673,\"cpuMs\":3277}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD2\",\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD4\",\"0:HEAD5\"],\"time\":29.85000000000676,\"cpuMs\":8642}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\"],\"time\":28.45000000000647,\"cpuMs\":5202}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":77,\"bhp\":0,\"heals\":0,\"dodges\":12,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:HORN\",\"1:LEFT\",\"1:RIGHT\",\"2:FIRE\",\"2:ICE\",\"3:HALO\"],\"time\":47.700000000010846,\"cpuMs\":14323}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":3,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\"],\"time\":51.05000000001161,\"cpuMs\":4482}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":79,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:LEFT\",\"0:RIGHT\",\"0:HALO\"],\"time\":55.05000000001252,\"cpuMs\":3741}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":1,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD2\",\"0:HEAD7\",\"0:HEAD5\",\"0:HEAD8\",\"0:HEAD4\",\"0:HEAD6\"],\"time\":68.60000000000622,\"cpuMs\":9713}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\",\"0:TAIL\"],\"time\":57.64999999994757,\"cpuMs\":5211}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:LEFT\",\"2:FIRE\",\"2:ICE\",\"2:TAIL\",\"3:HALO\"],\"time\":107.49999999990223,\"cpuMs\":18305}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":50,\"marked\":4,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\"],\"time\":44.94999999995912,\"cpuMs\":3426}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":2,\"shotsFired\":50,\"marked\":3,\"forms\":[0],\"broken\":[\"0:RIGHT\",\"0:LEFT\",\"0:HALO\"],\"time\":44.94999999995912,\"cpuMs\":2900}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":6,\"shotsFired\":70,\"marked\":4,\"forms\":[0],\"broken\":[\"0:HEAD2\",\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD7\",\"0:HEAD8\"],\"time\":62.94999999994275,\"cpuMs\":8386}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":53,\"marked\":3,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\",\"0:TAIL\"],\"time\":47.64999999995666,\"cpuMs\":5112}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":128,\"marked\":15,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:TAIL\",\"1:LEFT\",\"1:RIGHT\",\"2:TAIL\",\"2:ICE\",\"3:ORB2\",\"3:HALO\"],\"time\":121.44999999988954,\"cpuMs\":51562}"
+      ]
+    ],
+    "socketRegress": [
+      [
+        "guard.js",
+        [
+          [
+            "PASS",
+            "held defense remains ordinary guard, no combo"
+          ],
+          [
+            "PASS",
+            "reflect disabled despite flick"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "early first beat rejects"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "first beat timeout"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "first timed tap accepted"
+          ],
+          [
+            "PASS",
+            "combo invulnerable even against dodge-only nova"
+          ],
+          [
+            "PASS",
+            "combo invulnerable against poison tick"
+          ],
+          [
+            "PASS",
+            "too-fast second beat fails safely"
+          ],
+          [
+            "PASS",
+            "damage restored after failed beat"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "second rhythmic tap accepted"
+          ],
+          [
+            "PASS",
+            "third rhythmic tap accepted"
+          ],
+          [
+            "PASS",
+            "final animation immune"
+          ],
+          [
+            "PASS",
+            "no fourth beat / retrigger in finishing animation"
+          ],
+          [
+            "PASS",
+            "finite invulnerability expires"
+          ],
+          [
+            "PASS",
+            "post-combo normal damage"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "second tap timeout"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "drag instead of tap aborts"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "pointer cancellation exits combo"
+          ],
+          [
+            "PASS",
+            "dodge-only nova not newly guardable"
+          ],
+          [
+            "PASS",
+            "late contact cannot prime just guard"
+          ],
+          [
+            "PASS",
+            "existing HOWLING GEYSER works at melee range"
+          ],
+          [
+            "PASS",
+            "geyser out of range rejection"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "out-of-range combo cannot damage"
+          ],
+          [
+            "key",
+            "climber.quantum-divinity.colossal12.pilot.v1",
+            false,
+            []
+          ],
+          [
+            "PASS",
+            "duplicate source contact remains guarded without re-prime"
+          ],
+          [
+            "PASS",
+            "actual near beat1 damages 5"
+          ],
+          [
+            "PASS",
+            "actual near beat2 damages 7"
+          ],
+          [
+            "PASS",
+            "actual near beat3 damages 10"
+          ],
+          [
+            "PASS",
+            "all three distinct shield FX are emitted"
+          ]
+        ]
+      ],
+      [
+        "abilities.js",
+        [
+          [
+            "PASS",
+            "46 safe and unsafe reachable samples 1142/2122"
+          ],
+          [
+            "PASS",
+            "46 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "46 dodge no damage"
+          ],
+          [
+            "PASS",
+            "46 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "46 status live"
+          ],
+          [
+            "PASS",
+            "46 speed restriction"
+          ],
+          [
+            "PASS",
+            "46 source live"
+          ],
+          [
+            "PASS",
+            "46 part break cancels source"
+          ],
+          [
+            "PASS",
+            "46 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "46 source not recast"
+          ],
+          [
+            "PASS",
+            "46 status reset"
+          ],
+          [
+            "PASS",
+            "47 safe and unsafe reachable samples 89/3175"
+          ],
+          [
+            "PASS",
+            "47 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "47 dodge no damage"
+          ],
+          [
+            "PASS",
+            "47 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "47 status live"
+          ],
+          [
+            "PASS",
+            "47 speed restriction"
+          ],
+          [
+            "PASS",
+            "47 frozen evade blocked"
+          ],
+          [
+            "PASS",
+            "47 source live"
+          ],
+          [
+            "PASS",
+            "47 part break cancels source"
+          ],
+          [
+            "PASS",
+            "47 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "47 source not recast"
+          ],
+          [
+            "PASS",
+            "47 status reset"
+          ],
+          [
+            "PASS",
+            "48 safe and unsafe reachable samples 67/3197"
+          ],
+          [
+            "PASS",
+            "48 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "48 dodge no damage"
+          ],
+          [
+            "PASS",
+            "48 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "48 status live"
+          ],
+          [
+            "PASS",
+            "48 poison damages over time"
+          ],
+          [
+            "PASS",
+            "48 source live"
+          ],
+          [
+            "PASS",
+            "48 part break cancels source"
+          ],
+          [
+            "PASS",
+            "48 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "48 source not recast"
+          ],
+          [
+            "PASS",
+            "48 status reset"
+          ],
+          [
+            "PASS",
+            "49 safe and unsafe reachable samples 65/3199"
+          ],
+          [
+            "PASS",
+            "49 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "49 dodge no damage"
+          ],
+          [
+            "PASS",
+            "49 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "49 source live"
+          ],
+          [
+            "PASS",
+            "49 part break cancels source"
+          ],
+          [
+            "PASS",
+            "49 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "49 source not recast"
+          ],
+          [
+            "PASS",
+            "49 status reset"
+          ],
+          [
+            "PASS",
+            "50 form 0"
+          ],
+          [
+            "PASS",
+            "50 real mesh 0 156 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 0"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 0"
+          ],
+          [
+            "PASS",
+            "50 removed 0:HORN"
+          ],
+          [
+            "PASS",
+            "50 removed 0:LEGS"
+          ],
+          [
+            "PASS",
+            "50 removed 0:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 0"
+          ],
+          [
+            "PASS",
+            "50 form 1"
+          ],
+          [
+            "PASS",
+            "50 real mesh 1 154 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 1"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 1"
+          ],
+          [
+            "PASS",
+            "50 removed 1:LEFT"
+          ],
+          [
+            "PASS",
+            "50 removed 1:RIGHT"
+          ],
+          [
+            "PASS",
+            "50 removed 1:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 1"
+          ],
+          [
+            "PASS",
+            "50 form 2"
+          ],
+          [
+            "PASS",
+            "50 real mesh 2 192 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 2"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 2"
+          ],
+          [
+            "PASS",
+            "50 removed 2:FIRE"
+          ],
+          [
+            "PASS",
+            "50 removed 2:ICE"
+          ],
+          [
+            "PASS",
+            "50 removed 2:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 2"
+          ],
+          [
+            "PASS",
+            "50 form 3"
+          ],
+          [
+            "PASS",
+            "50 real mesh 3 168 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 3"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 3"
+          ],
+          [
+            "PASS",
+            "50 removed 3:ORB1"
+          ],
+          [
+            "PASS",
+            "50 removed 3:ORB2"
+          ],
+          [
+            "PASS",
+            "50 removed 3:HALO"
+          ],
+          [
+            "PASS",
+            "50 opened core form 3"
+          ],
+          [
+            "PASS",
+            "50 actual four-form defeat"
+          ],
+          [
+            "PASS",
+            "save key isolated"
+          ]
+        ]
+      ],
+      [
+        "save.js",
+        [
+          [
+            "PASS",
+            "isolated save key"
+          ],
+          [
+            "PASS",
+            "legacy roster remains all fifty definitions"
+          ],
+          [
+            "PASS",
+            "five floors all four classes selectable directly"
+          ],
+          [
+            "PASS",
+            "normal clear persists independently"
+          ],
+          [
+            "PASS",
+            "class saves isolated"
+          ],
+          [
+            "PASS",
+            "existing/compare store unchanged"
+          ],
+          [
+            "PASS",
+            "save read restore"
+          ],
+          [
+            "PASS",
+            "malformed save sanitization"
+          ],
+          [
+            "PASS",
+            "QA clear no write"
+          ],
+          [
+            "roster",
+            false,
+            [
+              "ANUBIS / 夜衡",
+              "SHIVA / 氷輪",
+              "YAMATA / 八岐",
+              "FENRIR / 残響",
+              "ASTRA GENESIS"
+            ],
+            "climber.quantum-divinity.colossal12.pilot.v1"
+          ]
+        ]
+      ],
+      [
+        "marks.js",
+        [
+          [
+            "{\"floor\":46,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":176}"
+          ],
+          [
+            "{\"floor\":47,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":180}"
+          ],
+          [
+            "{\"floor\":48,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":182}"
+          ],
+          [
+            "{\"floor\":49,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":186}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":220}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":1,\"shotCount\":5,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":162}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":2,\"shotCount\":5,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":104}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":3,\"shotCount\":7,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":46}"
+          ]
+        ]
+      ],
+      [
+        "render.js",
+        [
+          [
+            "{\"floor\":1,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8836,\"renderMeanMs\":8.65,\"maxCpuFrameMs\":12}"
+          ],
+          [
+            "{\"floor\":5,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":5999,\"renderMeanMs\":6.6625,\"maxCpuFrameMs\":9}"
+          ],
+          [
+            "{\"floor\":20,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":7463,\"renderMeanMs\":9.35,\"maxCpuFrameMs\":14}"
+          ],
+          [
+            "{\"floor\":20,\"form\":1,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8070,\"renderMeanMs\":8.025,\"maxCpuFrameMs\":11}"
+          ],
+          [
+            "{\"floor\":30,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":7127,\"renderMeanMs\":9.075,\"maxCpuFrameMs\":12}"
+          ],
+          [
+            "{\"floor\":30,\"form\":1,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8839,\"renderMeanMs\":11,\"maxCpuFrameMs\":31}"
+          ],
+          [
+            "{\"floor\":30,\"form\":2,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":9235,\"renderMeanMs\":11.975,\"maxCpuFrameMs\":16}"
+          ],
+          [
+            "{\"floor\":31,\"form\":0,\"meshTrianglesMax\":408,\"peakCpuDrawVertices\":7870,\"renderMeanMs\":9.925,\"maxCpuFrameMs\":14}"
+          ],
+          [
+            "{\"floor\":45,\"form\":0,\"meshTrianglesMax\":536,\"peakCpuDrawVertices\":9515,\"renderMeanMs\":11.7375,\"maxCpuFrameMs\":17}"
+          ],
+          [
+            "{\"floor\":45,\"form\":1,\"meshTrianglesMax\":648,\"peakCpuDrawVertices\":9965,\"renderMeanMs\":12.475,\"maxCpuFrameMs\":16}"
+          ],
+          [
+            "{\"floor\":45,\"form\":2,\"meshTrianglesMax\":536,\"peakCpuDrawVertices\":8391,\"renderMeanMs\":11.4375,\"maxCpuFrameMs\":16}"
+          ],
+          [
+            "{\"floor\":46,\"form\":0,\"meshTrianglesMax\":3080,\"peakCpuDrawVertices\":10276,\"renderMeanMs\":17.4125,\"maxCpuFrameMs\":38}"
+          ],
+          [
+            "{\"floor\":47,\"form\":0,\"meshTrianglesMax\":3062,\"peakCpuDrawVertices\":11479,\"renderMeanMs\":20.4125,\"maxCpuFrameMs\":33}"
+          ],
+          [
+            "{\"floor\":48,\"form\":0,\"meshTrianglesMax\":7696,\"peakCpuDrawVertices\":17831,\"renderMeanMs\":29.725,\"maxCpuFrameMs\":42}"
+          ],
+          [
+            "{\"floor\":49,\"form\":0,\"meshTrianglesMax\":3918,\"peakCpuDrawVertices\":13846,\"renderMeanMs\":20.4375,\"maxCpuFrameMs\":44}"
+          ],
+          [
+            "{\"floor\":50,\"form\":0,\"meshTrianglesMax\":5014,\"peakCpuDrawVertices\":12954,\"renderMeanMs\":22.45,\"maxCpuFrameMs\":39}"
+          ],
+          [
+            "{\"floor\":50,\"form\":1,\"meshTrianglesMax\":4902,\"peakCpuDrawVertices\":14172,\"renderMeanMs\":23.3375,\"maxCpuFrameMs\":34}"
+          ],
+          [
+            "{\"floor\":50,\"form\":2,\"meshTrianglesMax\":6178,\"peakCpuDrawVertices\":15735,\"renderMeanMs\":24.025,\"maxCpuFrameMs\":36}"
+          ],
+          [
+            "{\"floor\":50,\"form\":3,\"meshTrianglesMax\":5446,\"peakCpuDrawVertices\":16154,\"renderMeanMs\":25.4125,\"maxCpuFrameMs\":50}"
+          ]
+        ]
+      ],
+      [
+        "soak.js",
+        [
+          [
+            "{\"floor\":48,\"seconds\":90,\"casts\":20,\"maxNodes\":257,\"maxZones\":13,\"maxBuffers\":17769,\"maxFx\":291,\"stable\":true}"
+          ],
+          [
+            "{\"floor\":50,\"seconds\":90,\"casts\":24,\"maxNodes\":159,\"maxZones\":11,\"maxBuffers\":13223,\"maxFx\":128,\"stable\":true}"
+          ],
+          [
+            "{\"floor\":48,\"seconds\":90,\"casts\":20,\"maxNodes\":257,\"maxZones\":13,\"maxBuffers\":18093,\"maxFx\":390,\"stable\":true}"
+          ]
+        ]
+      ]
+    ],
+    "comparisonSave": [
+      [
+        "PASS",
+        "isolated save key"
+      ],
+      [
+        "PASS",
+        "legacy roster remains all fifty definitions"
+      ],
+      [
+        "PASS",
+        "five floors all four classes selectable directly"
+      ],
+      [
+        "PASS",
+        "normal clear persists independently"
+      ],
+      [
+        "PASS",
+        "class saves isolated"
+      ],
+      [
+        "PASS",
+        "existing/compare store unchanged"
+      ],
+      [
+        "PASS",
+        "save read restore"
+      ],
+      [
+        "PASS",
+        "malformed save sanitization"
+      ],
+      [
+        "PASS",
+        "QA clear no write"
+      ],
+      [
+        "roster",
+        false,
+        [
+          "ANUBIS / 夜衡",
+          "SHIVA / 氷輪",
+          "YAMATA / 八岐",
+          "FENRIR / 残響",
+          "ASTRA GENESIS"
+        ],
+        "climber.quantum-divinity.colossal12.motion03.pilot.v1"
+      ]
+    ],
+    "los": [
+      [
+        "{\"n\":46,\"form\":0,\"partsBroken\":3,\"frames\":[303,59,174,294],\"bestMs\":[4850,900,3900,3000],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":1236,\"meshTrianglesMax\":1236}"
+      ],
+      [
+        "{\"n\":47,\"form\":0,\"partsBroken\":3,\"frames\":[431,309,129,175],\"bestMs\":[5950,3100,3150,3450],\"mismatches\":[0,0,0,1],\"meshTrianglesMin\":1334,\"meshTrianglesMax\":1334}"
+      ],
+      [
+        "{\"n\":48,\"form\":0,\"partsBroken\":8,\"frames\":[363,135,107,260],\"bestMs\":[3650,3000,2700,3150],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":672,\"meshTrianglesMax\":672}"
+      ],
+      [
+        "{\"n\":49,\"form\":0,\"partsBroken\":3,\"frames\":[229,115,96,147],\"bestMs\":[2850,1550,2250,2400],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":1952,\"meshTrianglesMax\":1952}"
+      ],
+      [
+        "{\"n\":50,\"form\":0,\"partsBroken\":3,\"frames\":[158,70,44,245],\"bestMs\":[3250,1450,950,3450],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":3146,\"meshTrianglesMax\":3370}"
+      ],
+      [
+        "{\"n\":50,\"form\":1,\"partsBroken\":3,\"frames\":[267,213,82,80],\"bestMs\":[2900,3250,2100,2100],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":3158,\"meshTrianglesMax\":3326}"
+      ],
+      [
+        "{\"n\":50,\"form\":2,\"partsBroken\":3,\"frames\":[243,163,81,159],\"bestMs\":[2950,2350,2050,2400],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":3846,\"meshTrianglesMax\":4014}"
+      ],
+      [
+        "{\"n\":50,\"form\":3,\"partsBroken\":3,\"frames\":[240,164,76,128],\"bestMs\":[2800,3250,1900,2350],\"mismatches\":[0,0,0,0],\"meshTrianglesMin\":4678,\"meshTrianglesMax\":4902}"
+      ]
+    ],
+    "reach": [
+      {
+        "n": 46,
+        "pass": 0,
+        "initial": 17.199,
+        "radius": 4.3,
+        "dist": 4.202620701429837,
+        "foot": 0.9632966924258343
+      },
+      {
+        "n": 46,
+        "pass": 1,
+        "initial": 17.199,
+        "radius": 26.84999999999993,
+        "dist": 23.913276384629487,
+        "foot": 21.7587982372543
+      },
+      {
+        "n": 47,
+        "pass": 0,
+        "initial": 14.687750000000001,
+        "radius": 4.3,
+        "dist": 5.030364435022817,
+        "foot": 3.448573608317497
+      },
+      {
+        "n": 47,
+        "pass": 1,
+        "initial": 14.687750000000001,
+        "radius": 30.259999999999945,
+        "dist": 27.697366627114278,
+        "foot": 25.77347825943375
+      },
+      {
+        "n": 48,
+        "pass": 0,
+        "initial": 13.5044,
+        "radius": 4.3,
+        "dist": 3.499279335200485,
+        "foot": 0.2500051427751702
+      },
+      {
+        "n": 48,
+        "pass": 1,
+        "initial": 13.5044,
+        "radius": 19.919999999999998,
+        "dist": 18.849956306405833,
+        "foot": 12.605867439394562
+      },
+      {
+        "n": 49,
+        "pass": 0,
+        "initial": 16.33415,
+        "radius": 4.3,
+        "dist": 6.679552970084388,
+        "foot": 1.4007376745796802
+      },
+      {
+        "n": 49,
+        "pass": 1,
+        "initial": 16.33415,
+        "radius": 32.899999999999935,
+        "dist": 32.69077181791634,
+        "foot": 26.958571612727557
+      },
+      {
+        "n": 50,
+        "pass": 0,
+        "initial": 18,
+        "radius": 4.3,
+        "dist": 3.567602830604469,
+        "foot": 1.8178129722608918
+      },
+      {
+        "n": 50,
+        "pass": 1,
+        "initial": 18,
+        "radius": 32.23999999999994,
+        "dist": 32.77433392520241,
+        "foot": 24.458995205128367
+      }
+    ],
+    "collision": [
+      {
+        "n": 46,
+        "s": "SNIPE",
+        "start": 1.8167859527234413,
+        "targetR": 4.3,
+        "radius": 6.3,
+        "end": 1.8167859527234413,
+        "blocked": true
+      },
+      {
+        "n": 46,
+        "s": "MAGI",
+        "start": 1.8167859527234413,
+        "targetR": 4.3,
+        "radius": 6.3,
+        "end": 1.8167859527234413,
+        "blocked": true
+      },
+      {
+        "n": 46,
+        "s": "SLASH",
+        "start": 1.8167859527234413,
+        "targetR": 4.3,
+        "radius": 6.3,
+        "end": 1.8167859527234413,
+        "blocked": true
+      },
+      {
+        "n": 46,
+        "s": "SHIELD",
+        "start": 1.8167859527234413,
+        "targetR": 4.3,
+        "radius": 6.3,
+        "end": 1.8167859527234413,
+        "blocked": true
+      },
+      {
+        "n": 47,
+        "s": "SNIPE",
+        "noGroundIntersection": true
+      },
+      {
+        "n": 47,
+        "s": "MAGI",
+        "noGroundIntersection": true
+      },
+      {
+        "n": 47,
+        "s": "SLASH",
+        "noGroundIntersection": true
+      },
+      {
+        "n": 47,
+        "s": "SHIELD",
+        "noGroundIntersection": true
+      },
+      {
+        "n": 48,
+        "s": "SNIPE",
+        "start": 1.7338215341375727,
+        "targetR": 4.3,
+        "radius": 6.3,
+        "end": 1.7338215341375727,
+        "blocked": true
+      },
+      {
+        "n": 48,
+        "s": "MAGI",
+        "start": 1.7338215341375727,
+        "targetR": 4.3,
+        "radius": 6.3,
+        "end": 1.7338215341375727,
+        "blocked": true
+      },
+      {
+        "n": 48,
+        "s": "SLASH",
+        "start": 1.7338215341375727,
+        "targetR": 4.3,
+        "radius": 6.3,
+        "end": 1.7338215341375727,
+        "blocked": true
+      },
+      {
+        "n": 48,
+        "s": "SHIELD",
+        "start": 1.7338215341375727,
+        "targetR": 4.3,
+        "radius": 6.3,
+        "end": 1.7338215341375727,
+        "blocked": true
+      },
+      {
+        "n": 49,
+        "s": "SNIPE",
+        "start": 0.7655351263227586,
+        "targetR": 6.100000000000001,
+        "radius": 8.3,
+        "end": 0.7655351263227586,
+        "blocked": true
+      },
+      {
+        "n": 49,
+        "s": "MAGI",
+        "start": 0.7655351263227586,
+        "targetR": 6.100000000000001,
+        "radius": 8.3,
+        "end": 0.7655351263227586,
+        "blocked": true
+      },
+      {
+        "n": 49,
+        "s": "SLASH",
+        "start": 0.7655351263227586,
+        "targetR": 6.100000000000001,
+        "radius": 8.3,
+        "end": 0.7655351263227586,
+        "blocked": true
+      },
+      {
+        "n": 49,
+        "s": "SHIELD",
+        "start": 0.7655351263227586,
+        "targetR": 6.100000000000001,
+        "radius": 8.3,
+        "end": 0.7655351263227586,
+        "blocked": true
+      },
+      {
+        "n": 50,
+        "s": "SNIPE",
+        "start": 0.7423804740331389,
+        "targetR": 7.100000000000002,
+        "radius": 9.7,
+        "end": 0.7423804740331389,
+        "blocked": true
+      },
+      {
+        "n": 50,
+        "s": "MAGI",
+        "start": 0.7423804740331389,
+        "targetR": 7.100000000000002,
+        "radius": 9.7,
+        "end": 0.7423804740331389,
+        "blocked": true
+      },
+      {
+        "n": 50,
+        "s": "SLASH",
+        "start": 0.7423804740331389,
+        "targetR": 7.100000000000002,
+        "radius": 9.7,
+        "end": 0.7423804740331389,
+        "blocked": true
+      },
+      {
+        "n": 50,
+        "s": "SHIELD",
+        "start": 0.7423804740331389,
+        "targetR": 7.100000000000002,
+        "radius": 9.7,
+        "end": 0.7423804740331389,
+        "blocked": true
+      }
+    ],
+    "bossMotionOverlap": [
+      {
+        "n": 46,
+        "radius": 4.3,
+        "min": -0.1593601579390009,
+        "inside": 4,
+        "total": 400
+      },
+      {
+        "n": 47,
+        "radius": 4.3,
+        "min": 1.050258033492289,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 48,
+        "radius": 4.3,
+        "min": -0.8962370260586976,
+        "inside": 168,
+        "total": 400
+      },
+      {
+        "n": 49,
+        "radius": 4.3,
+        "min": -0.48528196684045766,
+        "inside": 13,
+        "total": 400
+      },
+      {
+        "n": 50,
+        "radius": 4.3,
+        "min": 0.9930250254720396,
+        "inside": 0,
+        "total": 400
+      }
+    ],
+    "hud": [
+      {
+        "n": 46,
+        "samples": 178,
+        "hot": 39,
+        "bad": 0
+      },
+      {
+        "n": 47,
+        "samples": 173,
+        "hot": 155,
+        "bad": 0
+      },
+      {
+        "n": 48,
+        "samples": 190,
+        "hot": 154,
+        "bad": 0
+      },
+      {
+        "n": 49,
+        "samples": 174,
+        "hot": 93,
+        "bad": 0
+      },
+      {
+        "n": 50,
+        "samples": 162,
+        "hot": 89,
+        "bad": 0
+      }
+    ],
+    "fxAudit": [
+      {
+        "attr": {
+          "dark": {
+            "events": 5,
+            "primitives": {
+              "beam": 196,
+              "line": 196,
+              "point": 196
+            },
+            "max": 168,
+            "off": 0,
+            "points": 980
+          },
+          "physical": {
+            "events": 16,
+            "primitives": {
+              "beam": 820,
+              "tri": 820,
+              "point": 820
+            },
+            "max": 300,
+            "off": 2,
+            "points": 4920
+          },
+          "light": {
+            "events": 6,
+            "primitives": {
+              "beam": 715,
+              "point": 324
+            },
+            "max": 325,
+            "off": 67,
+            "points": 1754
+          },
+          "lightning": {
+            "events": 5,
+            "primitives": {
+              "beam": 896,
+              "point": 224
+            },
+            "max": 280,
+            "off": 0,
+            "points": 2016
+          },
+          "ice": {
+            "events": 6,
+            "primitives": {
+              "tri": 960,
+              "line": 480,
+              "point": 480
+            },
+            "max": 400,
+            "off": 0,
+            "points": 4320
+          },
+          "poison": {
+            "events": 3,
+            "primitives": {
+              "point": 504,
+              "beam": 90
+            },
+            "max": 198,
+            "off": 0,
+            "points": 684
+          },
+          "quantum": {
+            "events": 6,
+            "primitives": {
+              "line": 2800,
+              "tri": 350,
+              "point": 350
+            },
+            "max": 980,
+            "off": 0,
+            "points": 7000
+          },
+          "fire": {
+            "events": 1,
+            "primitives": {
+              "beam": 56,
+              "point": 28
+            },
+            "max": 84,
+            "off": 15,
+            "points": 140
+          }
+        },
+        "rows": [
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "curse",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 7
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "charge",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "icebind",
+            "attr": "ice",
+            "total": 400,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "shards",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "hammer",
+            "attr": "ice",
+            "total": 112,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "gale",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "fork",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "miasma",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "fork",
+            "attr": "light",
+            "total": 273,
+            "bad": 21
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "venom",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 7
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "miasma",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "slither",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "coil",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "sun",
+            "attr": "light",
+            "total": 325,
+            "bad": 25
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "echo",
+            "attr": "quantum",
+            "total": 560,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "flank",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "echo",
+            "attr": "quantum",
+            "total": 560,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "fang",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "leap",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 7
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "charge",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "stomp",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "dive",
+            "attr": "physical",
+            "total": 84,
+            "bad": 2
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "feathers",
+            "attr": "quantum",
+            "total": 980,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "gale",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "track",
+            "attr": "lightning",
+            "total": 140,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "breath",
+            "attr": "fire",
+            "total": 84,
+            "bad": 15
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "frost",
+            "attr": "ice",
+            "total": 400,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "backhand",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "shards",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "slither",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "eclipse",
+            "attr": "dark",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "tide",
+            "attr": "quantum",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "halo",
+            "attr": "light",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "cage",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "supernova",
+            "attr": "quantum",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "bolt",
+            "attr": "lightning",
+            "total": 140,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "spiral",
+            "attr": "quantum",
+            "total": 840,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "eclipse",
+            "attr": "dark",
+            "total": 168,
+            "bad": 0
+          }
+        ]
+      }
+    ],
+    "bossMotionOverlapRetest": [
+      {
+        "n": 46,
+        "radius": 4.3,
+        "min": 0.8209960775092072,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 47,
+        "radius": 4.3,
+        "min": 1.050258033492289,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 48,
+        "radius": 4.3,
+        "min": -0.7349160313900666,
+        "inside": 5,
+        "total": 400
+      },
+      {
+        "n": 49,
+        "radius": 4.3,
+        "min": 0.3802803471448223,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 50,
+        "radius": 4.3,
+        "min": 0.9930250254720396,
+        "inside": 0,
+        "total": 400
+      }
+    ],
+    "socketPilot": [
+      [
+        "{\"style\":\"SHIELD\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":3,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\",\"0:MASK\"],\"time\":31.150000000000308,\"cpuMs\":4257}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HALO\",\"0:LEFT\",\"0:RIGHT\"],\"time\":31.149999999998286,\"cpuMs\":3777}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD7\"],\"time\":33.24999999999812,\"cpuMs\":10752}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":5,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\"],\"time\":29.04999999999835,\"cpuMs\":5745}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":12,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:HORN\",\"1:TAIL\",\"1:RIGHT\",\"2:FIRE\",\"2:TAIL\",\"2:ICE\",\"3:HALO\"],\"time\":59.850000000012685,\"cpuMs\":18882}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":5,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:MASK\",\"0:ANKH\"],\"time\":29.150000000006628,\"cpuMs\":3684}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HALO\",\"0:LEFT\",\"0:RIGHT\"],\"time\":24.950000000005673,\"cpuMs\":3158}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":9,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD3\",\"0:HEAD4\",\"0:HEAD2\",\"0:HEAD1\",\"0:HEAD5\",\"0:HEAD7\"],\"time\":32.650000000007395,\"cpuMs\":8683}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\"],\"time\":29.850000000006787,\"cpuMs\":6148}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":77,\"bhp\":0,\"heals\":0,\"dodges\":16,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:TAIL\",\"1:LEFT\",\"2:TAIL\",\"2:FIRE\",\"3:HALO\"],\"time\":58.20000000001323,\"cpuMs\":16903}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":4,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\"],\"time\":51.05000000001161,\"cpuMs\":7810}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":79,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:LEFT\",\"0:RIGHT\",\"0:HALO\"],\"time\":55.05000000001252,\"cpuMs\":6594}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":2,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD3\",\"0:HEAD5\",\"0:HEAD2\",\"0:HEAD1\",\"0:HEAD7\",\"0:HEAD8\",\"0:HEAD6\",\"0:HEAD4\"],\"time\":68.5999999999903,\"cpuMs\":17927}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\",\"0:TAIL\"],\"time\":57.64999999994757,\"cpuMs\":11316}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:LEFT\",\"1:TAIL\",\"2:FIRE\",\"2:ICE\",\"2:TAIL\",\"3:HALO\"],\"time\":110.84999999989918,\"cpuMs\":33947}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":50,\"marked\":4,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\"],\"time\":44.94999999995912,\"cpuMs\":7106}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":2,\"shotsFired\":50,\"marked\":3,\"forms\":[0],\"broken\":[\"0:RIGHT\",\"0:LEFT\",\"0:HALO\"],\"time\":44.94999999995912,\"cpuMs\":6067}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":6,\"shotsFired\":66,\"marked\":3,\"forms\":[0],\"broken\":[\"0:HEAD2\",\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD7\",\"0:HEAD8\"],\"time\":59.34999999994602,\"cpuMs\":17324}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":2,\"shotsFired\":51,\"marked\":1,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\"],\"time\":46.04999999995812,\"cpuMs\":10769}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":134,\"marked\":16,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:RIGHT\",\"2:TAIL\",\"2:ICE\",\"3:HALO\"],\"time\":132.79999999987922,\"cpuMs\":130794}"
+      ]
+    ],
+    "dynamicPilot": [
+      [
+        "{\"style\":\"SNIPE\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":4,\"shotsFired\":63,\"marked\":2,\"forms\":[0],\"broken\":[\"0:HEAD2\",\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD7\",\"0:HEAD8\",\"0:HEAD1\"],\"time\":56.64999999999892,\"cpuMs\":15917}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":2,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD2\",\"0:HEAD5\",\"0:HEAD7\",\"0:HEAD8\",\"0:HEAD6\"],\"time\":67.94999999999615,\"cpuMs\":19678}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":2,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD6\",\"0:HEAD7\",\"0:HEAD8\"],\"time\":28.800000000005582,\"cpuMs\":12699}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD7\",\"0:HEAD6\",\"0:HEAD4\",\"0:HEAD8\"],\"time\":36.0500000000082,\"cpuMs\":15256}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":6,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:MIRROR\",\"0:FANG\"],\"time\":27.75000000000631,\"cpuMs\":7975}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":79,\"bhp\":0,\"heals\":0,\"dodges\":1,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\",\"0:MASK\"],\"time\":31.150000000007083,\"cpuMs\":4915}"
+      ]
+    ],
+    "bossFinal": [
+      {
+        "n": 46,
+        "radius": 4.3,
+        "min": 0.8209960775092072,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 47,
+        "radius": 4.3,
+        "min": 1.050258033492289,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 48,
+        "radius": 4.3,
+        "min": 1.181119298597493,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 49,
+        "radius": 4.3,
+        "min": 0.0414537271670186,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 50,
+        "radius": 4.3,
+        "min": 0.9930250254720396,
+        "inside": 0,
+        "total": 400
+      }
+    ],
+    "initialOriginShift": [
+      {
+        "n": 46,
+        "rows": [
+          {
+            "kind": "curse",
+            "shape": "band",
+            "originShift": 23.358169374385454,
+            "phaseDiff": 0.03050000000000086,
+            "inside": false
+          },
+          {
+            "kind": "sweep",
+            "shape": "arc",
+            "originShift": 6.653720633552176,
+            "phaseDiff": 0.0334500000000002,
+            "inside": false
+          },
+          {
+            "kind": "lance",
+            "shape": "ray",
+            "originShift": 8.6206102959405,
+            "phaseDiff": 0.0334500000000002,
+            "inside": true
+          },
+          {
+            "kind": "dial",
+            "shape": "dial",
+            "originShift": 6.1575413172709075,
+            "phaseDiff": 0.04385000000000083,
+            "inside": true
+          },
+          {
+            "kind": "curse",
+            "shape": "band",
+            "originShift": 23.014228830521823,
+            "phaseDiff": 0.03049999999999997,
+            "inside": false
+          },
+          {
+            "kind": "curse",
+            "shape": "band",
+            "originShift": 23.366355114361333,
+            "phaseDiff": 0.03049999999999997,
+            "inside": false
+          },
+          {
+            "kind": "sweep",
+            "shape": "arc",
+            "originShift": 4.2288988696993375,
+            "phaseDiff": 0.03345000000000198,
+            "inside": false
+          },
+          {
+            "kind": "lance",
+            "shape": "ray",
+            "originShift": 8.61650202456988,
+            "phaseDiff": 0.03345000000000198,
+            "inside": true
+          },
+          {
+            "kind": "charge",
+            "shape": "run",
+            "originShift": 5.842176073529942,
+            "phaseDiff": 0.006299999999999528,
+            "inside": false
+          }
+        ]
+      },
+      {
+        "n": 47,
+        "rows": [
+          {
+            "kind": "icebind",
+            "shape": "ice",
+            "originShift": 3.014705129766534,
+            "phaseDiff": 0.010600000000001053,
+            "inside": true
+          },
+          {
+            "kind": "shards",
+            "shape": "fork",
+            "originShift": 9.140103168281906,
+            "phaseDiff": 0.031480000000000175,
+            "inside": true
+          },
+          {
+            "kind": "hammer",
+            "shape": "mark",
+            "originShift": 12.67532444670163,
+            "phaseDiff": 0.03148000000000106,
+            "inside": true
+          },
+          {
+            "kind": "dial",
+            "shape": "dial",
+            "originShift": 3.3613823461791705,
+            "phaseDiff": 0.0176400000000001,
+            "inside": true
+          },
+          {
+            "kind": "gale",
+            "shape": "split",
+            "originShift": 10.127519631235323,
+            "phaseDiff": 0.001200000000000756,
+            "inside": false
+          },
+          {
+            "kind": "fork",
+            "shape": "fork",
+            "originShift": 14.76611234750517,
+            "phaseDiff": 0.001200000000000756,
+            "inside": true
+          },
+          {
+            "kind": "shards",
+            "shape": "fork",
+            "originShift": 7.069271928212277,
+            "phaseDiff": 0.03148000000000195,
+            "inside": true
+          },
+          {
+            "kind": "hammer",
+            "shape": "mark",
+            "originShift": 11.221922926349016,
+            "phaseDiff": 0.03148000000000195,
+            "inside": true
+          },
+          {
+            "kind": "shards",
+            "shape": "fork",
+            "originShift": 6.7439450337186875,
+            "phaseDiff": 0.03148000000000195,
+            "inside": true
+          },
+          {
+            "kind": "hammer",
+            "shape": "mark",
+            "originShift": 14.190568120317868,
+            "phaseDiff": 0.03148000000000195,
+            "inside": true
+          },
+          {
+            "kind": "dial",
+            "shape": "dial",
+            "originShift": 3.2661100824800955,
+            "phaseDiff": 0.0176400000000001,
+            "inside": true
+          }
+        ]
+      },
+      {
+        "n": 48,
+        "rows": [
+          {
+            "kind": "miasma",
+            "shape": "mines",
+            "originShift": 20.529939973835923,
+            "phaseDiff": 0.041430000000000966,
+            "inside": true
+          },
+          {
+            "kind": "fork",
+            "shape": "fork",
+            "originShift": 10.250212469069593,
+            "phaseDiff": 0.04142999999999919,
+            "inside": true
+          },
+          {
+            "kind": "venom",
+            "shape": "mines",
+            "originShift": 13.156174107532905,
+            "phaseDiff": 0.02819000000000038,
+            "inside": true
+          },
+          {
+            "kind": "lance",
+            "shape": "ray",
+            "originShift": 14.674480287935825,
+            "phaseDiff": 0.02819000000000038,
+            "inside": true
+          },
+          {
+            "kind": "miasma",
+            "shape": "mines",
+            "originShift": 21.79074726059466,
+            "phaseDiff": 0.04143000000000008,
+            "inside": true
+          },
+          {
+            "kind": "slither",
+            "shape": "snake",
+            "originShift": 18.919554566836982,
+            "phaseDiff": 0.0414299999999983,
+            "inside": false
+          },
+          {
+            "kind": "miasma",
+            "shape": "mines",
+            "originShift": 13.063540273487435,
+            "phaseDiff": 0.041430000000001854,
+            "inside": true
+          },
+          {
+            "kind": "fork",
+            "shape": "fork",
+            "originShift": 8.700035845797336,
+            "phaseDiff": 0.0414299999999983,
+            "inside": true
+          },
+          {
+            "kind": "miasma",
+            "shape": "mines",
+            "originShift": 19.90211169928878,
+            "phaseDiff": 0.041430000000001854,
+            "inside": true
+          },
+          {
+            "kind": "fork",
+            "shape": "fork",
+            "originShift": 10.474310683370522,
+            "phaseDiff": 0.0414299999999983,
+            "inside": true
+          },
+          {
+            "kind": "venom",
+            "shape": "mines",
+            "originShift": 14.036166887134652,
+            "phaseDiff": 0.028190000000002158,
+            "inside": true
+          },
+          {
+            "kind": "lance",
+            "shape": "ray",
+            "originShift": 14.73333665014593,
+            "phaseDiff": 0.028190000000002158,
+            "inside": true
+          }
+        ]
+      },
+      {
+        "n": 49,
+        "rows": [
+          {
+            "kind": "echo",
+            "shape": "mirror",
+            "originShift": 2.1705387296044156,
+            "phaseDiff": 0.04120000000000079,
+            "inside": true
+          },
+          {
+            "kind": "flank",
+            "shape": "pounce",
+            "originShift": 10.061297698216846,
+            "phaseDiff": 0.018320000000001002,
+            "inside": false
+          },
+          {
+            "kind": "sweep",
+            "shape": "arc",
+            "originShift": 35.73091390798985,
+            "phaseDiff": 0.018320000000001002,
+            "inside": false
+          },
+          {
+            "kind": "echo",
+            "shape": "mirror",
+            "originShift": 2.584001649356135,
+            "phaseDiff": 0.0411999999999999,
+            "inside": true
+          },
+          {
+            "kind": "fang",
+            "shape": "cone",
+            "originShift": 9.93136339442326,
+            "phaseDiff": 0.0411999999999999,
+            "inside": false
+          },
+          {
+            "kind": "leap",
+            "shape": "jump",
+            "originShift": 11.37456729560534,
+            "phaseDiff": 0.04626000000000019,
+            "inside": false
+          },
+          {
+            "kind": "echo",
+            "shape": "mirror",
+            "originShift": 1.3106505843373057,
+            "phaseDiff": 0.0411999999999999,
+            "inside": true
+          },
+          {
+            "kind": "flank",
+            "shape": "pounce",
+            "originShift": 10.684674469635096,
+            "phaseDiff": 0.018319999999999226,
+            "inside": false
+          },
+          {
+            "kind": "sweep",
+            "shape": "arc",
+            "originShift": 32.943059066211475,
+            "phaseDiff": 0.018319999999999226,
+            "inside": false
+          },
+          {
+            "kind": "leap",
+            "shape": "jump",
+            "originShift": 8.588752304496564,
+            "phaseDiff": 0.04626000000000019,
+            "inside": false
+          }
+        ]
+      },
+      {
+        "n": 50,
+        "rows": [
+          {
+            "kind": "lance",
+            "shape": "ray",
+            "originShift": 15.809429931466635,
+            "phaseDiff": 0.024040000000000283,
+            "inside": true
+          },
+          {
+            "kind": "charge",
+            "shape": "run",
+            "originShift": 5.705085223718991,
+            "phaseDiff": 0.02404000000000117,
+            "inside": false
+          },
+          {
+            "kind": "sweep",
+            "shape": "arc",
+            "originShift": 18.013623499969448,
+            "phaseDiff": 0.011970000000000702,
+            "inside": false
+          },
+          {
+            "kind": "stomp",
+            "shape": "cross",
+            "originShift": 2.850328604140756,
+            "phaseDiff": 0.0399200000000004,
+            "inside": true
+          },
+          {
+            "kind": "sweep",
+            "shape": "arc",
+            "originShift": 4.248241428380066,
+            "phaseDiff": 0.011969999999999814,
+            "inside": false
+          },
+          {
+            "kind": "sweep",
+            "shape": "arc",
+            "originShift": 7.622950515037432,
+            "phaseDiff": 0.01197000000000159,
+            "inside": false
+          },
+          {
+            "kind": "stomp",
+            "shape": "cross",
+            "originShift": 1.9096200059305652,
+            "phaseDiff": 0.039920000000002176,
+            "inside": true
+          },
+          {
+            "kind": "lance",
+            "shape": "ray",
+            "originShift": 15.953418067823632,
+            "phaseDiff": 0.024039999999999395,
+            "inside": true
+          },
+          {
+            "kind": "charge",
+            "shape": "run",
+            "originShift": 5.70508522371899,
+            "phaseDiff": 0.024039999999999395,
+            "inside": false
+          },
+          {
+            "kind": "sweep",
+            "shape": "arc",
+            "originShift": 25.126674882860865,
+            "phaseDiff": 0.01197000000000159,
+            "inside": false
+          }
+        ]
+      }
+    ],
+    "fxFinal": [
+      {
+        "attr": {
+          "dark": {
+            "events": 5,
+            "primitives": {
+              "beam": 196,
+              "line": 196,
+              "point": 196
+            },
+            "max": 168,
+            "off": 0,
+            "points": 980
+          },
+          "physical": {
+            "events": 16,
+            "primitives": {
+              "beam": 820,
+              "tri": 820,
+              "point": 820
+            },
+            "max": 300,
+            "off": 2,
+            "points": 4920
+          },
+          "light": {
+            "events": 6,
+            "primitives": {
+              "beam": 715,
+              "point": 324
+            },
+            "max": 325,
+            "off": 0,
+            "points": 1754
+          },
+          "lightning": {
+            "events": 5,
+            "primitives": {
+              "beam": 896,
+              "point": 224
+            },
+            "max": 280,
+            "off": 0,
+            "points": 2016
+          },
+          "ice": {
+            "events": 6,
+            "primitives": {
+              "tri": 960,
+              "line": 480,
+              "point": 480
+            },
+            "max": 400,
+            "off": 0,
+            "points": 4320
+          },
+          "poison": {
+            "events": 3,
+            "primitives": {
+              "point": 504,
+              "beam": 90
+            },
+            "max": 198,
+            "off": 0,
+            "points": 684
+          },
+          "quantum": {
+            "events": 6,
+            "primitives": {
+              "line": 2800,
+              "tri": 350,
+              "point": 350
+            },
+            "max": 980,
+            "off": 0,
+            "points": 7000
+          },
+          "fire": {
+            "events": 1,
+            "primitives": {
+              "beam": 50,
+              "point": 28
+            },
+            "max": 78,
+            "off": 0,
+            "points": 128
+          }
+        },
+        "rows": [
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "curse",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "charge",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "icebind",
+            "attr": "ice",
+            "total": 400,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "shards",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "hammer",
+            "attr": "ice",
+            "total": 112,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "gale",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "fork",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "miasma",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "fork",
+            "attr": "light",
+            "total": 273,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "venom",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "miasma",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "slither",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "coil",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "sun",
+            "attr": "light",
+            "total": 325,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "echo",
+            "attr": "quantum",
+            "total": 560,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "flank",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "echo",
+            "attr": "quantum",
+            "total": 560,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "fang",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "leap",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "charge",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "stomp",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "dive",
+            "attr": "physical",
+            "total": 84,
+            "bad": 2
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "feathers",
+            "attr": "quantum",
+            "total": 980,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "gale",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "track",
+            "attr": "lightning",
+            "total": 140,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "breath",
+            "attr": "fire",
+            "total": 78,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "frost",
+            "attr": "ice",
+            "total": 400,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "backhand",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "shards",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "slither",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "eclipse",
+            "attr": "dark",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "tide",
+            "attr": "quantum",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "halo",
+            "attr": "light",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "cage",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "supernova",
+            "attr": "quantum",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "bolt",
+            "attr": "lightning",
+            "total": 140,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "spiral",
+            "attr": "quantum",
+            "total": 840,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "eclipse",
+            "attr": "dark",
+            "total": 168,
+            "bad": 0
+          }
+        ]
+      }
+    ],
+    "fxSegmentFinal": [
+      {
+        "attr": {
+          "dark": {
+            "events": 5,
+            "primitives": {
+              "beam": 196,
+              "line": 196,
+              "point": 196
+            },
+            "max": 168,
+            "off": 0,
+            "points": 4508
+          },
+          "physical": {
+            "events": 16,
+            "primitives": {
+              "beam": 820,
+              "tri": 820,
+              "point": 820
+            },
+            "max": 300,
+            "off": 0,
+            "points": 42640
+          },
+          "light": {
+            "events": 6,
+            "primitives": {
+              "beam": 715,
+              "point": 324
+            },
+            "max": 325,
+            "off": 0,
+            "points": 8189
+          },
+          "lightning": {
+            "events": 5,
+            "primitives": {
+              "beam": 896,
+              "point": 224
+            },
+            "max": 280,
+            "off": 0,
+            "points": 10080
+          },
+          "ice": {
+            "events": 6,
+            "primitives": {
+              "tri": 960,
+              "line": 480,
+              "point": 480
+            },
+            "max": 400,
+            "off": 0,
+            "points": 44160
+          },
+          "poison": {
+            "events": 3,
+            "primitives": {
+              "point": 504,
+              "beam": 90
+            },
+            "max": 198,
+            "off": 0,
+            "points": 1494
+          },
+          "quantum": {
+            "events": 6,
+            "primitives": {
+              "line": 2800,
+              "tri": 350,
+              "point": 350
+            },
+            "max": 980,
+            "off": 0,
+            "points": 45150
+          },
+          "fire": {
+            "events": 1,
+            "primitives": {
+              "beam": 50,
+              "point": 28
+            },
+            "max": 78,
+            "off": 0,
+            "points": 578
+          }
+        },
+        "rows": [
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "curse",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "charge",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "icebind",
+            "attr": "ice",
+            "total": 400,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "shards",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "hammer",
+            "attr": "ice",
+            "total": 112,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "gale",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "fork",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "miasma",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "fork",
+            "attr": "light",
+            "total": 273,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "venom",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "miasma",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "slither",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "coil",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "sun",
+            "attr": "light",
+            "total": 325,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "echo",
+            "attr": "quantum",
+            "total": 560,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "flank",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "echo",
+            "attr": "quantum",
+            "total": 560,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "fang",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "leap",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "charge",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "stomp",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "dive",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "feathers",
+            "attr": "quantum",
+            "total": 980,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "gale",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "track",
+            "attr": "lightning",
+            "total": 140,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "breath",
+            "attr": "fire",
+            "total": 78,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "frost",
+            "attr": "ice",
+            "total": 400,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "backhand",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "shards",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "slither",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "eclipse",
+            "attr": "dark",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "tide",
+            "attr": "quantum",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "halo",
+            "attr": "light",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "cage",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "supernova",
+            "attr": "quantum",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "bolt",
+            "attr": "lightning",
+            "total": 140,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "spiral",
+            "attr": "quantum",
+            "total": 840,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "eclipse",
+            "attr": "dark",
+            "total": 168,
+            "bad": 0
+          }
+        ]
+      }
+    ],
+    "finalFrameSummary": [
+      [
+        46,
+        "idle",
+        null,
+        0
+      ],
+      [
+        46,
+        "windup",
+        "curse",
+        17
+      ],
+      [
+        46,
+        "impact",
+        "curse",
+        84
+      ],
+      [
+        47,
+        "idle",
+        null,
+        0
+      ],
+      [
+        47,
+        "windup",
+        "icebind",
+        49
+      ],
+      [
+        47,
+        "impact",
+        "icebind",
+        400
+      ],
+      [
+        48,
+        "idle",
+        null,
+        0
+      ],
+      [
+        48,
+        "windup",
+        "miasma",
+        17
+      ],
+      [
+        48,
+        "impact",
+        "miasma",
+        198
+      ],
+      [
+        49,
+        "idle",
+        null,
+        0
+      ],
+      [
+        49,
+        "windup",
+        "echo",
+        17
+      ],
+      [
+        49,
+        "impact",
+        "echo",
+        560
+      ],
+      [
+        50,
+        "idle",
+        null,
+        0
+      ],
+      [
+        50,
+        "windup",
+        "lance",
+        17
+      ],
+      [
+        50,
+        "impact",
+        "lance",
+        91
+      ]
+    ],
+    "footAnchors": [
+      {
+        "n": 46,
+        "frames": 240,
+        "stationarySlide": 0
+      },
+      {
+        "n": 49,
+        "frames": 231,
+        "stationarySlide": 0
+      },
+      {
+        "n": 50,
+        "frames": 240,
+        "stationarySlide": 0
+      }
+    ],
+    "finalRay": [
+      [
+        "{\"floor\":46,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":176}"
+      ],
+      [
+        "{\"floor\":47,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":180}"
+      ],
+      [
+        "{\"floor\":48,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":182}"
+      ],
+      [
+        "{\"floor\":49,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":186}"
+      ],
+      [
+        "{\"floor\":50,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":220}"
+      ],
+      [
+        "{\"floor\":50,\"phase\":1,\"shotCount\":5,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":162}"
+      ],
+      [
+        "{\"floor\":50,\"phase\":2,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":104}"
+      ],
+      [
+        "{\"floor\":50,\"phase\":3,\"shotCount\":7,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":46}"
+      ]
+    ],
+    "fxFinalFrozen": [
+      {
+        "attr": {
+          "dark": {
+            "events": 5,
+            "primitives": {
+              "beam": 196,
+              "line": 196,
+              "point": 196
+            },
+            "max": 168,
+            "off": 0,
+            "points": 4508
+          },
+          "physical": {
+            "events": 16,
+            "primitives": {
+              "beam": 819,
+              "tri": 819,
+              "point": 820
+            },
+            "max": 300,
+            "off": 0,
+            "points": 42589
+          },
+          "light": {
+            "events": 6,
+            "primitives": {
+              "beam": 715,
+              "point": 324
+            },
+            "max": 325,
+            "off": 0,
+            "points": 8189
+          },
+          "lightning": {
+            "events": 5,
+            "primitives": {
+              "beam": 896,
+              "point": 224
+            },
+            "max": 280,
+            "off": 0,
+            "points": 10080
+          },
+          "ice": {
+            "events": 6,
+            "primitives": {
+              "tri": 960,
+              "line": 480,
+              "point": 480
+            },
+            "max": 400,
+            "off": 0,
+            "points": 44160
+          },
+          "poison": {
+            "events": 3,
+            "primitives": {
+              "point": 504,
+              "beam": 90
+            },
+            "max": 198,
+            "off": 0,
+            "points": 1494
+          },
+          "quantum": {
+            "events": 6,
+            "primitives": {
+              "line": 2800,
+              "tri": 350,
+              "point": 350
+            },
+            "max": 980,
+            "off": 0,
+            "points": 45150
+          },
+          "fire": {
+            "events": 1,
+            "primitives": {
+              "beam": 50,
+              "point": 28
+            },
+            "max": 78,
+            "off": 0,
+            "points": 578
+          }
+        },
+        "rows": [
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "curse",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "charge",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 46,
+            "phase": 0,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "icebind",
+            "attr": "ice",
+            "total": 400,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "shards",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "hammer",
+            "attr": "ice",
+            "total": 112,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "gale",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 47,
+            "phase": 0,
+            "kind": "fork",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "miasma",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "fork",
+            "attr": "light",
+            "total": 273,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "venom",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "miasma",
+            "attr": "poison",
+            "total": 198,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "slither",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "coil",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 48,
+            "phase": 0,
+            "kind": "sun",
+            "attr": "light",
+            "total": 325,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "echo",
+            "attr": "quantum",
+            "total": 560,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "flank",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "echo",
+            "attr": "quantum",
+            "total": 560,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "fang",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 49,
+            "phase": 0,
+            "kind": "leap",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "lance",
+            "attr": "light",
+            "total": 91,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "charge",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 0,
+            "kind": "stomp",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "dive",
+            "attr": "physical",
+            "total": 82,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "feathers",
+            "attr": "quantum",
+            "total": 980,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "gale",
+            "attr": "physical",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "sweep",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 1,
+            "kind": "track",
+            "attr": "lightning",
+            "total": 140,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "breath",
+            "attr": "fire",
+            "total": 78,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "frost",
+            "attr": "ice",
+            "total": 400,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "backhand",
+            "attr": "physical",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "shards",
+            "attr": "ice",
+            "total": 336,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 2,
+            "kind": "slither",
+            "attr": "physical",
+            "total": 300,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "dial",
+            "attr": "lightning",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "eclipse",
+            "attr": "dark",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "tide",
+            "attr": "quantum",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "halo",
+            "attr": "light",
+            "total": 168,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "cage",
+            "attr": "dark",
+            "total": 84,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "supernova",
+            "attr": "quantum",
+            "total": 280,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "bolt",
+            "attr": "lightning",
+            "total": 140,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "spiral",
+            "attr": "quantum",
+            "total": 840,
+            "bad": 0
+          },
+          {
+            "n": 50,
+            "phase": 3,
+            "kind": "eclipse",
+            "attr": "dark",
+            "total": 168,
+            "bad": 0
+          }
+        ]
+      }
+    ],
+    "collisionRetest": [
+      {
+        "n": 46,
+        "radius": 4.3,
+        "min": 0.8209960775092072,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 47,
+        "radius": 4.3,
+        "min": 1.050258033492289,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 48,
+        "radius": 4.3,
+        "min": 1.181119298597493,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 49,
+        "radius": 4.3,
+        "min": 0.0414537271670186,
+        "inside": 0,
+        "total": 400
+      },
+      {
+        "n": 50,
+        "radius": 4.3,
+        "min": 0.9930250254720396,
+        "inside": 0,
+        "total": 400
+      }
+    ],
+    "cc01Regress": [
+      [
+        "guard.js",
+        [
+          [
+            "PASS",
+            "held defense remains ordinary guard, no combo"
+          ],
+          [
+            "PASS",
+            "reflect disabled despite flick"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "early first beat rejects"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "first beat timeout"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "first timed tap accepted"
+          ],
+          [
+            "PASS",
+            "combo invulnerable even against dodge-only nova"
+          ],
+          [
+            "PASS",
+            "combo invulnerable against poison tick"
+          ],
+          [
+            "PASS",
+            "too-fast second beat fails safely"
+          ],
+          [
+            "PASS",
+            "damage restored after failed beat"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "second rhythmic tap accepted"
+          ],
+          [
+            "PASS",
+            "third rhythmic tap accepted"
+          ],
+          [
+            "PASS",
+            "final animation immune"
+          ],
+          [
+            "PASS",
+            "no fourth beat / retrigger in finishing animation"
+          ],
+          [
+            "PASS",
+            "finite invulnerability expires"
+          ],
+          [
+            "PASS",
+            "post-combo normal damage"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "second tap timeout"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "drag instead of tap aborts"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "pointer cancellation exits combo"
+          ],
+          [
+            "PASS",
+            "dodge-only nova not newly guardable"
+          ],
+          [
+            "PASS",
+            "late contact cannot prime just guard"
+          ],
+          [
+            "PASS",
+            "existing HOWLING GEYSER works at melee range"
+          ],
+          [
+            "PASS",
+            "geyser out of range rejection"
+          ],
+          [
+            "PASS",
+            "new press primes on contact"
+          ],
+          [
+            "PASS",
+            "out-of-range combo cannot damage"
+          ],
+          [
+            "key",
+            "climber.quantum-divinity.colossal12.pilot.v1",
+            false,
+            []
+          ],
+          [
+            "PASS",
+            "duplicate source contact remains guarded without re-prime"
+          ],
+          [
+            "PASS",
+            "actual near beat1 damages 5"
+          ],
+          [
+            "PASS",
+            "actual near beat2 damages 7"
+          ],
+          [
+            "PASS",
+            "actual near beat3 damages 10"
+          ],
+          [
+            "PASS",
+            "all three distinct shield FX are emitted"
+          ]
+        ]
+      ],
+      [
+        "abilities.js",
+        [
+          [
+            "PASS",
+            "46 safe and unsafe reachable samples 1142/2122"
+          ],
+          [
+            "PASS",
+            "46 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "46 dodge no damage"
+          ],
+          [
+            "PASS",
+            "46 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "46 status live"
+          ],
+          [
+            "PASS",
+            "46 speed restriction"
+          ],
+          [
+            "PASS",
+            "46 source live"
+          ],
+          [
+            "PASS",
+            "46 part break cancels source"
+          ],
+          [
+            "PASS",
+            "46 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "46 source not recast"
+          ],
+          [
+            "PASS",
+            "46 status reset"
+          ],
+          [
+            "PASS",
+            "47 safe and unsafe reachable samples 89/3175"
+          ],
+          [
+            "PASS",
+            "47 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "47 dodge no damage"
+          ],
+          [
+            "PASS",
+            "47 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "47 status live"
+          ],
+          [
+            "PASS",
+            "47 speed restriction"
+          ],
+          [
+            "PASS",
+            "47 frozen evade blocked"
+          ],
+          [
+            "PASS",
+            "47 source live"
+          ],
+          [
+            "PASS",
+            "47 part break cancels source"
+          ],
+          [
+            "PASS",
+            "47 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "47 source not recast"
+          ],
+          [
+            "PASS",
+            "47 status reset"
+          ],
+          [
+            "PASS",
+            "48 safe and unsafe reachable samples 67/3197"
+          ],
+          [
+            "PASS",
+            "48 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "48 dodge no damage"
+          ],
+          [
+            "PASS",
+            "48 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "48 status live"
+          ],
+          [
+            "PASS",
+            "48 poison damages over time"
+          ],
+          [
+            "PASS",
+            "48 source live"
+          ],
+          [
+            "PASS",
+            "48 part break cancels source"
+          ],
+          [
+            "PASS",
+            "48 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "48 source not recast"
+          ],
+          [
+            "PASS",
+            "48 status reset"
+          ],
+          [
+            "PASS",
+            "49 safe and unsafe reachable samples 65/3199"
+          ],
+          [
+            "PASS",
+            "49 safe zone no damage"
+          ],
+          [
+            "PASS",
+            "49 dodge no damage"
+          ],
+          [
+            "PASS",
+            "49 bad zone does damage"
+          ],
+          [
+            "PASS",
+            "49 source live"
+          ],
+          [
+            "PASS",
+            "49 part break cancels source"
+          ],
+          [
+            "PASS",
+            "49 removed part geometry disappears"
+          ],
+          [
+            "PASS",
+            "49 source not recast"
+          ],
+          [
+            "PASS",
+            "49 status reset"
+          ],
+          [
+            "PASS",
+            "50 form 0"
+          ],
+          [
+            "PASS",
+            "50 real mesh 0 156 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 0"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 0"
+          ],
+          [
+            "PASS",
+            "50 removed 0:HORN"
+          ],
+          [
+            "PASS",
+            "50 removed 0:LEGS"
+          ],
+          [
+            "PASS",
+            "50 removed 0:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 0"
+          ],
+          [
+            "PASS",
+            "50 form 1"
+          ],
+          [
+            "PASS",
+            "50 real mesh 1 154 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 1"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 1"
+          ],
+          [
+            "PASS",
+            "50 removed 1:LEFT"
+          ],
+          [
+            "PASS",
+            "50 removed 1:RIGHT"
+          ],
+          [
+            "PASS",
+            "50 removed 1:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 1"
+          ],
+          [
+            "PASS",
+            "50 form 2"
+          ],
+          [
+            "PASS",
+            "50 real mesh 2 192 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 2"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 2"
+          ],
+          [
+            "PASS",
+            "50 removed 2:FIRE"
+          ],
+          [
+            "PASS",
+            "50 removed 2:ICE"
+          ],
+          [
+            "PASS",
+            "50 removed 2:TAIL"
+          ],
+          [
+            "PASS",
+            "50 opened core form 2"
+          ],
+          [
+            "PASS",
+            "50 form 3"
+          ],
+          [
+            "PASS",
+            "50 real mesh 3 168 nodes"
+          ],
+          [
+            "PASS",
+            "50 finite mesh form 3"
+          ],
+          [
+            "PASS",
+            "50 sealed core form 3"
+          ],
+          [
+            "PASS",
+            "50 removed 3:ORB1"
+          ],
+          [
+            "PASS",
+            "50 removed 3:ORB2"
+          ],
+          [
+            "PASS",
+            "50 removed 3:HALO"
+          ],
+          [
+            "PASS",
+            "50 opened core form 3"
+          ],
+          [
+            "PASS",
+            "50 actual four-form defeat"
+          ],
+          [
+            "PASS",
+            "save key isolated"
+          ]
+        ]
+      ],
+      [
+        "save.js",
+        [
+          [
+            "PASS",
+            "isolated save key"
+          ],
+          [
+            "PASS",
+            "legacy roster remains all fifty definitions"
+          ],
+          [
+            "PASS",
+            "five floors all four classes selectable directly"
+          ],
+          [
+            "PASS",
+            "normal clear persists independently"
+          ],
+          [
+            "PASS",
+            "class saves isolated"
+          ],
+          [
+            "PASS",
+            "existing/compare store unchanged"
+          ],
+          [
+            "PASS",
+            "save read restore"
+          ],
+          [
+            "PASS",
+            "malformed save sanitization"
+          ],
+          [
+            "PASS",
+            "QA clear no write"
+          ],
+          [
+            "roster",
+            false,
+            [
+              "ANUBIS / 夜衡",
+              "SHIVA / 氷輪",
+              "YAMATA / 八岐",
+              "FENRIR / 残響",
+              "ASTRA GENESIS"
+            ],
+            "climber.quantum-divinity.colossal12.pilot.v1"
+          ]
+        ]
+      ],
+      [
+        "marks.js",
+        [
+          [
+            "{\"floor\":46,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":176}"
+          ],
+          [
+            "{\"floor\":47,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":180}"
+          ],
+          [
+            "{\"floor\":48,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":182}"
+          ],
+          [
+            "{\"floor\":49,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":186}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":0,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":220}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":1,\"shotCount\":5,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":162}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":2,\"shotCount\":4,\"marksHit\":[0,3,2,1],\"coreBound\":true,\"bhp\":104}"
+          ],
+          [
+            "{\"floor\":50,\"phase\":3,\"shotCount\":7,\"marksHit\":[0,1,2,3],\"coreBound\":true,\"bhp\":46}"
+          ]
+        ]
+      ],
+      [
+        "render.js",
+        [
+          [
+            "{\"floor\":1,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8836,\"renderMeanMs\":7.95,\"maxCpuFrameMs\":15}"
+          ],
+          [
+            "{\"floor\":5,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":5999,\"renderMeanMs\":6.275,\"maxCpuFrameMs\":9}"
+          ],
+          [
+            "{\"floor\":20,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":7463,\"renderMeanMs\":9.0875,\"maxCpuFrameMs\":15}"
+          ],
+          [
+            "{\"floor\":20,\"form\":1,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8070,\"renderMeanMs\":9,\"maxCpuFrameMs\":15}"
+          ],
+          [
+            "{\"floor\":30,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":7127,\"renderMeanMs\":9.175,\"maxCpuFrameMs\":11}"
+          ],
+          [
+            "{\"floor\":30,\"form\":1,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8839,\"renderMeanMs\":11.3,\"maxCpuFrameMs\":26}"
+          ],
+          [
+            "{\"floor\":30,\"form\":2,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":9235,\"renderMeanMs\":12.6875,\"maxCpuFrameMs\":18}"
+          ],
+          [
+            "{\"floor\":31,\"form\":0,\"meshTrianglesMax\":408,\"peakCpuDrawVertices\":7870,\"renderMeanMs\":11.425,\"maxCpuFrameMs\":19}"
+          ],
+          [
+            "{\"floor\":45,\"form\":0,\"meshTrianglesMax\":536,\"peakCpuDrawVertices\":9515,\"renderMeanMs\":12.05,\"maxCpuFrameMs\":29}"
+          ],
+          [
+            "{\"floor\":45,\"form\":1,\"meshTrianglesMax\":648,\"peakCpuDrawVertices\":9965,\"renderMeanMs\":12.25,\"maxCpuFrameMs\":16}"
+          ],
+          [
+            "{\"floor\":45,\"form\":2,\"meshTrianglesMax\":536,\"peakCpuDrawVertices\":8391,\"renderMeanMs\":11.125,\"maxCpuFrameMs\":15}"
+          ],
+          [
+            "{\"floor\":46,\"form\":0,\"meshTrianglesMax\":3080,\"peakCpuDrawVertices\":10276,\"renderMeanMs\":12.65,\"maxCpuFrameMs\":18}"
+          ],
+          [
+            "{\"floor\":47,\"form\":0,\"meshTrianglesMax\":3062,\"peakCpuDrawVertices\":11479,\"renderMeanMs\":17.775,\"maxCpuFrameMs\":45}"
+          ],
+          [
+            "{\"floor\":48,\"form\":0,\"meshTrianglesMax\":7696,\"peakCpuDrawVertices\":17801,\"renderMeanMs\":19.375,\"maxCpuFrameMs\":35}"
+          ],
+          [
+            "{\"floor\":49,\"form\":0,\"meshTrianglesMax\":3918,\"peakCpuDrawVertices\":13846,\"renderMeanMs\":17.6625,\"maxCpuFrameMs\":37}"
+          ],
+          [
+            "{\"floor\":50,\"form\":0,\"meshTrianglesMax\":5014,\"peakCpuDrawVertices\":12954,\"renderMeanMs\":14.4875,\"maxCpuFrameMs\":30}"
+          ],
+          [
+            "{\"floor\":50,\"form\":1,\"meshTrianglesMax\":4902,\"peakCpuDrawVertices\":13823,\"renderMeanMs\":22.65,\"maxCpuFrameMs\":53}"
+          ],
+          [
+            "{\"floor\":50,\"form\":2,\"meshTrianglesMax\":6178,\"peakCpuDrawVertices\":15598,\"renderMeanMs\":20.6375,\"maxCpuFrameMs\":44}"
+          ],
+          [
+            "{\"floor\":50,\"form\":3,\"meshTrianglesMax\":5446,\"peakCpuDrawVertices\":16012,\"renderMeanMs\":20.925,\"maxCpuFrameMs\":34}"
+          ]
+        ]
+      ],
+      [
+        "soak.js",
+        [
+          [
+            "{\"floor\":48,\"seconds\":90,\"casts\":20,\"maxNodes\":257,\"maxZones\":13,\"maxBuffers\":17745,\"maxFx\":291,\"stable\":true}"
+          ],
+          [
+            "{\"floor\":50,\"seconds\":90,\"casts\":24,\"maxNodes\":159,\"maxZones\":11,\"maxBuffers\":13041,\"maxFx\":128,\"stable\":true}"
+          ],
+          [
+            "{\"floor\":48,\"seconds\":90,\"casts\":20,\"maxNodes\":257,\"maxZones\":13,\"maxBuffers\":18063,\"maxFx\":390,\"stable\":true}"
+          ]
+        ]
+      ]
+    ],
+    "finalPhysicalPilot": [
+      [
+        "{\"style\":\"SHIELD\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":3,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\",\"0:MASK\"],\"time\":31.150000000000308,\"cpuMs\":4896}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":8,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HALO\",\"0:LEFT\",\"0:RIGHT\"],\"time\":31.149999999998286,\"cpuMs\":4183}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":4,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD2\",\"0:HEAD8\",\"0:HEAD7\",\"0:HEAD6\"],\"time\":34.99999999999802,\"cpuMs\":10602}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\"],\"time\":30.09999999999829,\"cpuMs\":8006}"
+      ],
+      [
+        "{\"style\":\"SHIELD\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":14,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:TAIL\",\"1:RIGHT\",\"1:LEFT\",\"2:TAIL\",\"2:ICE\",\"3:HALO\"],\"time\":66.85000000001507,\"cpuMs\":21748}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":4,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:MASK\",\"0:ANKH\"],\"time\":28.45000000000647,\"cpuMs\":4374}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":9,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HALO\",\"0:LEFT\",\"0:RIGHT\"],\"time\":25.650000000005832,\"cpuMs\":3390}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":4,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD5\",\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD7\",\"0:HEAD6\",\"0:HEAD8\",\"0:HEAD2\",\"0:HEAD4\"],\"time\":31.250000000007077,\"cpuMs\":10036}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":6,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:MIRROR\",\"0:FANG\"],\"time\":27.75000000000631,\"cpuMs\":6966}"
+      ],
+      [
+        "{\"style\":\"SLASH\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":16,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:RIGHT\",\"1:TAIL\",\"2:FIRE\",\"2:TAIL\",\"3:HALO\"],\"time\":58.20000000001323,\"cpuMs\":18462}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":3,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\"],\"time\":53.00000000001205,\"cpuMs\":8822}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":1,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:LEFT\",\"0:RIGHT\",\"0:HALO\"],\"time\":55.05000000001252,\"cpuMs\":6672}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":1,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:HEAD3\",\"0:HEAD1\",\"0:HEAD2\",\"0:HEAD7\",\"0:HEAD5\",\"0:HEAD8\"],\"time\":65.99999999998329,\"cpuMs\":19215}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":0,\"marked\":0,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\",\"0:TAIL\"],\"time\":57.64999999994757,\"cpuMs\":13265}"
+      ],
+      [
+        "{\"style\":\"MAGI\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":77,\"bhp\":0,\"heals\":0,\"dodges\":12,\"shotsFired\":0,\"marked\":0,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:LEFT\",\"1:TAIL\",\"2:TAIL\",\"2:FIRE\",\"3:HALO\"],\"time\":114.64999999989573,\"cpuMs\":36749}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":46,\"name\":\"ANUBIS / 夜衡\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":50,\"marked\":4,\"forms\":[0],\"broken\":[\"0:TAIL\",\"0:ANKH\"],\"time\":44.94999999995912,\"cpuMs\":7979}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":47,\"name\":\"SHIVA / 氷輪\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":1,\"shotsFired\":54,\"marked\":3,\"forms\":[0],\"broken\":[\"0:RIGHT\",\"0:HALO\",\"0:LEFT\"],\"time\":48.549999999955844,\"cpuMs\":7197}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":48,\"name\":\"YAMATA / 八岐\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":63,\"marked\":3,\"forms\":[0],\"broken\":[\"0:HEAD2\",\"0:HEAD5\",\"0:HEAD1\",\"0:HEAD8\",\"0:HEAD3\",\"0:HEAD7\"],\"time\":56.64999999994848,\"cpuMs\":16447}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":49,\"name\":\"FENRIR / 残響\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":0,\"shotsFired\":56,\"marked\":4,\"forms\":[0],\"broken\":[\"0:FANG\",\"0:MIRROR\",\"0:TAIL\"],\"time\":50.34999999995421,\"cpuMs\":13493}"
+      ],
+      [
+        "{\"style\":\"SNIPE\",\"n\":50,\"name\":\"ASTRA GENESIS\",\"won\":true,\"hp\":100,\"bhp\":0,\"heals\":0,\"dodges\":7,\"shotsFired\":123,\"marked\":15,\"forms\":[0,1,2,3],\"broken\":[\"0:LEGS\",\"0:TAIL\",\"0:HORN\",\"1:RIGHT\",\"2:TAIL\",\"2:ICE\",\"3:HALO\"],\"time\":118.99999999989177,\"cpuMs\":77169}"
+      ]
+    ],
+    "finalFrozenRender": [
+      [
+        "render.js",
+        [
+          [
+            "{\"floor\":1,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8836,\"renderMeanMs\":8.7,\"maxCpuFrameMs\":16}"
+          ],
+          [
+            "{\"floor\":5,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":5999,\"renderMeanMs\":6.375,\"maxCpuFrameMs\":14}"
+          ],
+          [
+            "{\"floor\":20,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":7463,\"renderMeanMs\":9.0625,\"maxCpuFrameMs\":14}"
+          ],
+          [
+            "{\"floor\":20,\"form\":1,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8070,\"renderMeanMs\":9.2375,\"maxCpuFrameMs\":14}"
+          ],
+          [
+            "{\"floor\":30,\"form\":0,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":7127,\"renderMeanMs\":8.025,\"maxCpuFrameMs\":11}"
+          ],
+          [
+            "{\"floor\":30,\"form\":1,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":8839,\"renderMeanMs\":10.1375,\"maxCpuFrameMs\":13}"
+          ],
+          [
+            "{\"floor\":30,\"form\":2,\"meshTrianglesMax\":0,\"peakCpuDrawVertices\":9235,\"renderMeanMs\":11.3125,\"maxCpuFrameMs\":23}"
+          ],
+          [
+            "{\"floor\":31,\"form\":0,\"meshTrianglesMax\":408,\"peakCpuDrawVertices\":7870,\"renderMeanMs\":10.85,\"maxCpuFrameMs\":15}"
+          ],
+          [
+            "{\"floor\":45,\"form\":0,\"meshTrianglesMax\":536,\"peakCpuDrawVertices\":9515,\"renderMeanMs\":12.175,\"maxCpuFrameMs\":26}"
+          ],
+          [
+            "{\"floor\":45,\"form\":1,\"meshTrianglesMax\":648,\"peakCpuDrawVertices\":9965,\"renderMeanMs\":11.4125,\"maxCpuFrameMs\":16}"
+          ],
+          [
+            "{\"floor\":45,\"form\":2,\"meshTrianglesMax\":536,\"peakCpuDrawVertices\":8391,\"renderMeanMs\":10.2,\"maxCpuFrameMs\":13}"
+          ],
+          [
+            "{\"floor\":46,\"form\":0,\"meshTrianglesMax\":3080,\"peakCpuDrawVertices\":10276,\"renderMeanMs\":12.3375,\"maxCpuFrameMs\":26}"
+          ],
+          [
+            "{\"floor\":47,\"form\":0,\"meshTrianglesMax\":3062,\"peakCpuDrawVertices\":11479,\"renderMeanMs\":18.6875,\"maxCpuFrameMs\":36}"
+          ],
+          [
+            "{\"floor\":48,\"form\":0,\"meshTrianglesMax\":7696,\"peakCpuDrawVertices\":17801,\"renderMeanMs\":18.4625,\"maxCpuFrameMs\":29}"
+          ],
+          [
+            "{\"floor\":49,\"form\":0,\"meshTrianglesMax\":3918,\"peakCpuDrawVertices\":13846,\"renderMeanMs\":17.5,\"maxCpuFrameMs\":32}"
+          ],
+          [
+            "{\"floor\":50,\"form\":0,\"meshTrianglesMax\":5014,\"peakCpuDrawVertices\":12954,\"renderMeanMs\":15.1875,\"maxCpuFrameMs\":28}"
+          ],
+          [
+            "{\"floor\":50,\"form\":1,\"meshTrianglesMax\":4902,\"peakCpuDrawVertices\":13805,\"renderMeanMs\":21.9125,\"maxCpuFrameMs\":48}"
+          ],
+          [
+            "{\"floor\":50,\"form\":2,\"meshTrianglesMax\":6178,\"peakCpuDrawVertices\":15598,\"renderMeanMs\":20.6,\"maxCpuFrameMs\":42}"
+          ],
+          [
+            "{\"floor\":50,\"form\":3,\"meshTrianglesMax\":5446,\"peakCpuDrawVertices\":16012,\"renderMeanMs\":20.4375,\"maxCpuFrameMs\":49}"
+          ]
+        ]
+      ],
+      [
+        "soak.js",
+        [
+          [
+            "{\"floor\":48,\"seconds\":90,\"casts\":20,\"maxNodes\":257,\"maxZones\":13,\"maxBuffers\":17745,\"maxFx\":291,\"stable\":true}"
+          ],
+          [
+            "{\"floor\":50,\"seconds\":90,\"casts\":24,\"maxNodes\":159,\"maxZones\":11,\"maxBuffers\":13041,\"maxFx\":128,\"stable\":true}"
+          ],
+          [
+            "{\"floor\":48,\"seconds\":90,\"casts\":20,\"maxNodes\":257,\"maxZones\":13,\"maxBuffers\":18063,\"maxFx\":390,\"stable\":true}"
+          ]
+        ]
+      ]
+    ]
+  },
+  "dynamicFix": "7b701f08c14293056a7ec5d58f6ae73bb36b79d3",
+  "finalRuntime": "cc01ee9bc3de579244fccc288c276712130437c6",
+  "finalPhysical": "1447909f762f929f819939521ef996db1a601e4a",
+  "finalFrozen": "e1689ef5527931a32b0e15378f3a610c7cc8012b",
+  "finalRuntimeSourceBlobs": {
+    "index.html": "70df952173e4a79107221167493388d2052fba53",
+    "astra/sky.js": "83c68ac6742433afa0362362564695131a18d9e0",
+    "astra/render.js": "552274c4e63756c32acd7371fddbb695499e3bf7",
+    "astra/scene.js": "35e5912dd42520499d30a1b908a3acf11f330693",
+    "astra/interface.js": "b608006e1c6aa42ff2c29a193549557b32bf899f",
+    "astra/tower.js": "377ecc307ec65de58c0c013377584b767e260778",
+    "astra/pulses.js": "eee9760674298d9944af0507555221dc3c592dda",
+    "astra/beasts.js": "c22f8215fb88dc92bb1cd5a2b81abf5d3df7fe3c",
+    "astra/rig.js": "a9ad2e210c5c84c674ea3e180117c0d46f8f608c",
+    "astra/hunt.js": "335ceaec0ea8b39201c8fe1dbd0ea9c3b28a1339",
+    "astra/colossal-fx.js": "8357c0dedf8087df32264967f238ad1969a661c3",
+    "astra/colossus.js": "af5f3b772ea397590954a7d56334c77486f422bf",
+    "astra/quantum.js": "e699a7a7535c0cfccd4bac5f3c6c1256f6e9e2dd",
+    "astra/quantum-rig.js": "0d0475a56ec00b7a70b9840d44ac977a05e13bff",
+    "astra/ascent.js": "c0b6267f19a277b46d982131cafb12cf81838c64"
+  }
+}
