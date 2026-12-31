@@ -1,0 +1,4 @@
+{
+ const out=[];for(let n of [46,47,48,49,50]){labTraining=false;floorNumber=n;selectCombatStyle('MAGI');reset();playing=true;gatePage='battle';camera();let min=Infinity,neg=0,run=0,mx=0,speed=0;let last=bossPos.slice();
+ for(let i=0;i<800;i++){hp=100;keys.clear();if(i<120||i%210<135)keys.add('w');else keys.add('s');if(i%135<90)keys.add(i%270<135?'a':'d');const t=advanceClock(50);dt=.05;prev=t;now+=dt;update();camera();speed=Math.max(speed,Math.hypot(bossPos[0]-last[0],bossPos[2]-last[2])/.05);last=bossPos.slice();const d=colossalFootprint(eye);if(d<0){neg++;run++;mx=Math.max(mx,run);}else run=0;min=Math.min(min,d);}
+ out.push({n,frames:800,min,neg,maxRun:mx,maxRootSpeed:speed});}console.log(JSON.stringify(out));}

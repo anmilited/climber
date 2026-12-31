@@ -1,0 +1,39 @@
+{
+  "checkpoint": "1447909f762f929f819939521ef996db1a601e4a",
+  "classification": "Deterministic game simulation, not native FPS or continuous-time proof.",
+  "stationary": {
+    "n": 2000,
+    "overlaps": 0,
+    "samples_per_floor": 400,
+    "clearance_min": [
+      0.820996,
+      0.93483,
+      1.181119,
+      0.174808,
+      1.169899
+    ]
+  },
+  "moving": {
+    "n": 4000,
+    "overlaps": 0,
+    "samples_per_floor": 800,
+    "clearance_min": [
+      0.827529,
+      0.820126,
+      1.073652,
+      0.13224,
+      0.363496
+    ]
+  },
+  "failures": [
+    {
+      "commit": "0c568f3bb776066f1264af10633fdb8ee0c22e44",
+      "finding": "48F stationary person penetrated by moving coil in independent 168/400 samples."
+    },
+    {
+      "commit": "7b701f08c14293056a7ec5d58f6ae73bb36b79d3",
+      "finding": "Creature yield alone insufficient, 5/400 independent and 9/400 development on 48F. Absolute slither route snapped back after yield."
+    }
+  ],
+  "fix": "Bound root path step before solving clearance for yielding actor, broaden coil buffer. No displacement of player or frozen warning."
+}
