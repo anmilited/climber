@@ -674,6 +674,7 @@ function beastSource(id,kind){
  return (all.find(g=>g.material===4)||all[0]).center;
 }
 function beastMove(){
+ const oldX=bossPos[0],oldZ=bossPos[2];
  const t=labAge,u=t-beast.at,e=beastNext();
  const k=e?clamp((labSpecial.age-e.start)/e.duration,0,1):0;
  const travel=e&&Hunt.motion.has(e.shape);
@@ -714,9 +715,10 @@ function beastMove(){
    bossPos[0]=p[0];bossPos[2]=p[2];
   }
  }
+ beast.walk=Math.min(1,Math.hypot(bossPos[0]-oldX,bossPos[2]-oldZ)/Math.max(.001,dt*3));
  beast.stride=travel?.98:e?.24:.83;
  bossPos[1]=2.04*labCfg.scale+beast.flight*(1.18+.52*Math.sin(t*2.25))*(e?.shape==='dive'?1-k:1)+h+
-   Math.sin(10*t*labCfg.gait)*.075-(slow?.29:0)-k*.13;
+   (labCfg.quantum ? 0 : Math.sin(10*t*labCfg.gait)*.075-(slow?.29:0)-k*.13);
  beast.cache=null;
 }
 function beastTick(path,start,end){
@@ -769,7 +771,8 @@ function beastWard(){
 function qdSmoothHull(g,base,sun,hot,near){
  const out=near||g.translucent?T:O,cc=g.shaded||(g.shaded=new Array(g.v.length)),cx=g.center[0],cy=g.center[1],cz=g.center[2],ex=eye[0],ey=eye[1],ez=eye[2],blend=hot*.57,alpha=near?.19:g.translucent?.3:1;
  function vtx(i){const a=g.v[i];let c=cc[i];if(!c){const n=g.normals[i],f=.24+.68*Math.max(0,n[0]*sun[0]+n[1]*sun[1]+n[2]*sun[2])+.55*g.light;
-  c=cc[i]=[0,1,2].map(j=>{const b=base[j]*f;return b+(white[j]-b)*blend;});}
+  const rim=labCfg.quantum?(1-Math.min(1,Math.abs(n[0]*(ex-cx)+n[1]*(ey-cy)+n[2]*(ez-cz))/(Math.hypot(ex-cx,ey-cy,ez-cz)||1)))**2:0;
+  c=cc[i]=[0,1,2].map(j=>{const b=base[j]*f+rim*[.23,.52,.74][j];return b+(white[j]-b)*blend;});}
   out.push(a[0],a[1],a[2],c[0],c[1],c[2],alpha,1);
  }
  for(const f of g.f){const a=g.v[f[0]],b=g.v[f[1]],c=g.v[f[2]];
