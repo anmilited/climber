@@ -152,6 +152,7 @@ html.gate-scroll #overlay[data-page=tower],#labTower,#labFloors{touch-action:pan
 <script src="astra/beasts.js"></script>
 <script src="astra/rig.js"></script>
 <script src="astra/hunt.js"></script>
+<script src="astra/colossal-fx.js"></script>
 <script src="astra/colossus.js"></script>
 <script src="astra/quantum.js"></script>
 <script src="astra/quantum-rig.js"></script>
@@ -747,12 +748,19 @@ function beastTick(path,start,end){
   if(!beastLive(e)||a.age<e.start)continue;
   if(!e.origin){
    Hunt.init(e,bossPos,beastSource(e.source,e.kind),eye);
+   // Keep the red footprint authoritative. Never re-aim a committed strike at the player.
+   // Wide fields admit retreat without turning the ring floor into an accidental safe balcony.
+   if(labCfg.colossal)e.reach=FIELD.maxRadius*1.55;
    audio(260+labCfg.tier*40,.32,'triangle',640,.03);
   }
   e.u=clamp((a.age-e.start)/e.duration,0,1);
   e.zones=Hunt.volumes(e,e.u,eye);
   if(a.age<e.at)continue;
   e.fired=true;
+  if(labCfg.colossal){
+   const residue=beast.afterglow||(beast.afterglow=[]);while(residue.length>=4)residue.shift();
+   residue.push({e,source:beastSource(e.source,e.kind).slice(),t:labAge-Math.max(0,a.age-e.at)});
+  }
   if(labCfg.quantum){beast.impactTime=labAge;beast.lastSource=e.source;beast.lastKind=e.kind;}
   const at=clamp(end-(a.age-e.at)*1000,start,end);
   const seg=path.find(q=>at>=q.t0&&at<=q.t1)||path.at(-1);
@@ -868,6 +876,7 @@ function beastDraw(){
    }
   }
  }
+ if(labCfg.colossal)colossalPhenomena();
  if(floorNumber===50||beast.fold>0)genesisLight(labAge-beast.at,false);
 }
 function genesisLight(t,clear){
@@ -883,6 +892,12 @@ function genesisLight(t,clear){
   beam(p,q,.055,col(c,.28+.39*k),A);point(q,col(white,.73),8);
  }
  if(k>0)for(let i=0;i<3;i++)spectacleBand(bossPos,V(Math.cos(i),1,Math.sin(i)),r+i*.52,.07,c,.6,36,t*1.5+i,TAU*.78);
+}
+const colossalBrush={line,point,beam:(a,b,w,c)=>beam(a,b,w,c,A),tri:(a,b,c,color)=>tri(A,a,b,c,color)};
+function colossalPhenomena(){
+ for(const e of labSpecial?.events||[]){if(e.zones&&beastLive(e)&&labSpecial.age>=e.start)ColossalFX.draw(e,labSpecial.age-e.at,colossalBrush,beastSource(e.source,e.kind),floorNumber,towerPhase);}
+ for(const r of beast.afterglow||[])ColossalFX.draw(r.e,labAge-r.t,colossalBrush,r.source,floorNumber,towerPhase);
+ if(beast.afterglow?.length)beast.afterglow=beast.afterglow.filter(r=>labAge-r.t<=1.1);
 }
 function beastWarnings(a){
  const first=beastNext();
@@ -903,7 +918,7 @@ function beastWarnings(a){
     const q=V(z.q[0],.13,z.q[2]),side=mul(norm(cross(sub(q,p),V(0,1,0))),z.w);
     const l=add(p,side),r=sub(p,side),u=add(q,side),v=sub(q,side);
     border(l,u);border(r,v);face(T,l,u,v,r,col(c,force*.23));
-    if(e.damageType==='shot'){
+    if(e.damageType==='shot'&&!labCfg.colossal){
      const end=V(q[0],2.05,q[2]);
      const sign=e.kind==='feathers'||e.kind==='shards';
      const dir=norm(sub(end,source));
@@ -918,13 +933,13 @@ function beastWarnings(a){
     const safe=z.hi===Infinity,r=safe?z.lo:z.hi,inner=safe?r+.6:z.lo;
     const slices=z.angle===Math.PI?32:18;
     const pos=(angle,h)=>add(p,V(Math.cos(angle)*h,0,Math.sin(angle)*h));
-    if(e.fired&&['breath','fang'].includes(e.kind)){
+    if(!labCfg.colossal&&e.fired&&['breath','fang'].includes(e.kind)){
      for(let j=-4;j<=4;j++){
       const end=pos(z.dir+z.angle*j/4,r);
       beam(source,add(end,V(0,.7,0)),.29,col(c,force*.84),A);
       point(end,col([1,.8,.38],force),18);
      }
-    }else if(e.fired&&e.damageType==='shot')beam(source,add(p,V(0,2,0)),.18,col(c,force),A);
+    }else if(!labCfg.colossal&&e.fired&&e.damageType==='shot')beam(source,add(p,V(0,2,0)),.18,col(c,force),A);
     for(let j=0;j<slices;j++){
      const alpha=z.dir-z.angle+j*2*z.angle/slices,beta=alpha+2*z.angle/slices;
      const x=pos(alpha,r),y=pos(beta,r),w=pos(alpha,inner),v=pos(beta,inner);
@@ -932,7 +947,7 @@ function beastWarnings(a){
      if(inner&&!safe)border(w,v);
      if(z.angle<Math.PI){if(!j)border(w,x);if(j===slices-1)border(y,v);}
      face(T,x,y,v,w,col(c,.21*force));
-     if(e.fired){
+     if(e.fired&&!labCfg.colossal){
       const lift=V(0,2.7*force,0);
       face(T,x,y,add(y,lift),add(x,lift),col(c,.32*force));
      }

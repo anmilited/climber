@@ -69,7 +69,7 @@ const Hunt=(()=>{
     const offset=(p,d,r)=>[p[0]+r*cos(d),.1,p[2]+r*sin(d)];
     const ring=(p,lo,hi,dir=0,angle=PI)=>v.push({p,lo,hi,dir,angle});
     const line=(p,q,w)=>v.push({p,q,w});
-    const ray=(d,w,back=0,length=36)=>line(offset(from,d,-back),offset(from,d,length),w);
+    const ray=(d,w,back=0,length=e.reach||36)=>line(offset(from,d,-back),offset(from,d,length),w);
     const spin=sign*Math.min(1,u/.6)*PI;
     switch(shape){
       case 'run':case 'snake':
@@ -87,7 +87,7 @@ const Hunt=(()=>{
       case 'dial':case 'cross':case 'star':case 'spiral':case 'split':{
         const n=shape==='star'?5:shape==='spiral'?3:2;
         const angle=shape==='split'?sign*.4:shape==='dial'||shape==='spiral'?spin:0;
-        for(let j=0;j<n;j++)ray(a+angle+j*PI/n,n===2?1.08:.68,33);break;
+        for(let j=0;j<n;j++)ray(a+angle+j*PI/n,n===2?1.08:.68,e.reach||33);break;
       }
       case 'disk':ring(root,0,kind==='supernova'?10.6:kind==='roar'?7.6:5.45);break;
       case 'band':ring(root,kind==='backhand'?2.5:4.4,kind==='backhand'?7.2:10.3);break;
