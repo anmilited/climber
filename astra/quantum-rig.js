@@ -47,7 +47,13 @@ function build(cfg,parts,pos,yaw,t,pose={}){
  const {wind=0,roar=0,whip=0,look=0,hit=0,fold=0,flight=0}=pose
  const C='CORE',G='glow',A='armor',B='body',J='gem',sides=[-1,1]
  const ease=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x))
- const pull=ease(wind/.68),strike=ease((wind-.68)/.32),breath=sin(t*1.45),w=pull-strike
+ // Hold the loaded pose, snap through, then dissipate momentum after the damage frame.
+ const age=t-(pose.impactTime??-100),settle=1-ease((age-.035)/.39)
+ const recoil=sin(PI*ease(age/.46)),carry=sin(PI*ease(age/.28))
+ const pull=Math.max(ease(wind/.56),settle),strike=Math.max(ease((wind-.76)/.24),settle)
+ const breath=sin(t*1.45),w=pull-strike,stepX=pose.stepX||0,stepZ=pose.stepZ||0
+ const pace=pose.pace||0,weight=Math.hypot(stepX,stepZ),shift=.1*weight*sin(pace)
+ const sweep=['sweep','backhand'].includes(pose.attack)||age<.45&&['sweep','backhand'].includes(pose.lastKind)
  const r=joint(U,pos,0,yaw),q={...r,x:mul(r.x,s),y:mul(r.y,s),z:mul(r.z,s)}
  function mesh(b,id,shape,p,sc,rot=[],kind='body',light=0){
    let tr=joint(b,p,...rot);if(!alive(id))return tr;
@@ -106,22 +112,23 @@ function build(cfg,parts,pos,yaw,t,pose={}){
  function plume(b,id,p,n,span,d,fan){
   let a=p
   for(let i=1;i<=n;i++){
-   let u=i/n,z=[p[0]+(fan+sin(1.44*t-3*u)*.82+whip)*u,p[1]-.64*sin(u*PI)+u*.66+.17*sin(t*2-u*4)*u,p[2]-span*u],k=d*(1-.79*u)
+   let u=i/n,z=[p[0]+(fan+sin(1.44*t-3*u)*.82+(sweep?(-1.65*w+2.3*strike+sin(age*10-u*3)*carry):.43*w-.74*strike)+.32*look)*u,p[1]-.64*sin(u*PI)+u*.66+.17*sin(t*2-u*4)*u,p[2]-span*u],k=d*(1-.79*u)
    line(b,id,add(a,mul(sub(a,z),.13)),add(z,mul(sub(z,a),.13)),k,B,k,'stem')
    fin(b,id,a,add(z,[.03,k*1.83,-.23]),k*.81,i%3?A:J)
    a=z
   }
   for(let e of sides)spike(b,id,a,add(a,[.18*e,.33+e*.15,-.73]),.13,A)
  }
- const lift=.082*breath+.13*w-.19*strike
- const chest=joint(q,[0,lift,0],0,0,hit*.08)
+ const lift=.065*breath-.19*w-.13*strike-.18*recoil+.07*weight*sin(2*pace)
+ const chest=joint(q,[shift,lift,.19*strike],.09*strike-.08*w,sweep?.34*w-.47*strike:0,hit*.08-shift)
  function paws(b,id,dragon){
-  const phase=t*(pose.drive?8:3.5),move=pose.drive?1:pose.walk||0
+  const phase=pace,move=weight,tuck=Math.max(flight,pose.airborne||0)
   for(let e of sides)for(let front of sides){
    let tag=front>0?id:C,l=e* (dragon?.71:.51),z=front*(dragon?1.1:1.18)
    let a=[l,.18+lift,z],cycle=phase+(front*e>0?PI:0)
-   let foot=[l*1.35,-1.86+.24*move*Math.max(0,sin(cycle))+.51*flight,z+front*.34+move*.43*cos(cycle)+e*.18]
-   let knee=[l*1.29,-.79+.62*lift,z-front*.43+.17*move*cos(cycle)]
+   let swing=-.49*cos(cycle),raise=.39*move*Math.max(0,sin(cycle))**2
+   let foot=[l*(1.35+.14*w)+stepX*swing,-1.86+raise+.61*tuck,z+front*(.34+.19*w)+stepZ*swing+e*.18-.32*tuck+.28*strike*front]
+   let knee=[l*1.29,-.79+.62*lift+.57*raise+.42*tuck,z-front*(.43+.22*w)+stepZ*swing*.52]
    let heel=[foot[0],foot[1]+.35,foot[2]-.24]
    line(b,tag,a,knee,.32,B,.39,'pod')
    fin(b,tag,knee,add(a,[l*.42,.42,-.43]),.34,A,.25)
@@ -133,7 +140,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
   }
  }
  if(type==='anubis'||type==='shiva'){
-  const ice=type==='shiva',b=joint(q,[0,(ice?.17:.05)*breath+.08*w,0],strike*.12,-.18*w,hit*.08)
+  const ice=type==='shiva',b=joint(q,[0,(ice?.17:.05)*breath-.14*w-.09*recoil,.21*strike],strike*.18-.08*w,-.38*w+.28*strike,hit*.08)
   oval(b,C,[0,.3,0],[ice?.49:.62,.72,.41])
   line(b,C,[0,-.62,0],[0,.66,0],.345,A,.29,'pod')
   ribs(b,C,.67,.48,ice?.71:.94);gem(b,C,[0,.48,.54],.126)
@@ -142,7 +149,8 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    let h=skull(b,'MASK',[0,1.52,.18],.85,.03+.29*strike,'jackal')
    for(let e of sides){
     for(let i=0;i<4;i++)fin(h,'MASK',[e*.33,.26,-.21],[e*(.56+i*.13),-.96+i*.17,-.04-i*.23],.133,i%2?A:J)
-    let knee=[e*.48,-1.12,.16],foot=[e*.55,-1.89,e*.25]
+    const c=pace+(e<0?PI:0),raise=.34*weight*Math.max(0,sin(c))**2
+    let knee=[e*.48,-1.12+raise*.63,.16+.24*w],foot=[e*.55-.44*cos(c)*stepX,-1.89+raise,e*.25-.44*cos(c)*stepZ]
     line(q,C,[e*.25,-.26,0],knee,.218,B,.26)
     line(q,C,knee,foot,.154,A,.16,'stem')
     fin(q,C,knee,add(foot,[0,-.1,.12]),.169,J)
@@ -171,6 +179,11 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    const id=ice?(e<0?'LEFT':'RIGHT'):e<0?'ANKH':C
    let a=[e*.65,.77-i*.26,-.24*i],el=[e*(ice?1.22:1),ice?.31-i*.59:.04,-.3*i]
    let hand=ice?[e*(1.68+i*.34-.45*w),1.07-i*1.58+.25*sin(t*1.7+i*1.9+e)+.46*w,.38+.64*strike]:[e*(1.32-.25*strike),e<0?.24+.49*w:-.4+.68*pull,.52+.59*strike]
+   if(ice){
+    const cast=Math.max(ease((wind-.63-i*.13)/.23),settle)
+    hand[0]+=e*(.38*cast-.29*w);hand[1]+=(i?1:-1)*(.63*cast-.36*w);hand[2]+=.63*cast
+    el[2]+=.65*cast-.26*w
+   }else if(e<0){el[2]+=.57*strike;hand[1]+=.43*w-.29*strike}
    line(b,id,a,el,.136,B);fin(b,id,el,add(a,[e*.55,.38,-.22]),.23,A)
    line(b,id,el,hand,.14,A);fin(b,id,hand,add(el,[e*.25,.09,-.34]),.166,J)
    for(let j=-1;j<=1;j++)spike(b,id,add(hand,[.06*j,0,0]),add(hand,[.12*j,ice&&!i?.26:-.23,.14]),.045,A)
@@ -190,11 +203,11 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    line(q,C,arc(i*T/12-.058),arc((i+1)*T/12+.058),.42,j?A:B,.4,'stem')
   }
   for(let i=0;i<8;i++){
-   const id='HEAD'+(i+1),a=(i-3.5)*.51,e=Math.sign(a),focus=pose.source===id
+   const id='HEAD'+(i+1),a=(i-3.5)*.51,e=Math.sign(a),focus=(age<.35?pose.lastSource:pose.source)===id
    if(!alive(id))continue
    let last=[.64*sin(a),-.39,-.65],bend=.19*sin(1.6*t+i*2.1),height=1.26+.79*(i%2)-.19*Math.abs(a)
    for(let j=1;j<=7;j++){
-    const u=j/7,m=u*u*(3-2*u),next=[sin(a)*2.65*m+e*(.55+.36*sin(t+i))*sin(u*PI)+bend*u,height*u-.35+.45*sin(u*PI)+.19*sin(t*1.9+i)*u+(focus?.43*w-.46*strike:0)*u,.97*cos(a)*u-.45*cos(PI*u)+.75*cos(i*PI)*u-.54*sin(u*PI)+(focus?1.21*strike-.39*w:0)*m]
+    const u=j/7,m=u*u*(3-2*u),next=[sin(a)*2.65*m+e*(.55+.36*sin(t+i))*sin(u*PI)+bend*u+.16*sin(t*2.2-u*4+i)*u,height*u-.35+.45*sin(u*PI)+.19*sin(t*1.9+i)*u+(focus?.43*w-.46*strike:0)*u,.97*cos(a)*u-.45*cos(PI*u)+.75*cos(i*PI)*u-.54*sin(u*PI)+(focus?1.86*strike-.78*w:0)*m]
     let v=sub(next,last),d=.317-.16*u
     line(q,id,sub(last,mul(v,.18)),add(next,mul(v,.18)),d,B,d,'stem')
     if(j%2)spike(q,id,last,add(next,[e*.19,.42,-.43]),d*.55,A)
@@ -203,12 +216,12 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    skull(q,id,last,.59,focus?.14+.58*pull:.105+.062*sin(t+i),'wyrm',focus?pull:0)
   }
  }else if(type==='fenrir'){
-  const b=joint(q,[0,lift-.32*w,.27*strike],.21*w,0,.06*hit)
+  const b=joint(q,[shift,lift-.26*w,.44*strike-.29*w],.18*w-.11*strike,.18*look,.06*hit-shift)
   oval(b,C,[0,0,-.16],[.61,.59,1.63])
   oval(b,C,[0,.13,.88],[.72,.8,.82])
   paws(q,C,false)
   line(b,C,[0,.14,.77],[0,.56,1.69],.51,B,.48)
-  skull(b,'FANG',[0,.49+.17*sin(t)-.34*w,1.67+.24*strike],1.06,.13+.51*pull,'wolf')
+  skull(b,'FANG',[0,.49+.17*sin(t)-.34*w,1.67+.5*strike-.18*w],1.06,.1+.55*w+.28*strike,'wolf')
   for(let e of sides){
    for(let j=0;j<9;j++){
     let a=[e*(.28+.14*sin(j)),.47-.081*j,1.67-.16*j]
@@ -242,8 +255,8 @@ function build(cfg,parts,pos,yaw,t,pose={}){
   plume(b,role('TAIL'),[0,.12,-1.32],13,3.42,.36,1.62)
   for(let e of sides){
    const id=phase===1?(e<0?'LEFT':'RIGHT'):C
-   let W=joint(b,[e*.44,.53,-.52],0,0,e*(.09*sin(1.47*t)+.18*w-.11*strike+.37*flight*sin(2.48*t)))
-   let wrist=[e*1.98,2.19,.37],el=[e*1.23,.99,-.7],tip=[e*4.76,2.72,-.98]
+   let W=joint(b,[e*.44,.53,-.52],0,0,e*(.09*sin(1.47*t)+.32*w-.37*strike+.16*recoil+.47*flight*sin(2.48*t)))
+   let wrist=[e*1.98,2.19+.24*w,.37+.42*strike],el=[e*1.23,.99,-.7],tip=[e*4.76,2.72+.38*sin(t*1.47-.62)-.62*carry,-.98-.86*w]
    line(W,id,[0,0,0],el,.18,A);line(W,id,el,wrist,.126,A)
    spike(W,id,wrist,[e*2.12,2.65,.63],.099)
    let ends=[tip,[e*4.29,1.4,-1.79],[e*3.6,.39,-2.37],[e*2.58,-.18,-2.28],[e*1.17,-.32,-1.82],el]

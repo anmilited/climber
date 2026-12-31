@@ -138,7 +138,7 @@ html.gate-scroll #overlay[data-page=tower],#labTower,#labFloors{touch-action:pan
     <button id="enter" type="button" class="launch">ENTER</button>
   </div>
   <footer class="entryFoot">
-    <div class="floorLabel">PILOT &nbsp; 46–50F <b></b> QUANTUM DIVINITY</div>
+    <div class="floorLabel">MOTION 03 &nbsp; 46–50F <b></b> QUANTUM DIVINITY</div>
   </footer>
 </section>
 <section id="gatePage" aria-labelledby="gateTitle" hidden><header class="gateHeader"><div><div class="gateEyebrow">ASTRA &nbsp; / &nbsp; CLASS GATE</div><h1 id="gateTitle" class="gateTitle">CLASS BRIEFING</h1><p class="gateGuide">戦闘スタイルを選択し、出撃を準備してください。</p></div><button id="gateBack" type="button">BACK</button></header><div class="gateDetail"><div class="gateWeapon"><svg id="weaponImage" viewBox="0 0 180 160" aria-hidden="true"></svg></div><div class="gateActions"><div class="gateClassHead"><div id="briefClass">SNIPE</div><div id="briefRole">PRECISION / RANGED</div></div><div id="briefAction0" class="briefAction"></div><div id="briefAction1" class="briefAction"></div><div id="briefAction2" class="briefAction"></div><div id="briefAction3" class="briefAction" hidden></div></div></div><div class="gateCards" id="styleSelect" role="group" aria-label="職業選択"><button class="gateCard" id="selectSnipe" type="button" aria-pressed="true" data-locked="false" style="--card-light:#8deaff"><span class="cardIndex">01 / RANGED</span><span class="cardName">SNIPE</span><span class="cardStatus" id="statusSnipe">AVAILABLE</span></button><button class="gateCard" id="selectMagi" type="button" aria-pressed="false" data-locked="false" style="--card-light:#c1a4ff"><span class="cardIndex">02 / CASTER</span><span class="cardName">MAGI</span><span class="cardStatus" id="statusMagi">AVAILABLE</span></button><button class="gateCard" id="selectSlash" type="button" aria-pressed="false" data-locked="false" style="--card-light:#ff6b89"><span class="cardIndex">03 / MELEE</span><span class="cardName">SLASH</span><span class="cardStatus" id="statusSlash">AVAILABLE</span></button><button class="gateCard" id="selectShield" type="button" aria-pressed="false" data-locked="false" style="--card-light:#83e5d0"><span class="cardIndex">04 / DEFENSE</span><span class="cardName">SHIELD</span><span class="cardStatus" id="statusShield">AVAILABLE</span></button></div><div class="labNav"><button id="labPrev" aria-label="前の職業">‹</button><span id="labClassIndex">01 / 04</span><span>SWIPE / CLASS</span><button id="labNext" aria-label="次の職業">›</button></div><div class="gateDescription"><div class="gateEyebrow">OPERATION / FIELD NOTES</div><p id="briefDescription" aria-live="polite"></p><p id="briefControls"></p></div><footer class="gateFooter"><div id="gateStatus" role="status">READY FOR DEPLOYMENT</div><button id="labTrain" type="button">かかし / 練習</button><button id="start" type="button">START</button></footer></section>
@@ -697,7 +697,7 @@ function beastMove(){
  let h=0;
  beast.drive=!!travel&&k>.44;
  if(travel&&e.origin){
-  const f=smoothUnit((k-.39)/.61),p=Hunt.route(e,f);
+  const f=labCfg.quantum?smoothUnit((k-.57)/.43):smoothUnit((k-.39)/.61),p=Hunt.route(e,f);
   if(['jump','dive','pounce'].includes(e.shape))h=Math.sin(f*3.14159)*(e.shape==='dive'?3.5:2.25);
   // The swing stops short of the viewpoint, leaving room to read the follow-up.
   const limit=Math.min(1,8.6/Math.max(.01,Math.hypot(p[0],p[2])));
@@ -716,6 +716,15 @@ function beastMove(){
   }
  }
  beast.walk=Math.min(1,Math.hypot(bossPos[0]-oldX,bossPos[2]-oldZ)/Math.max(.001,dt*3));
+ if(labCfg.quantum){
+  // Integrate footfall from travel, including lateral steps while turning.
+  const dx=bossPos[0]-oldX,dz=bossPos[2]-oldZ,d=Math.hypot(dx,dz);
+  const alpha=1-Math.exp(-dt*13),gain=beast.walk/Math.max(.001,d);
+  beast.stepX=(beast.stepX||0)*(1-alpha)+alpha*(dx*Math.cos(yaw)-dz*Math.sin(yaw))*gain;
+  beast.stepZ=(beast.stepZ||0)*(1-alpha)+alpha*(dx*Math.sin(yaw)+dz*Math.cos(yaw))*gain;
+  beast.pace=(beast.pace||0)+Math.min(d,dt*7)*3.35/labCfg.scale;
+  beast.airborne=Math.min(1,h/1.6);
+ }
  beast.stride=travel?.98:e?.24:.83;
  bossPos[1]=2.04*labCfg.scale+beast.flight*(1.18+.52*Math.sin(t*2.25))*(e?.shape==='dive'?1-k:1)+h+
    (labCfg.quantum ? 0 : Math.sin(10*t*labCfg.gait)*.075-(slow?.29:0)-k*.13);
@@ -743,6 +752,7 @@ function beastTick(path,start,end){
   e.zones=Hunt.volumes(e,e.u,eye);
   if(a.age<e.at)continue;
   e.fired=true;
+  if(labCfg.quantum){beast.impactTime=labAge;beast.lastSource=e.source;beast.lastKind=e.kind;}
   const at=clamp(end-(a.age-e.at)*1000,start,end);
   const seg=path.find(q=>at>=q.t0&&at<=q.t1)||path.at(-1);
   const p=mix(seg.a,seg.b,clamp((at-seg.t0)/Math.max(.001,seg.t1-seg.t0),0,1));
@@ -1320,8 +1330,18 @@ function camera(){
  sy=1/Math.tan((aspect<.85?68:58)*Math.PI/360);
  if(labCfg.beast&&(playing||won||gatePage==='countdown'))sy=Math.min(sy,aspect*(labCfg.wings||labCfg.heads>2?1.35:1.52));
  if(labCfg.pattern&&(playing||won||gatePage==='countdown'))sy=Math.min(sy,aspect*1.84);
+ // Portrait encounter framing. Keep the same projection for drawing, aiming and picking.
+ const focus=labCfg.quantum&&(playing||won||gatePage==='countdown');
+ if(focus){
+  const range=Math.hypot(bossPos[0]-Math.sin(theta)*radius,bossPos[2]-Math.cos(theta)*radius);
+  // Leave room for the crown and outer heads at a wide frontal presentation.
+  const wide=labCfg.beast==='astraGenesis'||labCfg.beast==='orochi';
+  const front=wide?Math.abs(Math.cos(yaw-Math.atan2(Math.sin(theta)*radius-bossPos[0],Math.cos(theta)*radius-bossPos[2]))):0;
+  const zoom=clamp(range/3.9,.85,2.05)*(1-.21*front*front*smoothUnit((range-3)/4));
+  sy*=1+(zoom-1)*(.36+.64*smoothUnit((1.28-aspect)/.65));
+ }
  sx=sy/aspect;
- eye=V(Math.sin(theta)*radius,2.05,Math.cos(theta)*radius);const dx=bossPos[0]-eye[0],dz=bossPos[2]-eye[2];fwd=norm(V(Math.hypot(dx,dz)>1e-5?dx:-Math.sin(theta),.05,Math.hypot(dx,dz)>1e-5?dz:-Math.cos(theta)));right=norm(cross(fwd,V(0,1,0)));up=cross(right,fwd)}function ray(x,y){return norm(add(fwd,add(mul(right,(x*2-1)/sx),mul(up,(1-y*2)/sy))))}function aimStart(){return add(eye,add(mul(fwd,.78),add(mul(right,.18),mul(up,-.38))))}function intersect(dir){if(labCustom())return labIntersect(dir);let o=rot(sub(eye,bossPos),-yaw),d=rot(dir,-yaw),mn=-Infinity,mx=Infinity;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-7){if(Math.abs(o[i])>1.3)return null;continue;}let a=(-1.3-o[i])/d[i],b=(1.3-o[i])/d[i];mn=Math.max(mn,Math.min(a,b));mx=Math.min(mx,Math.max(a,b));}if(mx<Math.max(0,mn))return null;let t=mn>0?mn:mx;return {p:add(eye,mul(dir,t)),local:add(o,mul(d,t)),t};}function target(){let d=ray(...aim),h=intersect(d),selected=null;if(h&&stun<=0&&(!labCustom()||h.id==='CORE')&&!labCoreLocked()){for(const m of marks){if(m.hit)continue;let n=labCustom()?labNormal(m.n):rot(m.n,yaw),p=world(m.p);if(dot(n,sub(eye,p))<=0)continue;if(len(sub(h.local,m.p))<.25){selected=m;break;}}}return {p:h?h.p:add(eye,mul(d,radius+3)),hit:h,selected};}
+ eye=V(Math.sin(theta)*radius,2.05,Math.cos(theta)*radius);const dx=bossPos[0]-eye[0],dz=bossPos[2]-eye[2];fwd=norm(V(Math.hypot(dx,dz)>1e-5?dx:-Math.sin(theta),focus?bossPos[1]-2.05+.12:.05,Math.hypot(dx,dz)>1e-5?dz:-Math.cos(theta)));right=norm(cross(fwd,V(0,1,0)));up=cross(right,fwd)}function ray(x,y){return norm(add(fwd,add(mul(right,(x*2-1)/sx),mul(up,(1-y*2)/sy))))}function aimStart(){return add(eye,add(mul(fwd,.78),add(mul(right,.18),mul(up,-.38))))}function intersect(dir){if(labCustom())return labIntersect(dir);let o=rot(sub(eye,bossPos),-yaw),d=rot(dir,-yaw),mn=-Infinity,mx=Infinity;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-7){if(Math.abs(o[i])>1.3)return null;continue;}let a=(-1.3-o[i])/d[i],b=(1.3-o[i])/d[i];mn=Math.max(mn,Math.min(a,b));mx=Math.min(mx,Math.max(a,b));}if(mx<Math.max(0,mn))return null;let t=mn>0?mn:mx;return {p:add(eye,mul(dir,t)),local:add(o,mul(d,t)),t};}function target(){let d=ray(...aim),h=intersect(d),selected=null;if(h&&stun<=0&&(!labCustom()||h.id==='CORE')&&!labCoreLocked()){for(const m of marks){if(m.hit)continue;let n=labCustom()?labNormal(m.n):rot(m.n,yaw),p=world(m.p);if(dot(n,sub(eye,p))<=0)continue;if(len(sub(h.local,m.p))<.25){selected=m;break;}}}return {p:h?h.p:add(eye,mul(d,radius+3)),hit:h,selected};}
 function release(){if(!charging)return;qaStopGroup('charge');let power=charge;charging=false;charge=0;clearAimTrail();if(!playing||power<.97){if(!qaPlay('snipe.abort'))audio(180,.07,'sine',100,.015);return;}camera();let t=target();const bound=stun>0,full=power>=1,style=snipeStyle(power,bound),life=bound?HELIX.boundShotLife:QPS.shotLife;
 shots.push({a:aimStart(),b:t.p,life,max:life,style});responseEvent(bound?'burstShot':'shot',aimStart(),t.p);if(t.hit){const impact=labImpact(t.hit.id||'CORE',stun>0?12:3);if(!impact.actual)return;showDamageNumber(impact.actual,bound?'bound':t.selected?'weak':'normal',t.p);heal=clamp(heal+22,0,100);const local=t.hit.local,faceAxis=local.reduce((best,v,i)=>Math.abs(v)>Math.abs(local[best])?i:best,0),normal=V();
 normal[faceAxis]=Math.sign(local[faceAxis]);
