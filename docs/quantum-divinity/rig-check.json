@@ -1,0 +1,86 @@
+{
+  "report": [
+    {
+      "beast": "anubis",
+      "phase": 0,
+      "faces": 15432,
+      "removed": 3,
+      "poses": 6,
+      "peakNodes": 75,
+      "peakFaces": 2572,
+      "maxExtent": 3.02
+    },
+    {
+      "beast": "shiva",
+      "phase": 0,
+      "faces": 18084,
+      "removed": 3,
+      "poses": 6,
+      "peakNodes": 89,
+      "peakFaces": 3014,
+      "maxExtent": 3.22
+    },
+    {
+      "beast": "orochi",
+      "phase": 0,
+      "faces": 43476,
+      "removed": 8,
+      "poses": 6,
+      "peakNodes": 227,
+      "peakFaces": 7246,
+      "maxExtent": 4.73
+    },
+    {
+      "beast": "fenrir",
+      "phase": 0,
+      "faces": 17280,
+      "removed": 3,
+      "poses": 6,
+      "peakNodes": 93,
+      "peakFaces": 2880,
+      "maxExtent": 5.11
+    },
+    {
+      "beast": "astraGenesis",
+      "phase": 0,
+      "faces": 17016,
+      "removed": 3,
+      "poses": 6,
+      "peakNodes": 87,
+      "peakFaces": 2836,
+      "maxExtent": 5.47
+    },
+    {
+      "beast": "astraGenesis",
+      "phase": 1,
+      "faces": 19656,
+      "removed": 3,
+      "poses": 6,
+      "peakNodes": 103,
+      "peakFaces": 3276,
+      "maxExtent": 6.1
+    },
+    {
+      "beast": "astraGenesis",
+      "phase": 2,
+      "faces": 25848,
+      "removed": 3,
+      "poses": 6,
+      "peakNodes": 135,
+      "peakFaces": 4308,
+      "maxExtent": 6.1
+    },
+    {
+      "beast": "astraGenesis",
+      "phase": 3,
+      "faces": 14328,
+      "removed": 3,
+      "poses": 6,
+      "peakNodes": 72,
+      "peakFaces": 2388,
+      "maxExtent": 6.18
+    }
+  ],
+  "total": 171120,
+  "breaks": 29
+}

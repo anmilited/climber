@@ -5,6 +5,19 @@ const QuantumRig=(()=>{
 const {sin,cos,PI,sqrt}=Math,T=2*PI,U={p:[0,0,0],x:[1,0,0],y:[0,1,0],z:[0,0,1]};
 const add=(a,b)=>a.map((n,i)=>n+b[i]),sub=(a,b)=>a.map((n,i)=>n-b[i]),mul=(a,k)=>a.map(n=>n*k),dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>mul(a,1/(Math.hypot(...a)||1));
 const at=(q,a)=>add(q.p,add(mul(q.x,a[0]),add(mul(q.y,a[1]),mul(q.z,a[2]))));
+// Preserve the artist's authored cells exactly; compute a posed vertex in one allocation.
+function posed(m,q,sc){
+ const A=q.x,B=q.y,C=q.z,P=q.p,n=m.v.length,v=new Array(n),normals=new Array(n);
+ const sx=sc[0],sy=sc[1],sz=sc[2];
+ for(let i=0;i<n;i++){
+  const a=m.v[i],x=a[0]*sx,y=a[1]*sy,z=a[2]*sz;
+  v[i]=[P[0]+(A[0]*x+(B[0]*y+C[0]*z)),P[1]+(A[1]*x+(B[1]*y+C[1]*z)),P[2]+(A[2]*x+(B[2]*y+C[2]*z))];
+  const b=m.normals[i],u=b[0]/sx,w=b[1]/sy,t=b[2]/sz;
+  const nx=A[0]*u+(B[0]*w+C[0]*t),ny=A[1]*u+(B[1]*w+C[1]*t),nz=A[2]*u+(B[2]*w+C[2]*t),inv=1/(Math.hypot(nx,ny,nz)||1);
+  normals[i]=[nx*inv,ny*inv,nz*inv];
+ }
+ return {v,normals};
+}
 function joint(q,p=[0,0,0],rx=0,ry=0,rz=0){let {x,y,z}=q;const r=(a,b,t)=>add(mul(a,cos(t)),mul(b,sin(t)));
 if(ry)[x,z]=[r(x,z,-ry),r(z,x,ry)];if(rx)[y,z]=[r(y,z,rx),r(z,y,-rx)];if(rz)[x,y]=[r(x,y,rz),r(y,x,-rz)];return {p:at(q,p),x,y,z}}
 function lathe(rows,n=10){const v=[],f=[],normals=[];for(let i=0;i<rows.length;i++){const [y,r]=rows[i],a=rows[Math.max(0,i-1)],b=rows[Math.min(rows.length-1,i+1)],sl=(b[1]-a[1])/(b[0]-a[0]||1);for(let j=0;j<n;j++){const x=cos(j*T/n),z=sin(j*T/n);v.push([x*r,y,z*r]);normals.push(norm([x,-sl,z]));}}for(let i=0;i<rows.length-1;i++)for(let j=0;j<n;j++){const k=i*n+j,l=i*n+(j+1)%n;f.push([k,l,l+n,k+n])}f.push(Array.from({length:n},(_,j)=>j).reverse(),Array.from({length:n},(_,j)=>(rows.length-1)*n+j));return {v,f,normals}}
@@ -31,7 +44,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    let tr=joint(b,p,...rot);if(!alive(id))return tr;
    if(fold){const f=fold*.9;tr=joint({...tr,p:add(mul(tr.p,1-f),mul(pos,f))},[0,0,0],f*PI,f*T)}
    const m=shapes[shape],color=P[kind]||P.body;
-   out.push({id,center:tr.p,v:m.v.map(v=>at(tr,v.map((n,j)=>n*sc[j]))),f:m.f,material:kind==='glow'?4:kind==='gem'?2:kind==='armor'?1:0,light,tint:color,base:color,smooth:true,normals:m.normals.map(n=>norm(add(mul(tr.x,n[0]/sc[0]),add(mul(tr.y,n[1]/sc[1]),mul(tr.z,n[2]/sc[2]))))),shape});
+   out.push({id,center:tr.p,...posed(m,tr,sc),f:m.f,material:kind==='glow'?4:kind==='gem'?2:kind==='armor'?1:0,light,tint:color,base:color,smooth:true,shape});
    return tr;
  }
  function bone(b,id,a,z,w,d,kind='body',shape='pod'){
@@ -53,10 +66,10 @@ function build(cfg,parts,pos,yaw,t,pose={}){
  }}
  function wolfHead(b,id,p,f=1,dragon=false){const h=joint(b,p,-.06+wind*.22,-.1*look,.03*sin(2*t)),n=dragon?.87:1;
     mesh(h,id,'orb',[0,.1,0],[.58*f,.58*f,.70*f],[],'body');
-    mesh(h,id,'pod',[0,-.12,.52*f],[.44*f,.33*f,.69*f],[PI/2,0,0],'armor');
-    mesh(h,id,'pod',[0,-.26-.09*roar,.67*f],[.34*f,.18*f,.47*f],[PI/2,0,0],'body');
+    mesh(h,id,'pod',[0,-.08,.53*f],[.39*f,.64*f,.28*f],[PI/2,0,0],'armor');mesh(h,id,'orb',[0,-.06,1.03*f],[.23*f,.12*f,.14*f],[],'body');
+    mesh(h,id,'pod',[0,-.30-.11*roar,.60*f],[.31*f,.46*f,.14*f],[PI/2,0,0],'body');
     for(const sign of [-1,1]){
-      eye(h,id,[sign*.42*f,.18*f,.49*f]);mesh(h,id,'panel',[sign*.43*f,.39*f,.04*f],[.25*f,.66*f,.30*f],[-.18,0,-sign*.34],'armor');
+      eye(h,id,[sign*.42*f,.18*f,.49*f]);mesh(h,id,'panel',[sign*.36*f,.30*f,.49*f],[.18*f,.19*f,.08*f],[.18,0,sign*.85],'armor');mesh(h,id,'panel',[sign*.43*f,.39*f,.04*f],[.25*f,.66*f,.30*f],[-.18,0,-sign*.34],'armor');
       mesh(h,id,'fang',[sign*.29*f,-.37,.80*f],[.10*f,.26*f,.12*f],[PI,0,0],'gem');
       if(dragon){mesh(h,id,'fang',[sign*.45*f,.48,-.2],[.18*f,.66*f,.17*f],[-.74,0,-sign*.49],'gem');}
     }jewel(h,id,[0,.40*f,.47*f],[.13,.20,.13]);return h;
@@ -77,20 +90,20 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    const p=arm(q,staff,-1,.64,.05,1,wind),right=arm(q,'CORE',1,.64,.05,0,.4*wind);bone(q,staff,add(p,[0,-.66,0]),add(p,[0,1.66,0]),.09,.09,'armor','collar');const top=add(p,[0,1.74,0]);ring(q,staff,top,.49,PI/2);jewel(q,staff,top,[.22,.42,.22]);tail(q,role('TAIL'),[0,-.48,-.49],6,.19,1.91,.65);ring(q,'CORE',[0,2.22,-.16],.85,PI/2);ring(q,'CORE',[0,-1.7,0],1.22);for(let j=0;j<6;j++){const a=j*T/6+t*.3;jewel(q,staff,[sin(a)*1.4,.11,cos(a)*1.4],[.065,.17,.065])}
  }else if(type==='shiva'){
    const halo=role('HALO','CROWN'),left=role('LEFT','ORB1'),right=role('RIGHT','ORB2');
-   chest(q,'CORE',.72);mesh(q,'CORE','orb',[0,1.50,.12],[.48,.57,.47],[],'body');for(const side of [-1,1]){eye(q,'CORE',[side*.27,1.56,.50]);mesh(q,halo,'panel',[side*.31,1.96,.03],[.25,.68,.18],[-.25,0,-side*.51],'gem');
+   chest(q,'CORE',.72);mesh(q,'CORE','orb',[0,1.50,.12],[.45,.55,.42],[],'body');mesh(q,'CORE','pod',[0,1.32,.34],[.29,.28,.24],[],'armor');mesh(q,'CORE','pod',[0,1.46,.50],[.075,.16,.12],[],'gem');for(const side of [-1,1]){eye(q,'CORE',[side*.27,1.56,.50]);mesh(q,halo,'panel',[side*.37,1.84,.03],[.18,.36,.18],[-.25,0,-side*.89],'gem');mesh(q,'CORE','panel',[side*.29,1.70,.46],[.15,.14,.08],[0,0,side*.85],'armor');
    const id=side<0?left:right;for(let j=0;j<2;j++){const hand=arm(q,id,side,.67-j*.38,-j*.30,.8+j*.6,.24*sin(t*2+j+side)+.6*wind);jewel(q,id,add(hand,[0,-.16,.22]),[.22,.30,.18])}
    for(let j=0;j<5;j++){const angle=side*(.32+j*.26)+sin(t*1.7+j)*.05;mesh(q,id,'panel',[side*(.76+j*.28),.6+j*.13,-.68-j*.12],[.16,.88-j*.065,.16],[-.26,0,-angle],'armor',.28);}
    }mesh(q,'CORE','orb',[0,-.90,.03],[.71,.69,.52],[],'body');for(let j=0;j<8;j++){const a=j*T/8+t*.12;mesh(q,'CORE','panel',[.64*sin(a),-1.38,.63*cos(a)],[.24,.69,.19],[.15,a,.18],'armor')}
-   ring(q,halo,[0,1.61,-.73],1.35,PI/2);ring(q,halo,[0,1.61,-.70],1.61,PI/2);for(let j=0;j<7;j++){const a=j*T/7-t*.38;jewel(q,halo,[1.58*cos(a),1.61+1.58*sin(a),-.65],[.10,.23,.10])}
+   for(let j=-2;j<=2;j++)mesh(q,halo,'panel',[j*.19,1.97+.13*(2-Math.abs(j)),.02],[.13,.30-.025*Math.abs(j),.14],[-.24,0,-j*.30],'gem');ring(q,halo,[0,1.61,-.73],1.35,PI/2);ring(q,halo,[0,1.61,-.70],1.61,PI/2);for(let j=0;j<7;j++){const a=j*T/7-t*.38;jewel(q,halo,[1.58*cos(a),1.61+1.58*sin(a),-.65],[.10,.23,.10])}
  }else if(type==='orochi'){
    const names=parts.filter(p=>!['TAIL','COIL','ARMOR','CORE'].includes(p.id)).map(p=>p.id),heads=names.length||8;
    mesh(q,'CORE','orb',[0,-.18,-.53],[1.28,.94,1.4],[],'body');for(let i=0;i<8;i++)mesh(q,'CORE','panel',[sin(i*T/8)*1.0,.05,cos(i*T/8)*1.03-.52],[.31,.8,.43],[0,i*T/8,.37],'armor');
-   for(let i=0;i<heads;i++){const id=names[i]||'CORE',a=(i-(heads-1)/2)*.51,front=i%2===0?1:-1,reach=1.15+.13*(i%3),x=sin(a)*2.08,z=.42+cos(a)*1.10,yy=.57+front*.48,move=.13*sin(t*2.1+i)+(.25*wind*(pose.source===id?1:0));let prev=[sin(a)*.63,.03,-.44];for(let j=1;j<=5;j++){const u=j/5,next=[x*u+sin(a+u*PI)*.4*sin(u*PI),yy*u+.36*sin(u*PI)+move*u,z*u-.44*(1-u)];bone(q,id,prev,next,.27-.06*u,.27-.06*u,'body');mesh(q,id,'panel',next,[.18,.36,.23],[-.5,a,0],'armor');prev=next}
+   for(let i=0;i<heads;i++){const id=names[i]||'CORE',a=(i-(heads-1)/2)*.51,front=i%2===0?1:-1,reach=1.15+.13*(i%3),x=sin(a)*2.27,z=.42+cos(a)*1.19+front*.22,yy=.78+front*.59,move=.13*sin(t*2.1+i)+(.25*wind*(pose.source===id?1:0));let prev=[sin(a)*.63,.03,-.44];for(let j=1;j<=5;j++){const u=j/5,next=[x*u+sin(a+u*PI)*.4*sin(u*PI),yy*u+.36*sin(u*PI)+move*u,z*u-.44*(1-u)];bone(q,id,prev,next,.27-.06*u,.27-.06*u,'body');mesh(q,id,'panel',next,[.18,.36,.23],[-.5,a,0],'armor');prev=next}
        wolfHead(q,id,[x,yy+move,z+.13],.52,true);ring(q,id,[x,yy+move-.24,z],.41,0,a)}
    tail(q,role('TAIL'),[.24,-.20,-1.32],6,.40,2.65,.75);tail(q,role('COIL','TAIL'),[-.25,-.32,-1.3],6,.36,2.55,-.75)
  }else if(type==='fenrir'){
    const legs=role('LEGS','LEFT'),fang=role('FANG','HEAD'),shade=role('MIRROR','SHADE','CLONE','RIGHT');
-   mesh(q,'CORE','orb',[0,.02,-.25],[.91,.86,1.53],[],'body');mesh(q,'CORE','pod',[0,.20,.75],[.91,.76,.79],[],'armor');quadruped(q,legs,'CORE',.66);wolfHead(q,fang,[0,.67,1.55],.94);
+   mesh(q,'CORE','orb',[0,.02,-.25],[.91,.86,1.53],[],'body');mesh(q,'CORE','pod',[0,.20,.75],[.91,.76,.79],[],'armor');for(const side of [-1,1])for(let j=0;j<4;j++)mesh(q,'CORE','panel',[side*(.63+j*.08),.35+j*.09,1.15-j*.32],[.18,.62,.26],[-.9,0,-side*.45],'armor',.09);quadruped(q,legs,'CORE',.66);wolfHead(q,fang,[0,.67,1.55],.94);for(const side of [-1,1])for(let j=0;j<3;j++)mesh(q,fang,'panel',[side*(.52+j*.095),.56-j*.16,1.39-j*.23],[.23,.43,.18],[-.9,0,-side*.62],'armor');
    for(let j=0;j<6;j++){const y=.73-.045*j,z=1.12-j*.43;mesh(q,'CORE','panel',[0,y,z],[.29,.61-.05*j,.34],[-.78,0,0],'armor');for(const side of [-1,1])mesh(q,shade,'panel',[side*.68,y-.12,z],[.25,.51,.31],[-.81,0,side*.48],'gem',.25)}
    tail(q,role('TAIL'),[0,.24,-1.5],8,.36,2.7,1.2);ring(q,shade,[0,.36,-.53],1.2,0,.24*sin(t));ring(q,shade,[0,.36,-.53],1.43,0,-.28*sin(t));for(let i=0;i<6;i++)jewel(q,shade,[1.22*cos(i*T/6+t),.4+.5*sin(t*2+i),1.22*sin(i*T/6+t)],[.08,.19,.08]);
  }else {
@@ -121,7 +134,7 @@ function echoes(zones,yaw,t,energy=1){
  const out=[];const tint=[.68,.43,1],s=.72,alpha=.14+.24*Math.max(0,Math.min(1,energy));
  for(const zone of zones.slice(0,2)){const p=zone.p||zone;if(!Array.isArray(p))continue;
  let f=joint(U,[p[0],(p[1]||0)+1.36,p[2]],0,yaw||0);f={...f,x:mul(f.x,s),y:mul(f.y,s),z:mul(f.z,s)};
- function e(shape,offset,sc,rot=[]){const tr=joint(f,offset,...rot),m=shapes[shape];out.push({id:'ECHO',center:tr.p,v:m.v.map(v=>at(tr,v.map((n,j)=>n*sc[j]))),f:m.f,normals:m.normals.map(n=>norm(add(mul(tr.x,n[0]/sc[0]),add(mul(tr.y,n[1]/sc[1]),mul(tr.z,n[2]/sc[2]))))),base:tint,tint,material:2,light:.38,smooth:true,translucent:true,alpha});}
+ function e(shape,offset,sc,rot=[]){const tr=joint(f,offset,...rot),m=shapes[shape];out.push({id:'ECHO',center:tr.p,...posed(m,tr,sc),f:m.f,base:tint,tint,material:2,light:.38,smooth:true,translucent:true,alpha});}
  e('orb',[0,.05,-.35],[.76,.69,1.32]);e('pod',[0,.22,.57],[.78,.64,.69]);e('orb',[0,.65,1.35],[.49,.48,.58]);e('pod',[0,.43,1.82],[.36,.22,.56],[PI/2,0,0]);
  for(const side of [-1,1]){e('fang',[side*.31,1.06,1.27],[.19,.48,.22],[-.24,0,-side*.25]);for(const front of [-1,1])e('pod',[side*.49,-.60,front*.78],[.24,.61,.27],[.12*sin(t*7+side+front),0,side*.14]);}
  e('pod',[0,.08,-1.60],[.23,.77,.25],[-1.22,0,.17*sin(t*5)]);

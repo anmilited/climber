@@ -764,6 +764,22 @@ function beastWard(){
  const e=beastNext();
  return !!(e&&e.u>=.51&&e.u<.94&&towerPhase>0&&[45,49,50].includes(floorNumber));
 }
+// Fast path for curved solid armor: same culling, per-vertex lighting, topology and buffers as
+// the original general renderer, without allocating temporary arrays per triangle.
+function qdSmoothHull(g,base,sun,hot,near){
+ const out=near||g.translucent?T:O,cc=g.shaded||(g.shaded=new Array(g.v.length)),cx=g.center[0],cy=g.center[1],cz=g.center[2],ex=eye[0],ey=eye[1],ez=eye[2],blend=hot*.57,alpha=near?.19:g.translucent?.3:1;
+ function vtx(i){const a=g.v[i];let c=cc[i];if(!c){const n=g.normals[i],f=.24+.68*Math.max(0,n[0]*sun[0]+n[1]*sun[1]+n[2]*sun[2])+.55*g.light;
+  c=cc[i]=[0,1,2].map(j=>{const b=base[j]*f;return b+(white[j]-b)*blend;});}
+  out.push(a[0],a[1],a[2],c[0],c[1],c[2],alpha,1);
+ }
+ for(const f of g.f){const a=g.v[f[0]],b=g.v[f[1]],c=g.v[f[2]];
+  if(!near){const ax=a[0],ay=a[1],az=a[2],x=b[0]-ax,y=b[1]-ay,z=b[2]-az,u=c[0]-ax,v=c[1]-ay,w=c[2]-az;
+   const nx=y*w-z*v,ny=z*u-x*w,nz=x*v-y*u,flip=nx*(ax-cx)+ny*(ay-cy)+nz*(az-cz)<0?-1:1;
+   if(flip*(nx*(ex-ax)+ny*(ey-ay)+nz*(ez-az))<=0)continue;
+  }
+  for(let j=2;j<f.length;j++){vtx(f[0]);vtx(f[j-1]);vtx(f[j]);}
+ }
+}
 function beastDraw(){
  const mesh=beastGeometry(),c=labCfg.tint,locked=labCoreLocked(),current=beastNext();
  const sun=norm([.38,.87,.29]),ink=[.028,.044,.115],ice=[.53,.74,.99];
@@ -776,7 +792,7 @@ function beastDraw(){
   const edge=col(mix(color,white,.28),active||lit?.96:.42+g.light*.41+(id!=='CORE'?.16:0));
   const base=g.base||(g.material===4?white:g.material===3?(locked?[.23,.16,.44]:c):
    g.material===2?mix(tone,ice,.18):g.material===1?mix(ink,tone,.4):mix(ink,ice,.22));
-  for(const f of g.f){
+  if(g.smooth&&g.normals)qdSmoothHull(g,base,sun,hot,near);else for(const f of g.f){
    const a=g.v[f[0]],b=g.v[f[1]],p=g.v[f[2]];
    let n=cross(sub(b,a),sub(p,a));
    if(dot(n,sub(a,g.center))<0)n=mul(n,-1);
@@ -784,13 +800,7 @@ function beastDraw(){
    n=norm(n);
    const light=.24+.68*Math.max(0,dot(n,sun))+.55*g.light;
    const faceColor=col(mix(mul(base,light),white,hot*.57),near?.19:g.translucent?.30:1);
-   if(g.smooth&&g.normals){
-    const cc=g.shaded||(g.shaded=new Array(g.v.length)),out=near||g.translucent?T:O;
-    for(let j=2;j<f.length;j++)for(const i of [f[0],f[j-1],f[j]]){
-     let c=cc[i];if(!c){const v=.24+.68*Math.max(0,dot(g.normals[i],sun))+.55*g.light;c=cc[i]=col(mix(mul(base,v),white,hot*.57),near?.19:g.translucent?.30:1);}
-     vertex(out,g.v[i],c);
-    }
-   }else for(let j=2;j<f.length;j++)tri(near||g.translucent?T:O,a,g.v[f[j-1]],g.v[f[j]],faceColor);
+   for(let j=2;j<f.length;j++)tri(near||g.translucent?T:O,a,g.v[f[j-1]],g.v[f[j]],faceColor);
    if(!g.smooth)for(let j=0;j<f.length;j++)line(g.v[f[j]],g.v[f[(j+1)%f.length]],edge);
    if(!near&&!g.smooth&&(g.material===1||g.material===2)&&g.radius2>.15){
     const u=add(mix(a,p,.14),mul(n,.008)),v=add(mix(b,p,.14),mul(n,.008));

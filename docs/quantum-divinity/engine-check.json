@@ -1,0 +1,80 @@
+{
+  "checks": 2048,
+  "posedFrames": 480,
+  "rigSamples": [
+    {
+      "floor": 46,
+      "form": 1,
+      "meshes": 75,
+      "vertices": 3042,
+      "faces": 2572,
+      "p50BuildMs": 10.042,
+      "p95BuildMs": 23.841
+    },
+    {
+      "floor": 47,
+      "form": 1,
+      "meshes": 89,
+      "vertices": 3555,
+      "faces": 3014,
+      "p50BuildMs": 11.168,
+      "p95BuildMs": 20.595
+    },
+    {
+      "floor": 48,
+      "form": 1,
+      "meshes": 227,
+      "vertices": 8546,
+      "faces": 7246,
+      "p50BuildMs": 26.87,
+      "p95BuildMs": 63.416
+    },
+    {
+      "floor": 49,
+      "form": 1,
+      "meshes": 93,
+      "vertices": 3392,
+      "faces": 2880,
+      "p50BuildMs": 10.073,
+      "p95BuildMs": 16.308
+    },
+    {
+      "floor": 50,
+      "form": 1,
+      "meshes": 87,
+      "vertices": 3359,
+      "faces": 2836,
+      "p50BuildMs": 9.877,
+      "p95BuildMs": 13.883
+    },
+    {
+      "floor": 50,
+      "form": 2,
+      "meshes": 103,
+      "vertices": 3883,
+      "faces": 3276,
+      "p50BuildMs": 12.351,
+      "p95BuildMs": 30.362
+    },
+    {
+      "floor": 50,
+      "form": 3,
+      "meshes": 135,
+      "vertices": 5107,
+      "faces": 4308,
+      "p50BuildMs": 17.048,
+      "p95BuildMs": 30.683
+    },
+    {
+      "floor": 50,
+      "form": 4,
+      "meshes": 72,
+      "vertices": 2812,
+      "faces": 2388,
+      "p50BuildMs": 8.057,
+      "p95BuildMs": 14.183
+    }
+  ],
+  "postGcHeapDeltaMiB": 0.8,
+  "limits": "V8 CPU geometry only; not end-to-end frame rate, native iPhone, or whole-process heat."
+}
