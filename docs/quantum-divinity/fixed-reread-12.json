@@ -1,0 +1,171 @@
+{
+  "source": "99af6aa282956fc6759a9e912c263f8cc8f23a91",
+  "ref": "e1689ef5527931a32b0e15378f3a610c7cc8012b",
+  "method": "GitHub contents at immutable SHA base64 decoded and Git blob SHA recomputed independently for all changed/new files against MOTION03. Unchanged blobs compared by tree ID; protected old refs checked externally.",
+  "checked": [
+    {
+      "p": "astra/colossal-fx.js",
+      "sha": "8357c0dedf8087df32264967f238ad1969a661c3",
+      "bytes": 9323,
+      "match": true
+    },
+    {
+      "p": "astra/colossus.js",
+      "sha": "af5f3b772ea397590954a7d56334c77486f422bf",
+      "bytes": 2866,
+      "match": true
+    },
+    {
+      "p": "astra/hunt.js",
+      "sha": "335ceaec0ea8b39201c8fe1dbd0ea9c3b28a1339",
+      "bytes": 7691,
+      "match": true
+    },
+    {
+      "p": "astra/motion03/hunt.js",
+      "sha": "3fb57646ec7067f4fe3b79a08af73685f89c6059",
+      "bytes": 7673,
+      "match": true
+    },
+    {
+      "p": "astra/motion03/quantum-rig.js",
+      "sha": "834d7d856e737e47d1f0ae0116293e22f651a013",
+      "bytes": 18161,
+      "match": true
+    },
+    {
+      "p": "astra/motion03/quantum.js",
+      "sha": "355c28af8425bb1d3805f339309b4948b2f54e45",
+      "bytes": 4660,
+      "match": true
+    },
+    {
+      "p": "astra/quantum-rig.js",
+      "sha": "0d0475a56ec00b7a70b9840d44ac977a05e13bff",
+      "bytes": 19678,
+      "match": true
+    },
+    {
+      "p": "astra/quantum.js",
+      "sha": "e699a7a7535c0cfccd4bac5f3c6c1256f6e9e2dd",
+      "bytes": 4692,
+      "match": true
+    },
+    {
+      "p": "comparison-motion03.html",
+      "sha": "0adcdc51a5329fb4e12e417159e3a318fd9f971e",
+      "bytes": 272276,
+      "match": true
+    },
+    {
+      "p": "docs/quantum-divinity/COLOSSAL-ENGINE.md",
+      "sha": "c03dfa0c3703c4677ceeff0882ae1f8548f5bd95",
+      "bytes": 5177,
+      "match": true
+    },
+    {
+      "p": "docs/quantum-divinity/COLOSSAL-FX.md",
+      "sha": "cc281e3748f98315bcaf7e23a5b1aae45b78eae0",
+      "bytes": 2059,
+      "match": true
+    },
+    {
+      "p": "docs/quantum-divinity/RESUME-12.md",
+      "sha": "f2340a660f6e418d6f41f15c2f9d37eb1ee0b759",
+      "bytes": 407,
+      "match": true
+    },
+    {
+      "p": "docs/quantum-divinity/collision-regression-12.json",
+      "sha": "0df21030a4607358afdd0f11c58ef40c84170cda",
+      "bytes": 1101,
+      "match": true
+    },
+    {
+      "p": "docs/quantum-divinity/contact-results.json",
+      "sha": "f2c7e19e073d943a125c7191c973a4243e636ac6",
+      "bytes": 972,
+      "match": true
+    },
+    {
+      "p": "index.html",
+      "sha": "70df952173e4a79107221167493388d2052fba53",
+      "bytes": 279481,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-actual-reach.png",
+      "sha": "7224a9d766ae9738d42f404caa81ee52db116dcd",
+      "bytes": 441392,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-baseline-projection.png",
+      "sha": "2f98afcbff32ee0048f16b6dba2ae7677c607871",
+      "bytes": 441392,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-contact-hook.js",
+      "sha": "d53b6de93e7e29a8a936c48aec3edf206f94cccc",
+      "bytes": 1261,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-film-hook.js",
+      "sha": "56c83e8e1c8d1f1a4b966c4bfa113f2c3189767a",
+      "bytes": 946,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-film-render.py",
+      "sha": "367777ec1dd1e5f733cdd7db4a685af6dd4b38bc",
+      "bytes": 4228,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-fx-check.cjs",
+      "sha": "8ff115be8b2d027a85c7c628ae18d049b5679137",
+      "bytes": 3442,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-fx-geometry.svg",
+      "sha": "f15e9e2278f2342e372765e38aecbcb87510e93e",
+      "bytes": 342379,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-impact-projection.png",
+      "sha": "84ac00483881a78a01676f67ae58ba1ba977687b",
+      "bytes": 662059,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-motion-sweep.js",
+      "sha": "41da69218d4fb9a1529069a0047c2f47a2a1f40d",
+      "bytes": 723,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-overlap-hook.js",
+      "sha": "2f5dd0a96d0b1fef1a3640bd3158304185771a1d",
+      "bytes": 519,
+      "match": true
+    },
+    {
+      "p": "qa/colossal-runtime.cjs",
+      "sha": "3bf8e67ebae3c0e702c6b1f06947563de4221343",
+      "bytes": 3910,
+      "match": true
+    },
+    {
+      "p": "tools/package_quantum.mjs",
+      "sha": "2bc9f963178f0830d638c18ed2da34fbc147ae79",
+      "bytes": 580,
+      "match": true
+    }
+  ],
+  "unchanged": 92,
+  "removed": []
+}
