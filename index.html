@@ -706,7 +706,9 @@ function beastMove(){
   const limit=Math.min(1,(labCfg.colossal?12:8.6)/Math.max(.01,Math.hypot(p[0],p[2])));
   const q=V(p[0]*limit,2,p[2]*limit);
   if(Math.hypot(q[0]-eye[0],q[2]-eye[2])>(labCfg.colossal?Math.max(3,labCfg.scale*1.12):2.8)){
-   bossPos[0]=q[0];bossPos[2]=q[2];
+   // Follow the authored path without snapping back through the player after a contact yield.
+   const step=labCfg.colossal?Math.min(1,dt*(labCfg.beast==='orochi'?6.4:11.2)/Math.max(.00001,Math.hypot(q[0]-oldX,q[2]-oldZ))):1;
+   bossPos[0]=oldX+(q[0]-oldX)*step;bossPos[2]=oldZ+(q[2]-oldZ)*step;
   }
  }else if(u>1.55&&(!e||k<.21)){
   const a=labCfg.orbit*t*labCfg.gait*(flank?.83:.48);
@@ -2317,14 +2319,15 @@ function colossalFootprint(p){
  nearest=Math.min(nearest,inside?-d:d);}return nearest;
 }
 function colossalYield(){
- const d=colossalFootprint(eye);if(d>=.82||!Number.isFinite(d))return;
+ const buffer=labCfg.beast==='orochi'?1.18:.82;
+ const d=colossalFootprint(eye);if(d>=buffer||!Number.isFinite(d))return;
  const mesh=beastGeometry(),hulls=colossalFootShapes();
  const score=(x,z)=>colossalFootprint([x,2.05,z]);
  let best=null;
  // Survey displacement in player-relative space against the exact union.
  // Prefer the radial escape on equally good solutions. Projecting the boss
  // in the opposite direction keeps the observer, dodge track and hazard fixed.
- const a0=Math.atan2(eye[2]-bossPos[2],eye[0]-bossPos[0]),goal=.86;
+ const a0=Math.atan2(eye[2]-bossPos[2],eye[0]-bossPos[0]),goal=buffer+.04;
  for(let j=0;j<16;j++){let a=a0+Math.PI*2*j/16,dx=Math.cos(a),dz=Math.sin(a),lo=0,hi=.12;
   while(hi<labCfg.scale*5&&score(eye[0]+hi*dx,eye[2]+hi*dz)<goal){lo=hi;hi*=2;}
   if(hi>labCfg.scale*5||best&&lo>=best[0])continue;
