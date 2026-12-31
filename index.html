@@ -2307,11 +2307,11 @@ function colossalFootShapes(){
  const out=[];for(const g of mesh){let lo=Infinity,hi=-Infinity;for(const v of g.v){lo=Math.min(lo,v[1]);hi=Math.max(hi,v[1]);}
   if(lo>2.28||hi<.14)continue;const pts=g.v.filter(v=>v[1]>=.14&&v[1]<=2.28);
   for(const f of g.f)for(let i=0;i<f.length;i++){let a=g.v[f[i]],b=g.v[f[(i+1)%f.length]];for(const y of [.14,2.28])if((a[1]-y)*(b[1]-y)<0){const k=(y-a[1])/(b[1]-a[1]);pts.push([a[0]+(b[0]-a[0])*k,y,a[2]+(b[2]-a[2])*k]);}}
-  if(pts.length>2){const hull=labHull(pts);if(hull.length>=3)out.push(hull);}
+  if(pts.length>2){const hull=labHull(pts);if(hull.length>=3){hull.bounds=[Math.min(...hull.map(v=>v[0])),Math.max(...hull.map(v=>v[0])),Math.min(...hull.map(v=>v[1])),Math.max(...hull.map(v=>v[1]))];out.push(hull);}}
  }return mesh.footprints=out;
 }
 function colossalFootprint(p){
- let nearest=Infinity;for(const h of colossalFootShapes()){let d=Infinity,inside=true;
+ let nearest=Infinity;for(const h of colossalFootShapes()){const b=h.bounds,dx=Math.max(0,b[0]-p[0],p[0]-b[1]),dz=Math.max(0,b[2]-p[2],p[2]-b[3]);if((dx||dz)&&(nearest<=0||dx*dx+dz*dz>=nearest*nearest))continue;let d=Infinity,inside=true;
  for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length],dx=b[0]-a[0],dz=b[1]-a[1],px=p[0]-a[0],pz=p[2]-a[1];
  if(dx*pz-dz*px<0)inside=false;const k=clamp((px*dx+pz*dz)/(dx*dx+dz*dz||1),0,1);d=Math.min(d,Math.hypot(px-k*dx,pz-k*dz));}
  nearest=Math.min(nearest,inside?-d:d);}return nearest;
@@ -2337,7 +2337,7 @@ function colossalYield(){
  const tr=p=>{p[0]+=dx;p[2]+=dz;};
  for(const g of mesh){tr(g.center);for(const p of g.v)tr(p);if(g.hull)for(const p of g.hull){p[0]+=dx;p[1]+=dz;}}
  for(const ring of mesh.rings)tr(ring.p);for(const p of Object.values(mesh.sockets||{}))tr(p);
- for(const h of hulls)for(const p of h){p[0]+=dx;p[1]+=dz;}
+ for(const h of hulls){for(const p of h){p[0]+=dx;p[1]+=dz;}h.bounds[0]+=dx;h.bounds[1]+=dx;h.bounds[2]+=dz;h.bounds[3]+=dz;}
  for(const f of Object.values(beast.contacts||{})){f.x+=dx;f.z+=dz;if(f.path){f.path.x+=dx;f.path.tx+=dx;f.path.z+=dz;f.path.tz+=dz;}}
  beast.yieldCount=(beast.yieldCount||0)+1;
 }
