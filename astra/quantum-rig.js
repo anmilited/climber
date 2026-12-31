@@ -42,7 +42,7 @@ shapes.stem=lathe([[-1,1],[1,.72]],7)
 shapes.needle=lathe([[-1,.7],[-.58,1],[1,.012]],5)
 shapes.ray=lathe([[-1,.65],[0,1],[1,.7]],6)
 function build(cfg,parts,pos,yaw,t,pose={}){
- const type=cfg.beast,P=palettes[type]||palettes.astraGenesis,out=[],rings=[],s=cfg.scale||1,role=(...ids)=>ids.find(v=>parts.some(p=>p.id===v))||'CORE'
+ const type=cfg.beast,P=palettes[type]||palettes.astraGenesis,out=[],rings=[],sockets=Object.create(null),s=cfg.scale||1,role=(...ids)=>ids.find(v=>parts.some(p=>p.id===v))||'CORE'
  const alive=id=>id==='CORE'||parts.some(p=>p.id===id&&p.hp>0)
  const {wind=0,roar=0,whip=0,look=0,hit=0,fold=0,flight=0}=pose
  const colossal=cfg.colossal===true,heavy=colossal?1:0;
@@ -89,6 +89,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
  function skull(b,id,p,size,open,kind,active=0){
   const h=joint(b,p,.07+active*.15,look*.69)
   for(let k of ['x','y','z'])h[k]=mul(h[k],size)
+  if(colossal&&alive(id))sockets[id]=at(h,[0,-.086,1.10])
   line(h,id,[0,.12,-.37],[0,.005,.52],.405,B,.36,'pod')
   line(h,id,[0,.12,.19],[0,-.105,1.14],.273,A,.185,'stem')
   fin(h,id,[0,.39,-.32],[0,-.035,1.21],.215,J,.115)
@@ -118,6 +119,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    fin(b,id,a,add(z,[.03,k*1.83,-.23]),k*.81,i%3?A:J)
    a=z
   }
+  if(colossal&&alive(id))sockets[id]=at(b,a);
   for(let e of sides)spike(b,id,a,add(a,[.18*e,.33+e*.15,-.73]),.13,A)
  }
  const lift=(colossal?.014:.065)*breath-.19*w-.13*strike-.18*recoil+.07*weight*sin(2*pace)
@@ -191,12 +193,13 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    line(b,id,a,el,.136,B);fin(b,id,el,add(a,[e*.55,.38,-.22]),.23,A)
    line(b,id,el,hand,.14,A);fin(b,id,hand,add(el,[e*.25,.09,-.34]),.166,J)
    for(let j=-1;j<=1;j++)spike(b,id,add(hand,[.06*j,0,0]),add(hand,[.12*j,ice&&!i?.26:-.23,.14]),.045,A)
-   if(ice){gem(b,id,add(hand,[0,0,.23]),.15);ring(b,id,hand,.33,PI/2)}
+   if(ice){if(colossal&&alive(id)&&i===0)sockets[id]=at(b,add(hand,[0,0,.23]));gem(b,id,add(hand,[0,0,.23]),.15);ring(b,id,hand,.33,PI/2)}
    else if(e<0){
     const staff=joint(b,hand,.05-(.41+.59*heavy)*w+(.58+.66*heavy)*strike,0,.11)
     line(staff,id,[0,-2.05,0],[0,1.64,0],.059,J,.061,'stem')
     line(staff,id,[-.42,1.39,0],[.42,1.39,0],.067,A)
     ring(staff,id,[0,1.85,0],.41,PI/2);gem(staff,id,[0,1.85,0],.17)
+    if(colossal&&alive(id))sockets[id]=at(staff,[0,1.85,0]);
     for(let d of sides)fin(staff,id,[d*.34,1.35,0],[d*.1,.89,0],.083)
    }
   }
@@ -302,7 +305,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    ring(b,'HALO',[0,.46,-.96],2.48,PI/2)
   }
  }
- out.rings=rings;return out
+ out.rings=rings;out.sockets=sockets;return out
 }
 // Echoes are visual-only telegraphs, not part of build() or hit-testing.
 // zones are the exact event.zones (p points), whose attack volume is authoritative.

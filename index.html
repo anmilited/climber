@@ -669,7 +669,8 @@ function beastLive(e){return !e.cancelled&&!e.fired&&(e.source==='CORE'||!!labPa
 function beastNext(){return labSpecial?.events?.find(beastLive);}
 function beastSource(id,kind){
  if(id==='CORE')return bossPos.slice();
- const all=beastGeometry().filter(g=>g.id===id);
+ const mesh=beastGeometry();if(labCfg.colossal&&mesh.sockets?.[id])return mesh.sockets[id].slice();
+ const all=mesh.filter(g=>g.id===id);
  if(!all.length)return bossPos.slice();
  if(id==='TAIL'||id==='PLUME')return all.at(-1).center;
  if(id==='LEFT'||id==='RIGHT')return all[1]?.center||all[0].center;
