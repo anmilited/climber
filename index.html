@@ -92,7 +92,7 @@ html.gate-scroll #overlay[data-page=tower],#labTower,#labFloors{touch-action:pan
 #gatePage #briefControls{white-space:pre-line;line-height:1.65}
 @media(max-width:420px){.gateFooter{grid-template-columns:1fr 1fr!important}#gateStatus{grid-column:1/-1}.labNav{gap:8px}#labFloors{grid-template-columns:repeat(3,minmax(0,1fr))}.labFloor strong{font-size:20px}}
 @media(orientation:landscape) and (max-height:550px){#labFloors{max-height:49vh}.labNav button{min-height:32px}.labScreen{padding:10px 16px}.labScreen h1{font-size:22px}}
-</style><link rel="stylesheet" href="astra/tower.css"></head><body data-mode="enter"><div id="safeInsets" aria-hidden="true"></div><canvas id="view"></canvas><div id="pulseCue" hidden></div><div id="hud">
+</style><link rel="stylesheet" href="astra/tower.css"><style>#pulseCue[data-danger="yes"]:not([hidden]){color:#fff3db;text-shadow:0 1px 2px #18020b;background:rgba(64,8,22,.91);border:1px solid #ffbd8b;box-shadow:0 0 0 1px #651c39;pointer-events:none}</style></head><body data-mode="enter"><div id="safeInsets" aria-hidden="true"></div><canvas id="view"></canvas><div id="pulseCue" hidden></div><div id="hud">
 <div id="bladeCounterCue" hidden aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#ffb45d" stroke-width="2" stroke-dasharray="12 5"/><path d="M50 3V15 M50 85V97 M3 50H15 M85 50H97" stroke="#ffe2ad" stroke-width="3"/></svg><span>COUNTER / TAP</span></div><div id="reflectReady" aria-hidden="true" hidden>
  <svg viewBox="-100 -100 200 200" fill="none">
   <circle r="73" stroke="#031c26" stroke-width="8" opacity=".65"/>
@@ -963,10 +963,11 @@ function beastHud(b){
  $('labPartHud').textContent='P'+(towerPhase+1)+' / '+status+'  ·  '+(p?p.id+' '+Math.ceil(p.hp)+'/'+p.max:'PARTS '+labActive().length+'/'+labParts.length);
  b.hidden=!playing||!e?.zones;
  if(b.hidden)return;
- const danger=Hunt.inside(e.zones,eye);
+ const threat=labCfg.colossal?(labSpecial.events.find(v=>beastLive(v)&&v.zones&&Hunt.inside(v.zones,eye))||e):e;
+ const danger=Hunt.inside(threat.zones,eye);
  b.dataset.danger=danger?'yes':'no';
  const count=labSpecial.events.filter(beastLive).length;
- b.textContent=(danger?'!  ':'◇  ')+e.hint+'  '+Math.max(0,e.at-labSpecial.age).toFixed(1)+'s'+(count>1?'  +'+(count-1):'');
+ b.textContent=(danger?(labCfg.colossal?'危険域　':'!  '):'◇  ')+threat.hint+'  '+Math.max(0,threat.at-labSpecial.age).toFixed(1)+'s'+(count>1?'  +'+(count-1):'');
 }
 function towerForm(cfg){
  labCfg=cfg;
