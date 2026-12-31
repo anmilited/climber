@@ -45,13 +45,14 @@ function build(cfg,parts,pos,yaw,t,pose={}){
  const type=cfg.beast,P=palettes[type]||palettes.astraGenesis,out=[],rings=[],s=cfg.scale||1,role=(...ids)=>ids.find(v=>parts.some(p=>p.id===v))||'CORE'
  const alive=id=>id==='CORE'||parts.some(p=>p.id===id&&p.hp>0)
  const {wind=0,roar=0,whip=0,look=0,hit=0,fold=0,flight=0}=pose
+ const colossal=cfg.colossal===true,heavy=colossal?1:0;
  const C='CORE',G='glow',A='armor',B='body',J='gem',sides=[-1,1]
  const ease=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x))
  // Hold the loaded pose, snap through, then dissipate momentum after the damage frame.
  const age=t-(pose.impactTime??-100),settle=1-ease((age-.035)/.39)
  const recoil=sin(PI*ease(age/.46)),carry=sin(PI*ease(age/.28))
  const pull=Math.max(ease(wind/.56),settle),strike=Math.max(ease((wind-.76)/.24),settle)
- const breath=sin(t*1.45),w=pull-strike,stepX=pose.stepX||0,stepZ=pose.stepZ||0
+ const breath=sin(t*(colossal?(type==='anubis'?.59:type==='fenrir'?1.04:.84):1.45)),w=pull-strike,stepX=pose.stepX||0,stepZ=pose.stepZ||0
  const pace=pose.pace||0,weight=Math.hypot(stepX,stepZ),shift=.1*weight*sin(pace)
  const sweep=['sweep','backhand'].includes(pose.attack)||age<.45&&['sweep','backhand'].includes(pose.lastKind)
  const r=joint(U,pos,0,yaw),q={...r,x:mul(r.x,s),y:mul(r.y,s),z:mul(r.z,s)}
@@ -119,8 +120,8 @@ function build(cfg,parts,pos,yaw,t,pose={}){
   }
   for(let e of sides)spike(b,id,a,add(a,[.18*e,.33+e*.15,-.73]),.13,A)
  }
- const lift=.065*breath-.19*w-.13*strike-.18*recoil+.07*weight*sin(2*pace)
- const chest=joint(q,[shift,lift,.19*strike],.09*strike-.08*w,sweep?.34*w-.47*strike:0,hit*.08-shift)
+ const lift=(colossal?.014:.065)*breath-.19*w-.13*strike-.18*recoil+.07*weight*sin(2*pace)
+ const chest=joint(q,[shift,lift-.24*heavy*w,.19*strike+heavy*(.53*strike-.38*w)],(.09+.17*heavy)*strike-(.08+.14*heavy)*w,sweep?(.34+.31*heavy)*w-(.47+.61*heavy)*strike:.10*heavy*w,hit*(.08+.1*heavy)-shift)
  function paws(b,id,dragon){
   const phase=pace,move=weight,tuck=Math.max(flight,pose.airborne||0)
   for(let e of sides)for(let front of sides){
@@ -128,7 +129,9 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    let a=[l,.18+lift,z],cycle=phase+(front*e>0?PI:0)
    let swing=-.49*cos(cycle),raise=.39*move*Math.max(0,sin(cycle))**2
    let foot=[l*(1.35+.14*w)+stepX*swing,-1.86+raise+.61*tuck,z+front*(.34+.19*w)+stepZ*swing+e*.18-.32*tuck+.28*strike*front]
+   const planted=pose.planted?.[[e,front].join(':')];if(colossal&&planted){foot=[planted[0],planted[1]+.61*tuck,planted[2]-.32*tuck];}
    let knee=[l*1.29,-.79+.62*lift+.57*raise+.42*tuck,z-front*(.43+.22*w)+stepZ*swing*.52]
+   if(colossal&&planted){knee[0]+=.46*(foot[0]-l*1.35);knee[2]+=.44*(foot[2]-z-front*.34);}
    let heel=[foot[0],foot[1]+.35,foot[2]-.24]
    line(b,tag,a,knee,.32,B,.39,'pod')
    fin(b,tag,knee,add(a,[l*.42,.42,-.43]),.34,A,.25)
@@ -140,7 +143,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
   }
  }
  if(type==='anubis'||type==='shiva'){
-  const ice=type==='shiva',b=joint(q,[0,(ice?.17:.05)*breath-.14*w-.09*recoil,.21*strike],strike*.18-.08*w,-.38*w+.28*strike,hit*.08)
+  const ice=type==='shiva',b=joint(q,[0,(colossal?(ice?.067:.008):(ice?.17:.05))*breath-.14*w-.09*recoil,.21*strike],strike*(.18+heavy*.21)-(.08+.23*heavy)*w,-(.38+heavy*.33)*w+(.28+heavy*.39)*strike,hit*.08)
   oval(b,C,[0,.3,0],[ice?.49:.62,.72,.41])
   line(b,C,[0,-.62,0],[0,.66,0],.345,A,.29,'pod')
   ribs(b,C,.67,.48,ice?.71:.94);gem(b,C,[0,.48,.54],.126)
@@ -151,6 +154,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
     for(let i=0;i<4;i++)fin(h,'MASK',[e*.33,.26,-.21],[e*(.56+i*.13),-.96+i*.17,-.04-i*.23],.133,i%2?A:J)
     const c=pace+(e<0?PI:0),raise=.34*weight*Math.max(0,sin(c))**2
     let knee=[e*.48,-1.12+raise*.63,.16+.24*w],foot=[e*.55-.44*cos(c)*stepX,-1.89+raise,e*.25-.44*cos(c)*stepZ]
+    if(colossal&&pose.planted?.[[e,0].join(':')]){foot=pose.planted[[e,0].join(':')];knee=[e*.47+(foot[0]-e*.55)*.45,-1.1+Math.max(0,foot[1]+1.89)*.66,.16+foot[2]*.44+.19*w];}
     line(q,C,[e*.25,-.26,0],knee,.218,B,.26)
     line(q,C,knee,foot,.154,A,.16,'stem')
     fin(q,C,knee,add(foot,[0,-.1,.12]),.169,J)
@@ -182,14 +186,14 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    if(ice){
     const cast=Math.max(ease((wind-.63-i*.13)/.23),settle)
     hand[0]+=e*(.38*cast-.29*w);hand[1]+=(i?1:-1)*(.63*cast-.36*w);hand[2]+=.63*cast
-    el[2]+=.65*cast-.26*w
-   }else if(e<0){el[2]+=.57*strike;hand[1]+=.43*w-.29*strike}
+    el[2]+=.65*cast-.26*w;if(colossal){let delay=e<0?0:.08;let fan=ease((wind-.36-i*.14-delay)/.34);hand[0]+=e*(.6*fan-.82*strike);hand[1]+=(i?-1:1)*(.67*fan-.77*strike);hand[2]+=.81*strike;}
+   }else if(e<0){el[2]+=.57*strike;hand[1]+=(.43+.78*heavy)*w-(.29+.84*heavy)*strike;hand[2]+=.92*heavy*strike}
    line(b,id,a,el,.136,B);fin(b,id,el,add(a,[e*.55,.38,-.22]),.23,A)
    line(b,id,el,hand,.14,A);fin(b,id,hand,add(el,[e*.25,.09,-.34]),.166,J)
    for(let j=-1;j<=1;j++)spike(b,id,add(hand,[.06*j,0,0]),add(hand,[.12*j,ice&&!i?.26:-.23,.14]),.045,A)
    if(ice){gem(b,id,add(hand,[0,0,.23]),.15);ring(b,id,hand,.33,PI/2)}
    else if(e<0){
-    const staff=joint(b,hand,.05-.41*w+.58*strike,0,.11)
+    const staff=joint(b,hand,.05-(.41+.59*heavy)*w+(.58+.66*heavy)*strike,0,.11)
     line(staff,id,[0,-2.05,0],[0,1.64,0],.059,J,.061,'stem')
     line(staff,id,[-.42,1.39,0],[.42,1.39,0],.067,A)
     ring(staff,id,[0,1.85,0],.41,PI/2);gem(staff,id,[0,1.85,0],.17)
@@ -207,7 +211,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    if(!alive(id))continue
    let last=[.64*sin(a),-.39,-.65],bend=.19*sin(1.6*t+i*2.1),height=1.26+.79*(i%2)-.19*Math.abs(a)
    for(let j=1;j<=7;j++){
-    const u=j/7,m=u*u*(3-2*u),next=[sin(a)*2.65*m+e*(.55+.36*sin(t+i))*sin(u*PI)+bend*u+.16*sin(t*2.2-u*4+i)*u,height*u-.35+.45*sin(u*PI)+.19*sin(t*1.9+i)*u+(focus?.43*w-.46*strike:0)*u,.97*cos(a)*u-.45*cos(PI*u)+.75*cos(i*PI)*u-.54*sin(u*PI)+(focus?1.86*strike-.78*w:0)*m]
+    const u=j/7,m=u*u*(3-2*u),next=[sin(a)*2.65*m+e*(.55+.36*sin(t+i))*sin(u*PI)+bend*u+.16*sin(t*2.2-u*4+i)*u,height*u-.35+.45*sin(u*PI)+.19*sin(t*1.9+i)*u+(focus?.43*w-.46*strike:0)*u,.97*cos(a)*u-.45*cos(PI*u)+.75*cos(i*PI)*u-.54*sin(u*PI)+(focus?(1.86+1.23*heavy)*strike-(.78+.74*heavy)*w:0)*m]
     let v=sub(next,last),d=.317-.16*u
     line(q,id,sub(last,mul(v,.18)),add(next,mul(v,.18)),d,B,d,'stem')
     if(j%2)spike(q,id,last,add(next,[e*.19,.42,-.43]),d*.55,A)
@@ -216,7 +220,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
    skull(q,id,last,.59,focus?.14+.58*pull:.105+.062*sin(t+i),'wyrm',focus?pull:0)
   }
  }else if(type==='fenrir'){
-  const b=joint(q,[shift,lift-.26*w,.44*strike-.29*w],.18*w-.11*strike,.18*look,.06*hit-shift)
+  const b=joint(q,[shift,lift-(.26+.36*heavy)*w,(.44+.62*heavy)*strike-(.29+.56*heavy)*w],.18*w-.11*strike,.18*look,.06*hit-shift)
   oval(b,C,[0,0,-.16],[.61,.59,1.63])
   oval(b,C,[0,.13,.88],[.72,.8,.82])
   paws(q,C,false)
@@ -238,8 +242,9 @@ function build(cfg,parts,pos,yaw,t,pose={}){
   oval(b,C,[0,.04,-.28],[.68,.62,1.69])
   oval(b,C,[0,.23,.86],[.75,.86,.82])
   ribs(b,C,.58,1.62,.87);gem(b,C,[0,.27,1.79],.193)
+  if(colossal&&(w>.01||strike>.01)){for(let i=0;i<5;i++){let p=i/4,u=Math.max(0,1-Math.abs(wind-(.22+p*.58))*4);if(u>.01)gem(b,C,[0,.37+1.53*p,1.45+.54*p],.075+.105*u,G);}}
   paws(q,role('LEGS'),true)
-  const crown=[sway,1.99+.34*w-.34*strike+.081*sin(t*1.47-.54),1.96-.51*w+.58*strike]
+  const crown=[sway,1.99+.34*w-.34*strike+.081*sin(t*1.47-.54),1.96-(.51+.68*heavy)*w+(.58+.81*heavy)*strike]
   const neck=[[0,.36,.94,.61],[0,.86,1.39,.46],[sway*.4,1.47+.21*w,1.16-.27*w+.42*strike,.38],[sway*.7,1.88+.32*w,1.35-.4*w+.53*strike,.31],[...crown,.29]]
   chain(b,C,neck)
   for(let i=1;i<5;i++)for(let e of sides){
@@ -255,7 +260,7 @@ function build(cfg,parts,pos,yaw,t,pose={}){
   plume(b,role('TAIL'),[0,.12,-1.32],13,3.42,.36,1.62)
   for(let e of sides){
    const id=phase===1?(e<0?'LEFT':'RIGHT'):C
-   let W=joint(b,[e*.44,.53,-.52],0,0,e*(.09*sin(1.47*t)+.32*w-.37*strike+.16*recoil+.47*flight*sin(2.48*t)))
+   let W=joint(b,[e*.44,.53,-.52],0,0,e*(.09*sin(1.47*t)+(.32+.49*heavy)*w-(.37+.47*heavy)*strike+.16*recoil+.47*flight*sin(2.48*t)))
    let wrist=[e*1.98,2.19+.24*w,.37+.42*strike],el=[e*1.23,.99,-.7],tip=[e*4.76,2.72+.38*sin(t*1.47-.62)-.62*carry,-.98-.86*w]
    line(W,id,[0,0,0],el,.18,A);line(W,id,el,wrist,.126,A)
    spike(W,id,wrist,[e*2.12,2.65,.63],.099)

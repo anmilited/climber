@@ -17,7 +17,7 @@ const Quantum=(()=>{
  function install(floors,moves){
   if(comparison)return;
   Object.assign(moves,{curse:['砂時計 / 帯の外へ','band',1.9,'shot'],icebind:['氷輪 / 交差紋から離れる','ice',1.95,'nova'],miasma:['毒の三花 / 足もとを離れる','mines',1.83,'shot'],echo:['残響牙 / 双子の着点を離れる','mirror',1.8,'rush']});
-  for(let i=0;i<5;i++){const [name,hint,first,...rest]=roster[i],f=floors[i+45];Object.assign(f,first,{name,hint,quantum:true,tint:palette[i].match(/../g).map(x=>parseInt(x,16)/255),phases:rest.map((p,j)=>({...p,at:(rest.length-j)/(rest.length+1)}))});}
+  for(let i=0;i<5;i++){const [name,hint,first,...rest]=roster[i],f=floors[i+45];Object.assign(f,Colossus.form(first),{name,hint,quantum:true,tint:palette[i].match(/../g).map(x=>parseInt(x,16)/255),phases:rest.map((p,j)=>({...Colossus.form(p),at:(rest.length-j)/(rest.length+1)}))});}
  }
  // Smooth attack windup fixes a heading independent of the observer. Indexed poses intentionally
  // alternate shoulder, full tail turn, opposite shoulder and front, so a stationary scout can charge
@@ -29,7 +29,7 @@ const Quantum=(()=>{
   return c.front+c.offset*e;
  }
  function beginTurn(state,age,angle,turn,duration,orbit){
-  const poses=[1.58,Math.PI,-1.58,0];state.qdTurn={t:age,front:angle,offset:poses[(turn-1+4)%4]*orbit,total:Math.max(2.18,duration+.5)};
+  const poses=[1.58,Math.PI,-1.58,0];state.qdTurn={t:age,front:angle,offset:poses[(turn-1+4)%4]*orbit,total:Math.max(3.45,duration+1.45)};
  }
  const guard=Object.freeze({press:180,firstMin:100,firstMax:900,beatMin:240,beatMax:620,finish:310,damage:[5,7,10],reach:3.45});
  function freshGuard(){return {mode:'idle',n:0,last:0,start:0,until:0};}

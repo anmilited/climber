@@ -1,0 +1,2 @@
+# COLOSSAL / development checkpoint
+Parent: MOTION 03 99af6aa282956fc6759a9e912c263f8cc8f23a91 on development/quantum-divinity-motion-03. Preserved. This isolated branch is not production. Pilot 46–50 only, new save namespace. World scale, fixed support contacts, pose, camera and surface geometry integration landed. Next: elemental impact pipeline, playability and visual validation. Not final approval.
