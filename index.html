@@ -902,9 +902,14 @@ function genesisLight(t,clear){
 }
 const colossalBrush={line,point,beam:(a,b,w,c)=>beam(a,b,w,c,A),tri:(a,b,c,color)=>tri(A,a,b,c,color)};
 function colossalPhenomena(){
- for(const e of labSpecial?.events||[]){if(e.zones&&beastLive(e)&&labSpecial.age>=e.start)ColossalFX.draw(e,labSpecial.age-e.at,colossalBrush,beastSource(e.source,e.kind),floorNumber,towerPhase);}
- for(const r of beast.afterglow||[])ColossalFX.draw(r.e,labAge-r.t,colossalBrush,r.source,floorNumber,towerPhase);
- if(beast.afterglow?.length)beast.afterglow=beast.afterglow.filter(r=>labAge-r.t<=1.1);
+ const live=[],res=(beast.afterglow||[]).filter(r=>labAge-r.t<=1.1);
+ for(const e of labSpecial?.events||[])if(e.zones&&beastLive(e)&&labSpecial.age>=e.start)live.push(e);
+ beast.afterglow=res;
+ // Original cues hardly use their allowance; prioritize actual phenomena
+ // while guaranteeing a fixed total per frame. Partition fairly per zone.
+ const fair=Math.min(1024,Math.floor(1600/Math.max(1,res.length+live.length))),options={budget:fair,fieldRadius:FIELD.maxRadius};
+ for(const e of live)ColossalFX.draw(e,labSpecial.age-e.at,colossalBrush,beastSource(e.source,e.kind),floorNumber,towerPhase,options);
+ for(const r of res)ColossalFX.draw(r.e,labAge-r.t,colossalBrush,r.source,floorNumber,towerPhase,options);
 }
 function beastWarnings(a){
  const first=beastNext();
