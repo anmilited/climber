@@ -1,7 +1,8 @@
-# CLIMBER QUANTUM DIVINITY / Phase 1
-限定試遊：development/quantum-divinity-phase1、基点 af5c1daa8eb3339a0f69d73598d3405da7793a45。原型50F試遊 5c98bad36ae8e8d0f41fcd44a96e406c7573d159。main、既存開発ブランチ、Pages、既存保存不変。指定2企画書を原典として参照、今回は46–50Fのみ開発承認。
-## 最初の統合
-5種の造形を個別メッシュ＋実際のレイ判定で組み込み、各攻撃に予兆・破壊可能部位を対応付けた。HPは既存各階値。SNIPE火力変更なし。新規ガード受付は押し始めから180ms、初拍100–900ms、次2拍240–620ms、最終余韻310ms。3段の接触ダメージ5/7/10、届かない場合は空振り。初拍から連続入力中のみ無敵。長押し通常ガード、GEYSER、回避必須の通常攻撃区分は継承。反射ルーチンは保存、通常入力から停止。比較版も同じ新しいSHIELD操作を使い造形を比較。試遊セーブは版別専用キー。
-## 再開
-固定基点と指定2資料→本ブランチ→tools/check_quantum.py、独立報告を確認。ブラウザー試験、ポートレート画像確認、狙撃・入出力・全職攻略検証後、独立した認証保護Previewのみ。認証未確認のURLは公開しない。正式公開・1〜45F展開・数値全面改訂は対象外。
+# QUANTUM DIVINITY / Phase 1 引き継ぎ
+対象はCLIMBER ASTRAの46～50Fのみ。開発基点 af5c1daa8eb3339a0f69d73598d3405da7793a45、既存50F試遊 5c98bad36ae8e8d0f41fcd44a96e406c7573d159、正式版main 2d1e3d9c478f162a22e4c3ebc87829c772f280d6。変更先は development/quantum-divinity-phase1 のみ。元ブランチ・旧試遊・Pages・本番・ポータル・既存セーブは変更しない。
 
+## 固定版と再現
+ゲーム・造形・試験・CPU比較図：[固定版 c1ca96c459f4f0b65f1a9dbf4cd0f2997ba12cc5](https://github.com/anmilited/climber/tree/c1ca96c459f4f0b65f1a9dbf4cd0f2997ba12cc5)。GitHubから実データを再取得、index.html SHA256 c0959681ff6a74d4f715c4616ce64591149dcac980f3e8de8204262c03f0f666、造形2a8926451979e2837389b86553a0b966c0ba039db2dd4ced5dde65bbf7fec954。開発・試験ファイル20件Git blob一致、CPU比較図 a32bb45dac248d4b0d24462ca4094665d0fc0a5d。
+[試遊手順・仕様・再現](docs/quantum-divinity/TRIAL.md) / [独立検証](docs/quantum-divinity/INDEPENDENT_QA.md) / [試験生データ](docs/quantum-divinity/independent-qa-evidence.json)。
+実ゲームの4職×5階20/20自動クリア。8形態×4マーカーに遮蔽を考慮した射線窓各1.60～6.10秒の観測、35回の実チャージ・射撃入力で全8形態がCORE BOUND。必要部位を壊した到達可能な状態による試験で、全プレイヤー操作の保証ではない。SHIELD36チェック・能力／部位／形態77・セーブ18。実ゲームのCPU描画バッファを1,520フレーム検査。最も重い48F CPU描画平均35.725ms、16,184三角形。iPhone実測FPSではない。
+53ファイルをローカルHTTPで正常に取得し、試遊元データとバイト一致。認証保護Vercel Previewは配備記録を参照。正式公開・1～45階展開・全階HPや最終バランス調整は未承認。QAはスマホ相当設定・CPUヒットテスト／描画データまで。iPhoneのGPU性能・スピーカー・長時間の発熱・実タップ感・ボスの主観的造形品質はCEO実機試遊で確認する。
