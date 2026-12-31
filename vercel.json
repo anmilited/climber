@@ -1,0 +1,24 @@
+{
+  "buildCommand": "node tools/package_quantum.mjs",
+  "outputDirectory": "public",
+  "installCommand": "",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/climber/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

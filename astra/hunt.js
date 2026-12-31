@@ -93,6 +93,7 @@ const Hunt=(()=>{
       case 'band':ring(root,kind==='backhand'?2.5:4.4,kind==='backhand'?7.2:10.3);break;
       case 'halo':ring(root,2.1,4.8);ring(root,7.1,10.4);break;
       case 'clap':for(const j of [-1,1])ring(offset(aim,a+PI/2,j*2),0,2.9);break;
+      case 'mirror':for(const j of [-1,1])ring(offset(aim,a+PI/2,j*1.8),0,2.50);break;
       case 'mark':case 'hunt':ring(e.aim,0,kind==='hammer'?3:2.16);break;
       case 'ice':case 'mines':case 'embers':{
         for(let j=-1;j<=1;j++){

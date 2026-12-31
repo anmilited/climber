@@ -23,7 +23,7 @@ const Ascent = (() => {
     root.querySelector('h1').textContent=final?'GENESIS':'TOWER SELECT';
     $('labTowerClass').textContent=style+'   /   '+pad(done)+' · '+total+'F'+(qa?' / QA NO SAVE':'')+(failed?' / 保存不可':'');
     const note=$('labTowerNote');
-    note.textContent=cleared?(final?'✦  '+total+'階突破  /  ':pad(cleared)+'F  CLEARED   /   ')+time.toFixed(1)+' s':'階層を選択   /   クリア済みの階には再挑戦できます';
+    note.textContent=cleared?(final?'✦  '+total+'階突破  /  ':pad(cleared)+'F  CLEARED   /   ')+time.toFixed(1)+' s':'5つの扉は自由順。右手で攻撃、左手で移動。';
     note.classList.toggle('success',!!cleared);
     list.replaceChildren();
     const nav=document.createElement('nav'),banner=document.createElement('div'),rows=document.createElement('div');
@@ -32,7 +32,7 @@ const Ascent = (() => {
     function select(index){
       const [label,color,ja]=(index<6?Tower.sectors[index]:Bestiary.sectors[index-6]);
       root.style.setProperty('--sector',color);
-      for(const [j,button] of Array.from(nav.children).entries())button.setAttribute('aria-pressed',j===index);
+      for(const [j,button] of Array.from(nav.children).entries())button.setAttribute('aria-pressed',j===index-9);
       banner.innerHTML=emblem(index)+'<div><small>SECTOR '+pad(index+1)+'　/　'+ja+'</small><b>'+label+'</b></div><strong>'+pad(index*5+1)+'–'+pad(Math.min(total,index*5+5))+'F</strong>';
       rows.replaceChildren();
       floors.slice(index*5,index*5+5).forEach((f,i)=>{
@@ -42,11 +42,11 @@ const Ascent = (() => {
         b.onclick=()=>launch(n);rows.append(b);
       });
     }
-    for(let i=0;i<Math.ceil(total/5);i++){
+    for(let i=9;i<Math.ceil(total/5);i++){
       const b=document.createElement('button');
       b.textContent=pad(i*5+1)+'–'+pad(Math.min(total,i*5+5));b.onclick=()=>select(i);nav.append(b);
     }
-    select(Math.floor((Math.min(total,focus||(cleared||done)+1)-1)/5));
+    select(9);
     root.scrollTop=0;
   }
   return {show};
