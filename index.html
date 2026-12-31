@@ -907,8 +907,20 @@ function colossalPhenomena(){
  beast.afterglow=res;
  // Original cues hardly use their allowance; prioritize actual phenomena
  // while guaranteeing a fixed total per frame. Partition fairly per zone.
- const fair=Math.min(1024,Math.floor(1600/Math.max(1,res.length+live.length))),options={budget:fair,fieldRadius:FIELD.maxRadius};
- for(const e of live)ColossalFX.draw(e,labSpecial.age-e.at,colossalBrush,beastSource(e.source,e.kind),floorNumber,towerPhase,options);
+ const fair=Math.min(1024,Math.floor((1600-8*live.length)/Math.max(1,res.length+live.length))),options={budget:fair,fieldRadius:FIELD.maxRadius};
+ for(const e of live){
+  const t=labSpecial.age-e.at,src=beastSource(e.source,e.kind);
+  if(!e.fired&&t<0&&t>=-.62&&e.sourcePos){
+   // Quantized echo: the socket charges a frozen site. Cyan motes have no damage;
+   // no connecting beam persists once the visible red-floor strike resolves.
+   const from=e.zones[0].p,to=V(from[0],.46,from[2]),q=(t+.62)/.62;
+   const tint=[.34,.95,1],anchor=col(tint,.5+.25*q);
+   if(len(sub(src,to))>1.4){
+    point(to,anchor,8);for(let i=0;i<5;i++){const u=(q*1.7+i*.2)%1;const a=add(src,mul(sub(to,src),u));a[1]+=.84*Math.sin(u*Math.PI);point(a,col(tint,.18+.48*u),3+3*u);}
+   }
+  }
+  ColossalFX.draw(e,t,colossalBrush,src,floorNumber,towerPhase,options);
+ }
  for(const r of res)ColossalFX.draw(r.e,labAge-r.t,colossalBrush,r.source,floorNumber,towerPhase,options);
 }
 function beastWarnings(a){

@@ -1,27 +1,4 @@
 // Run: node qa/colossal-fx-check.cjs
 const fs=require('node:fs'),vm=require('node:vm');const files=['astra/colossal-fx.js','astra/hunt.js','astra/quantum.js'];
 const source=files.map(x=>fs.readFileSync(x,'utf8')).join('\n');
-vm.runInNewContext(source+`\nconst scenarios=[];
-const moves=Object.assign({},Hunt.moves,{curse:['','band',1.9,'shot'],icebind:['','ice',1.95,'nova'],miasma:['','mines',1.83,'shot'],echo:['','mirror',1.8,'rush']});
-Object.assign(Hunt.moves,moves);
-for(let f=0;f<5;f++)for(const cfg of Quantum.roster[f].slice(2)){
- for(const volley of cfg.volleys)for(const m of volley){
-   let [hint,shape,duration,damageType='nova']=moves[m.kind];let e={...m,shape,duration,damageType,sign:1,u:1,fired:true};
-   Hunt.init(e,[0,2,0],[1,9,2],[7,2,5]);e.zones=Hunt.volumes(e,1,[7,2,5]);scenarios.push({floor:f+46,e})
- }
-}
-let checks=0,max=0,types=new Map();for(const {floor,e} of scenarios){
- for(let t of [-.5,0,.1,.24,.55,.9,1.1,1.11]){
-  e.fired=t>=0;const before=JSON.stringify(e);let got=0, commands=[];
-  const brush=Object.fromEntries(['line','beam','point','tri'].map(k=>[k,(...args)=>{got++;commands.push([k,args]);if(args.flat(Infinity).some(v=>!Number.isFinite(v)))throw Error('nonfinite '+k)}]));
-  const c=ColossalFX.draw(e,t,brush,e.sourcePos,floor);
-  if(JSON.stringify(e)!==before||c.total!==got||got>ColossalFX.budget)throw Error('bad count/mutation');
-  if(t>1.1&&got||t<=1.1&&!got)throw Error('age');
-  max=Math.max(max,got);checks++;
-  if(t===.1)types.set(c.attribute,[c.beam,c.line,c.tri,c.point]);
-  const replay=[];ColossalFX.draw(e,t,Object.fromEntries(Object.keys(brush).map(k=>[k,(...args)=>replay.push([k,args])])),e.sourcePos,floor);
-  if(JSON.stringify(replay)!==JSON.stringify(commands))throw Error('not deterministic');checks++;
- }
- for(const z of e.zones)for(let i=0;i<40;i++){if(!Hunt.inside([z],ColossalFX.pos(z,(i+.5)/40,Math.sin(i))))throw Error('outside sample '+e.kind);checks++}
-}
-const result={scenarios:scenarios.length,checks,max,types:Object.fromEntries(types)};console.log(JSON.stringify(result));`,{console,URLSearchParams});
+vm.runInNewContext(source+"\nconst scenarios=[];\nconst moves=Object.assign({},Hunt.moves,{curse:['','band',1.9,'shot'],icebind:['','ice',1.95,'nova'],miasma:['','mines',1.83,'shot'],echo:['','mirror',1.8,'rush']});\nObject.assign(Hunt.moves,moves);\nfor(let f=0;f<5;f++)for(const cfg of Quantum.roster[f].slice(2)){\n for(const volley of cfg.volleys)for(const m of volley){\n   let [hint,shape,duration,damageType='nova']=moves[m.kind];let e={...m,shape,duration,damageType,sign:1,u:1,fired:true};\n   Hunt.init(e,[0,2,0],[1,9,2],[7,2,5]);e.zones=Hunt.volumes(e,1,[7,2,5]);scenarios.push({floor:f+46,e})\n }\n}\nlet checks=0,max=0,types=new Map();for(const {floor,e} of scenarios){\n for(let t of [-.5,0,.1,.24,.55,.9,1.1,1.11]){\n  e.fired=t>=0;const before=JSON.stringify(e);let got=0, commands=[];\n  const brush=Object.fromEntries(['line','beam','point','tri'].map(k=>[k,(...args)=>{got++;commands.push([k,args]);if(args.flat(Infinity).some(v=>!Number.isFinite(v)))throw Error('nonfinite '+k)}]));\n  const c=ColossalFX.draw(e,t,brush,e.sourcePos,floor);\n  if(JSON.stringify(e)!==before||c.total!==got||got>ColossalFX.budget)throw Error('bad count/mutation');\n  if(t>1.1&&got||t<=1.1&&!got)throw Error('age');\n  max=Math.max(max,got);checks++;\n  if(t===.1)types.set(c.attribute,[c.beam,c.line,c.tri,c.point]);\n  const replay=[];ColossalFX.draw(e,t,Object.fromEntries(Object.keys(brush).map(k=>[k,(...args)=>replay.push([k,args])])),e.sourcePos,floor);\n  if(JSON.stringify(replay)!==JSON.stringify(commands))throw Error('not deterministic');checks++;\n }\n for(const z of e.zones)for(let i=0;i<40;i++){if(!Hunt.inside([z],ColossalFX.pos(z,(i+.5)/40,Math.sin(i))))throw Error('outside sample '+e.kind);checks++}\n}\nconst result={scenarios:scenarios.length,checks,max,types:Object.fromEntries(types)};let footprint=0,low=0,maxLow=0,coverage=0;\nfor(const {floor,e} of scenarios){\n e.fired=true;\n for(const t of [0,.14,.55])for(const budget of [128,1024]){\n  const out=[];\n  const brush=Object.fromEntries(['line','beam','point','tri'].map(k=>[k,(...args)=>out.push([k,args])]));\n  const c=ColossalFX.draw(e,t,brush,[5,10,-2],floor,0,{budget,fieldRadius:44.8});\n  if(c.total>budget||!c.total)throw Error('empty or excess budget '+e.kind);low++;if(budget===128)maxLow=Math.max(maxLow,c.total);\n  const hit=p=>Hunt.inside(e.zones,p);\n  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);\n  for(const [k,args] of out){\n   const vs=args.slice(0,k==='point'?1:k==='tri'?3:2);\n   for(const p of vs){if(!hit(p))throw Error('vertex outside '+e.kind);footprint++;}\n   for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++)for(let a=1;a<15;a++){if(!hit(mix(vs[i],vs[j],a/15)))throw Error('edge outside '+e.kind);footprint++;}\n   if(k==='tri')for(let a=1;a<8;a++)for(let b=1;b<8-a;b++){\n    const p=vs[0].map((v,i)=>v+(vs[1][i]-v)*a/8+(vs[2][i]-v)*b/8);\n    if(!hit(p))throw Error('triangle outside '+e.kind);footprint++;\n   }\n  }\n  if(budget===128)for(const z of e.zones){if(!out.some(([k,args])=>Hunt.inside([z],args[0])))throw Error('missing zone '+e.kind);coverage++}\n }\n}\nObject.assign(result,{footprint,low,maxLow,coverage});\nconsole.log(JSON.stringify(result));",{console,URLSearchParams});

@@ -30,9 +30,9 @@ const ColossalFX=(()=>{
  }
  const color=(c,a)=>[...c,cap(a,0,1)];
  function contains(z,p){
-  if(z.q){const dx=z.q[0]-z.p[0],dz=z.q[2]-z.p[2],x=p[0]-z.p[0],y=p[2]-z.p[2],k=cap((x*dx+y*dz)/(dx*dx+dz*dz||1),0,1);return (x-k*dx)**2+(y-k*dz)**2<=z.w*z.w+1e-6}
+  if(z.q){const dx=z.q[0]-z.p[0],dz=z.q[2]-z.p[2],x=p[0]-z.p[0],y=p[2]-z.p[2],k=cap((x*dx+y*dz)/(dx*dx+dz*dz||1),0,1);return (x-k*dx)**2+(y-k*dz)**2<=z.w*z.w}
   const x=p[0]-z.p[0],y=p[2]-z.p[2],r=Math.hypot(x,y);
-  return r>=z.lo-1e-6&&r<=z.hi+1e-6&&((z.angle??PI)===PI||Math.cos(Math.atan2(y,x)-(z.dir||0))>=Math.cos(z.angle)-1e-6)
+  return r>=z.lo&&r<=z.hi&&((z.angle??PI)===PI||Math.cos(Math.atan2(y,x)-(z.dir||0))>=Math.cos(z.angle))
  }
  const nearby=(z,center,offset)=>{const p=add(center,offset);return contains(z,p)?p:[center[0],p[1],center[2]]};
  const budget=1024;
