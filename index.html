@@ -1362,11 +1362,11 @@ function release(){if(!charging)return;qaStopGroup('charge');let power=charge;ch
 shots.push({a:aimStart(),b:t.p,life,max:life,style});responseEvent(bound?'burstShot':'shot',aimStart(),t.p);if(t.hit){const impact=labImpact(t.hit.id||'CORE',stun>0?12:3);if(!impact.actual)return;showDamageNumber(impact.actual,bound?'bound':t.selected?'weak':'normal',t.p);heal=clamp(heal+22,0,100);const local=t.hit.local,faceAxis=local.reduce((best,v,i)=>Math.abs(v)>Math.abs(local[best])?i:best,0),normal=V();
 normal[faceAxis]=Math.sign(local[faceAxis]);
 responseEvent(bound?'resonance':t.selected?'weak':full?'maxHit':'hit',t.p,aimStart(),null,rot(normal,yaw));if(t.selected){t.selected.hit=true;flash('WEAK POINT BREAK');if(marks.every(m=>m.hit)){stun=6;walls=[];suspendStress();flash('CORE BOUND',1.2);responseEvent('freeze',bossPos,t.p);}}if(bhp<=0)completeBoss();}}
-function moveBy(x,y){const v=qdSpeed();x*=v;y*=v;const oldTheta=theta,oldRadius=radius;theta-=x;radius=clamp(radius+y,FIELD.minRadius,FIELD.maxRadius);if(meleeClass())meleeClipMove(oldTheta,oldRadius);}
+function moveBy(x,y){const v=qdSpeed();x*=v;y*=v;const oldTheta=theta,oldRadius=radius;theta-=x;radius=clamp(radius+y,FIELD.minRadius,FIELD.maxRadius);if(labCfg.colossal||meleeClass())meleeClipMove(oldTheta,oldRadius);}
 // Touch movement: positive tangent is screen-right; radial bounds clip only radial motion.
 function moveWorld(tangent,radial){const v=qdSpeed();tangent*=v;radial*=v;
   const before=radius;radius=clamp(radius+radial,FIELD.minRadius,FIELD.maxRadius);
-  const oldTheta=theta;theta+=tangent/((before+radius)*.5);if(meleeClass())meleeClipMove(oldTheta,before);
+  const oldTheta=theta;theta+=tangent/((before+radius)*.5);if(labCfg.colossal||meleeClass())meleeClipMove(oldTheta,before);
 }
 function evade(dx,dy,mobile=false){
   if(dashCD>0||!playing||qdSpeed()===0)return false;
@@ -2296,12 +2296,26 @@ function meleeClass(){return combatStyle==='SLASH'||combatStyle==='SHIELD';}
 function meleeSlow(){return combatStyle==='SHIELD'&&GUARDIAN.chargeMovementLimited&&guardianActive();}
 function meleeSound(event){if(!qaPlay(event))audio(event.includes('charge')?260:event.includes('max')?760:150,.12,'triangle',75,.035);}
 // Only body sections intersecting the player height block walking. A high wing is not a ground wall.
-function colossalFootprint(p){let d=Infinity;for(const g of beastGeometry()){let min=Infinity,max=-Infinity;for(const v of g.v){min=Math.min(min,v[1]);max=Math.max(max,v[1]);}if(min<=2.28&&max>=.14)d=Math.min(d,labDistance(g,p));}return d;}
+function colossalFootShapes(){
+ const mesh=beastGeometry();if(mesh.footprints)return mesh.footprints;
+ const out=[];for(const g of mesh){let lo=Infinity,hi=-Infinity;for(const v of g.v){lo=Math.min(lo,v[1]);hi=Math.max(hi,v[1]);}
+  if(lo>2.28||hi<.14)continue;const pts=g.v.filter(v=>v[1]>=.14&&v[1]<=2.28);
+  for(const f of g.f)for(let i=0;i<f.length;i++){let a=g.v[f[i]],b=g.v[f[(i+1)%f.length]];for(const y of [.14,2.28])if((a[1]-y)*(b[1]-y)<0){const k=(y-a[1])/(b[1]-a[1]);pts.push([a[0]+(b[0]-a[0])*k,y,a[2]+(b[2]-a[2])*k]);}}
+  if(pts.length>2){const hull=labHull(pts);if(hull.length>=3)out.push(hull);}
+ }return mesh.footprints=out;
+}
+function colossalFootprint(p){
+ let nearest=Infinity;for(const h of colossalFootShapes()){let d=Infinity,inside=true;
+ for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length],dx=b[0]-a[0],dz=b[1]-a[1],px=p[0]-a[0],pz=p[2]-a[1];
+ if(dx*pz-dz*px<0)inside=false;const k=clamp((px*dx+pz*dz)/(dx*dx+dz*dz||1),0,1);d=Math.min(d,Math.hypot(px-k*dx,pz-k*dz));}
+ nearest=Math.min(nearest,inside?-d:d);}return nearest;
+}
 function meleeSurface(p=eye){if(labCustom())return labSurface(p,p===eye);const q=rot(sub(p,bossPos),-yaw);return Math.hypot(Math.max(0,Math.abs(q[0])-1.3),Math.max(0,Math.abs(q[2])-1.3));}
 function meleeClipMove(oldTheta,oldRadius){
  const a=V(Math.sin(oldTheta)*oldRadius,2.05,Math.cos(oldTheta)*oldRadius),b=V(Math.sin(theta)*radius,2.05,Math.cos(theta)*radius),distance=len(sub(b,a));
- const start=meleeSurface(a);if(start<.38&&meleeSurface(b)>=start)return;
- const steps=Math.max(1,Math.ceil(distance/.15));for(let j=1;j<=steps;j++){const p=mix(a,b,j/steps);if((labCfg.colossal?colossalFootprint(p):meleeSurface(p))<.38){theta=oldTheta;radius=oldRadius;return;}}
+ const surface=labCfg.colossal?colossalFootprint:meleeSurface,start=surface(a);if(!labCfg.colossal&&start<.38&&surface(b)>=start)return;
+ let previous=start;
+ const steps=Math.max(1,Math.ceil(distance/.15));for(let j=1;j<=steps;j++){const p=mix(a,b,j/steps);const d=surface(p);if(d<.38&&!(labCfg.colossal&&previous<.38&&d>previous+1e-8)){theta=oldTheta;radius=oldRadius;return;}previous=d;}
 }
 function meleeFxAdd(kind,pos,duration,extra={}){meleeFx.push({kind,pos:pos.slice(),at:now,duration,...extra});if(meleeFx.length>24)meleeFx.shift();}
 function meleeCancel(){Quantum.clearGuard(qguard);bladeCue=null;$('bladeCounterCue').hidden=true;guardianContacts=[];$('reflectReady').hidden=true;if(meleeInput||bladePending)qaStopGroup('charge');meleeInput=null;bladePending=null;bladeCounter=null;bladeLunge=null;bladeCombo=0;bladeLast=-Infinity;bladeLastHit=false;meleeEvents=[];meleeFx=[];meleeBusyUntil=0;bladeInvulnerable=false;$('bladeChoice').hidden=true;}
