@@ -3191,7 +3191,7 @@ for(const [style,info] of Object.entries(CLASS_INFO))$('select'+info.card).oncli
 $('styleMenu').onclick=()=>{if(gatePage==='battle')labClassPage();};
 $('start').onclick=()=>{if(gatePage==='gate'&&CLASS_INFO[gateSelection]?.ready){selectCombatStyle(gateSelection);labOpenTower();}};
 $('labTrain').hidden=true;$('labTrain').disabled=true;
- const toggle=$('qdToggle');toggle.textContent='MOTION 03 と比較（旧試遊版）';toggle.href='https://climber-astra-101-gltdewhqg-anmilited-2762.vercel.app/climber/';toggle.target='_blank';toggle.rel='noopener';
+ const toggle=$('qdToggle');toggle.textContent='MOTION 03 と比較（旧試遊版）';toggle.href='comparison-motion03.html';
  $('labTrain').onclick=labStartTraining;$('labPrev').onclick=()=>labSwipe(-1);$('labNext').onclick=()=>labSwipe(1);$('labTowerBack').onclick=labClassPage;$('labResultTower').onclick=()=>labOpenTower(false,floorNumber);$('labRestart').onclick=()=>beginDeployment(combatStyle);
 let labTouch=null;$('gatePage').addEventListener('touchstart',e=>{if(e.touches.length===1)labTouch=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});$('gatePage').addEventListener('touchend',e=>{if(!labTouch)return;const t=e.changedTouches[0],dx=t.clientX-labTouch[0],dy=t.clientY-labTouch[1];labTouch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)labSwipe(dx<0?1:-1);},{passive:true});$('gatePage').addEventListener('touchcancel',()=>{labTouch=null;});
 
