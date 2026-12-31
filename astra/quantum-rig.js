@@ -115,5 +115,17 @@ function build(cfg,parts,pos,yaw,t,pose={}){
  }
  out.rings=rings;return out;
 }
-return {build};
+// Echoes are visual-only telegraphs, not part of build() or hit-testing.
+// zones are the exact event.zones (p points), whose attack volume is authoritative.
+function echoes(zones,yaw,t,energy=1){
+ const out=[];const tint=[.68,.43,1],s=.72,alpha=.14+.24*Math.max(0,Math.min(1,energy));
+ for(const zone of zones.slice(0,2)){const p=zone.p||zone;if(!Array.isArray(p))continue;
+ let f=joint(U,[p[0],(p[1]||0)+1.36,p[2]],0,yaw||0);f={...f,x:mul(f.x,s),y:mul(f.y,s),z:mul(f.z,s)};
+ function e(shape,offset,sc,rot=[]){const tr=joint(f,offset,...rot),m=shapes[shape];out.push({id:'ECHO',center:tr.p,v:m.v.map(v=>at(tr,v.map((n,j)=>n*sc[j]))),f:m.f,normals:m.normals.map(n=>norm(add(mul(tr.x,n[0]/sc[0]),add(mul(tr.y,n[1]/sc[1]),mul(tr.z,n[2]/sc[2]))))),base:tint,tint,material:2,light:.38,smooth:true,translucent:true,alpha});}
+ e('orb',[0,.05,-.35],[.76,.69,1.32]);e('pod',[0,.22,.57],[.78,.64,.69]);e('orb',[0,.65,1.35],[.49,.48,.58]);e('pod',[0,.43,1.82],[.36,.22,.56],[PI/2,0,0]);
+ for(const side of [-1,1]){e('fang',[side*.31,1.06,1.27],[.19,.48,.22],[-.24,0,-side*.25]);for(const front of [-1,1])e('pod',[side*.49,-.60,front*.78],[.24,.61,.27],[.12*sin(t*7+side+front),0,side*.14]);}
+ e('pod',[0,.08,-1.60],[.23,.77,.25],[-1.22,0,.17*sin(t*5)]);
+ }return out;
+}
+return {build,echoes};
 })();
